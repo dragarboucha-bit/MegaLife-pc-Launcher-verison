@@ -1,5 +1,5 @@
 {
-  "version": "330d441beadc",
+  "version": "abceb810c523",
   "winter": true,
   "files": [
     {
@@ -116,8 +116,8 @@
     },
     {
       "path": "MegaEye.asi",
-      "size": 18432,
-      "sha256": "f7dc35f97b3fd235cac9f9fac9b4d69d402a6cbb0f637ee8ebe9adc7188061b6"
+      "size": 23552,
+      "sha256": "4dfe06e7d3b4a4e8982ac30001b0f4e2addf52d6eef7dd429d394103a0d2e4ef"
     }
   ],
   "img": [
@@ -279,10 +279,10 @@
     }
   ],
   "pack": {
-    "url": "https://www.mediafire.com/file/lp9avgi8c4l03hl/MegaLife_PC_Files.zip/file",
+    "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "330d441beadca570e4c06e07c528cd8dbb782ba50072a02f3aedc92a8da23a25",
-    "size": 43576969
+    "sha256": "abceb810c52364d10c5ab9a49b92f2ddb282cf35b8069936f25ea4d9e61f8bd8",
+    "size": 44928780
   },
   "launcher": {
     "build": 1,
