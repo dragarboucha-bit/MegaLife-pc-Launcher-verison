@@ -286,8 +286,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "cbf14cc6a26a1667edc17e2d46db4b69dae3211fa8e3f92f714c44fe1ed9c09c",
-    "size": 45039301
+    "sha256": "fe65db7b28abb09b3b80899085b3f4fb770ed02d17f911a9ab8ec5d0b424ecae",
+    "size": 45103490
   },
   "launcher": {
     "build": 1,
