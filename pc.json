@@ -1,5 +1,5 @@
 {
-  "version": "e7865925deca",
+  "version": "5736f9b0688f",
   "winter": true,
   "files": [
     {
@@ -124,8 +124,8 @@
     },
     {
       "path": "models/txd/ml_lspd.txd",
-      "size": 4449604,
-      "sha256": "4143dba290a9904e5fd4d50e491d53ac073b90dab9a3daa3a3a3427b7e337db1"
+      "size": 4495508,
+      "sha256": "be292b85766534709f88cbd242898d0775092e84833c8aaecb724be538fc8a0b"
     }
   ],
   "plugins": [
@@ -311,8 +311,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "e7865925decaa701e15710c1364189a17cb4115999774c686ce3fad8bd1fa1db",
-    "size": 47011969
+    "sha256": "5736f9b0688f8eb559eb4658bd0d0a7d88addfea96779b349b9027a99c816889",
+    "size": 47020869
   },
   "launcher": {
     "build": 1,
