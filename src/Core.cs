@@ -16,9 +16,9 @@ namespace MegaLife
     static class Config
     {
         public const string AppName = "Mega Life Launcher";
-        public const string AppVersion = "1.0.5";
+        public const string AppVersion = "1.0.6";
         // BDEL HADY: +1 for every new launcher you publish (pc.json "launcher.build" tells players to update)
-        public const int AppBuild = 6;
+        public const int AppBuild = 7;
 
         // Online list of files + launcher update (pc.json in the public GitHub repo). The files themselves
         // come from the MediaFire ZIP written in pc.json ("pack"); launcher.cfg can still point elsewhere for tests.
@@ -46,6 +46,7 @@ namespace MegaLife
         public static string GtaPath = "";
         public static string PlayerName = "";
         public static bool Voice = false;   // the player pressed INSTALL SAMPVOICE
+        public static string DefenderDone = "";   // game folder already excluded in Defender, or "no:<folder>" when the player said no
 
         public static string ExeDir
         {
@@ -95,6 +96,7 @@ namespace MegaLife
                 if (u.TryGetValue("name", out w)) PlayerName = w;
                 if (u.TryGetValue("server", out w)) ServerIndex = (w == "1") ? 1 : 0;
                 if (u.TryGetValue("voice", out w)) Voice = (w == "1");
+                if (u.TryGetValue("defender", out w)) DefenderDone = w;
             }
             catch { }
         }
@@ -103,7 +105,7 @@ namespace MegaLife
         {
             try
             {
-                File.WriteAllLines(Path.Combine(DataDir, "settings.cfg"), new string[] { "gta=" + GtaPath, "name=" + PlayerName, "voice=" + (Voice ? "1" : "0"), "server=" + ServerIndex });
+                File.WriteAllLines(Path.Combine(DataDir, "settings.cfg"), new string[] { "gta=" + GtaPath, "name=" + PlayerName, "voice=" + (Voice ? "1" : "0"), "server=" + ServerIndex, "defender=" + DefenderDone });
             }
             catch { }
         }

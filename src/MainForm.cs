@@ -232,6 +232,7 @@ namespace MegaLife
             {
                 if (!ChooseFolder()) return;
             }
+            OfferDefender();
             StartCheck(false);
         }
 
@@ -277,6 +278,13 @@ namespace MegaLife
                         Config.AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
+        }
+
+        // Optional Windows Defender exclusion for the game + launcher folders (asked once per folder, see DefenderExclusion.cs).
+        void OfferDefender()
+        {
+            string r = DefenderExclusion.OfferOnce(this);
+            if (r != null) AddLog(r);
         }
 
         string QuarantineRoot()
@@ -814,7 +822,7 @@ namespace MegaLife
             if (b == null || !IsEnabled(b)) return;
             if (b == bClose) Close();
             else if (b == bMin) WindowState = FormWindowState.Minimized;
-            else if (b == bChange) { if (ChooseFolder()) StartCheck(false); }
+            else if (b == bChange) { if (ChooseFolder()) { OfferDefender(); StartCheck(false); } }
             else if (b == bCheck) StartCheck(false);
             else if (b == bOpen) OpenQuarantine();
             else if (b == bRepair) RepairGame();
