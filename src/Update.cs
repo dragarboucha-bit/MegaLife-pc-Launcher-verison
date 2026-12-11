@@ -210,6 +210,8 @@ namespace MegaLife
                         if (line.Length > 0 && !line.StartsWith("#")) m.remove.Add(line);
                     }
                 }
+                // server_files\strict.txt present: only .asi files whose fingerprint is in allow\ are kept
+                m.strictasi = File.Exists(Path.Combine(serverFiles, "strict.txt"));
                 string cleanFile = Path.Combine(serverFiles, "imgclean.json");
                 if (File.Exists(cleanFile)) m.imgclean = ser.Deserialize<List<ManifestFile>>(File.ReadAllText(cleanFile, Encoding.UTF8));
 

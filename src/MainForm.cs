@@ -594,6 +594,16 @@ namespace MegaLife
                 }
                 AddLog("Closed a running gta_sa.exe");
             }
+            string tool = GameGuard.FindTool();
+            if (tool != null)
+            {
+                MessageBox.Show(this,
+                    "A cheat / memory tool is open on this PC:\n\n  " + tool + "\n\nClose it, then press PLAY again.\n" +
+                    "While you play, the launcher closes the game if such a program is opened or a DLL is injected.",
+                    Config.AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AddLog("PLAY blocked: " + tool);
+                return;
+            }
             StartCheck(true);   // protection and files are always checked right before the game starts
         }
 
@@ -679,6 +689,7 @@ namespace MegaLife
                     else if (l >= 3594) System.Threading.Thread.Sleep((l - 3593) * 1000);
                     int pid = GameStart.Launch(gta, server, name);
                     CrashWatch.Start(pid, OnGameCrash);   // tells which file crashed the game, if it crashes
+                    GameGuard.Start(pid, gta, OnGuardHit); // cheat tools / injected DLLs while the game runs
                 }
                 catch (Exception ex) { error = ex.Message; }
                 Ui(delegate
@@ -698,6 +709,35 @@ namespace MegaLife
             });
             t.IsBackground = true;
             t.Start();
+        }
+
+        // Called by GameGuard (worker thread) after it closed the game.
+        void OnGuardHit(string why)
+        {
+            Ui(delegate
+            {
+                AddLog("Protection closed the game: " + why);
+                if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+                Activate();
+                MessageBox.Show(this, "The game was closed by the Mega Life protection:\n\n" + why +
+                    "\n\nCheats, memory tools and injected DLLs are not allowed. If this is a normal program, " +
+                    "close it and send %APPDATA%\\MegaLifeLauncher\\guard.log to the Mega Life staff.",
+                    Config.AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            });
+        }
+
+        // The protection only runs while the launcher is open: closing it closes the game.
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (GameGuard.Running && e.CloseReason == CloseReason.UserClosing)
+            {
+                DialogResult r = MessageBox.Show(this,
+                    "GTA San Andreas is running. The launcher must stay open while you play (it is the Mega Life protection).\n\nClose the launcher AND the game?",
+                    Config.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (r != DialogResult.Yes) { e.Cancel = true; return; }
+            }
+            GameGuard.StopGame();
+            base.OnFormClosing(e);
         }
 
         // Called by CrashWatch (worker thread) when SA-MP reports a crash.

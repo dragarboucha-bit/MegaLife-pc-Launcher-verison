@@ -16,9 +16,9 @@ namespace MegaLife
     static class Config
     {
         public const string AppName = "Mega Life Launcher";
-        public const string AppVersion = "1.0.6";
+        public const string AppVersion = "1.0.7";
         // BDEL HADY: +1 for every new launcher you publish (pc.json "launcher.build" tells players to update)
-        public const int AppBuild = 7;
+        public const int AppBuild = 8;
 
         // Online list of files + launcher update (pc.json in the public GitHub repo). The files themselves
         // come from the MediaFire ZIP written in pc.json ("pack"); launcher.cfg can still point elsewhere for tests.
@@ -256,7 +256,8 @@ namespace MegaLife
         public List<ManifestFile> img { get; set; }       // models put inside an IMG archive: "models/gta3.img/wmymech.dff"
         public List<ManifestAllow> allow { get; set; }
         public List<string> remove { get; set; }          // old files of ours to take away: "models/txd/old.txd", "models/gta3.img/old.dff"
-        public List<ManifestFile> imgclean { get; set; }  // original GTA skins / cars inside an IMG ("models/gta3.img/infernus.dff", sha256 of the entry)
+        public List<ManifestFile> imgclean { get; set; }
+        public bool strictasi { get; set; }               // true: the .asi name list (SafeAsi) is ignored, only "allow" fingerprints are kept  // original GTA skins / cars inside an IMG ("models/gta3.img/infernus.dff", sha256 of the entry)
         public ManifestPack pack { get; set; }          // ZIP (MediaFire / GitHub) that holds files/, plugins/, img/
         public ManifestLauncher launcher { get; set; }  // newest launcher: players with an older build update
     }
@@ -893,7 +894,8 @@ namespace MegaLife
                 try
                 {
                     if (ours.Contains(rel.Replace('\\', '/'))) continue;
-                    if (Array.IndexOf(SafeAsi, Path.GetFileName(full).ToLowerInvariant()) >= 0) continue;
+                    // by name only when the server is not strict: a cheat renamed widescreenfix.asi would pass otherwise
+                    if (!(m != null && m.strictasi) && Array.IndexOf(SafeAsi, Path.GetFileName(full).ToLowerInvariant()) >= 0) continue;
                     if (allow.Count > 0 && allow.Contains(Util.Sha256File(full))) continue;
                     RemoveFile(full, Path.Combine(qdir, rel));
                     res.Removed.Add(rel);
