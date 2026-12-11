@@ -1,6 +1,7 @@
 // Mega Life Launcher - entry point.
 //   MegaLifeLauncher.exe                           the launcher
 //   MegaLifeLauncher.exe --make-manifest <folder>  admin: writes <folder>\manifest.json (see make_manifest.bat)
+//   MegaLifeLauncher.exe --img-clean <GTA folder>   admin: imgclean.json = fingerprints of the original skins / cars
 //   MegaLifeLauncher.exe --make-release <folder>   admin: release\ (2 ZIPs for MediaFire + pc.json), see make_release.bat
 using System;
 using System.Runtime.InteropServices;
@@ -24,6 +25,11 @@ namespace MegaLife
             if (args.Length >= 2 && args[0] == "--make-manifest")
             {
                 ManifestBuilder.Run(args[1]);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--img-clean")
+            {
+                ImgPatch.MakeCleanList(args[1]);
                 return;
             }
             if (args.Length >= 2 && args[0] == "--make-release")

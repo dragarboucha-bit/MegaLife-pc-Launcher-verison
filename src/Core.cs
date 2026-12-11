@@ -255,6 +255,8 @@ namespace MegaLife
         public List<ManifestFile> client { get; set; }    // SA-MP 0.3.DL client (samp.dll, samp.saa...): always installed
         public List<ManifestFile> img { get; set; }       // models put inside an IMG archive: "models/gta3.img/wmymech.dff"
         public List<ManifestAllow> allow { get; set; }
+        public List<string> remove { get; set; }          // old files of ours to take away: "models/txd/old.txd", "models/gta3.img/old.dff"
+        public List<ManifestFile> imgclean { get; set; }  // original GTA skins / cars inside an IMG ("models/gta3.img/infernus.dff", sha256 of the entry)
         public ManifestPack pack { get; set; }          // ZIP (MediaFire / GitHub) that holds files/, plugins/, img/
         public ManifestLauncher launcher { get; set; }  // newest launcher: players with an older build update
     }
@@ -561,6 +563,8 @@ namespace MegaLife
             if (m.plugins == null) m.plugins = new List<ManifestFile>();
             if (m.client == null) m.client = new List<ManifestFile>();
             if (m.img == null) m.img = new List<ManifestFile>();
+            if (m.remove == null) m.remove = new List<string>();
+            if (m.imgclean == null) m.imgclean = new List<ManifestFile>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             string[] folders = { "files", "plugins", "client", "img" };
             for (int pass = 0; pass < 4; pass++)
@@ -802,8 +806,10 @@ namespace MegaLife
             "skygfx.asi", "widescreenfix.asi", "gtasa.widescreenfix.asi", "fpslimit.asi", "fpsboost by dapo.asi"
         };
 
-        // modloader keeps its graphics / model mods (.asi such as SkyGfx): only scripts are taken out there.
+        // modloader keeps its graphics mods (.asi such as SkyGfx); scripts are taken out, and so are models /
+        // textures: only the skins and cars of the update server (pc.json) are allowed.
         static readonly string[] ModloaderScriptExt = { ".cs", ".cleo", ".sf", ".lua", ".luac" };
+        static readonly string[] ModelExt = { ".dff", ".txd", ".col", ".ifp", ".img", ".ide", ".ipl" };
 
         // Removes cheat / mod loaders from the game folder. Files whose SHA-256 is in manifest "allow" are kept.
         // "Removed" = moved to <game>\_MegaLife\quarantine\<date>\ (or erased when cheats=delete).
@@ -893,6 +899,69 @@ namespace MegaLife
                     res.Removed.Add(rel);
                 }
                 catch (Exception ex) { res.Failed.Add(rel + " (" + ex.Message + ")"); }
+            }
+
+            // 4. models / textures the player put in modloader (skins, cars...): only ours are allowed
+            string ml = Path.Combine(root, "modloader");
+            if (Directory.Exists(ml))
+            {
+                string[] mf = new string[0];
+                try { mf = Directory.GetFiles(ml, "*", SearchOption.AllDirectories); }
+                catch (Exception ex) { res.Failed.Add("modloader\\ (" + ex.Message + ")"); }
+                foreach (string f in mf)
+                {
+                    if (Array.IndexOf(ModelExt, Path.GetExtension(f).ToLowerInvariant()) < 0) continue;
+                    string rel = Path.GetFullPath(f).Substring(root.Length);
+                    try
+                    {
+                        if (ours.Contains(rel.Replace('\\', '/'))) continue;
+                        RemoveFile(f, Path.Combine(qdir, rel));
+                        res.Removed.Add(rel);
+                    }
+                    catch (Exception ex) { res.Failed.Add(rel + " (" + ex.Message + ")"); }
+                }
+            }
+
+            if (m != null)
+            {
+                // 5. files of ours that left the server ("remove"): loose files go to the quarantine, models we
+                //    had put inside an IMG get the original GTA model back (saved when we replaced it)
+                foreach (string r in m.remove)
+                {
+                    if (string.IsNullOrEmpty(r)) continue;
+                    string rr = r.Replace('\\', '/');
+                    if (ours.Contains(rr)) continue;                        // still on the server
+                    try
+                    {
+                        if (ImgPatch.ValidPath(rr))
+                        {
+                            if (ImgPatch.RestoreOriginal(gta, rr)) res.Removed.Add(rr + " (original GTA model back)");
+                            continue;
+                        }
+                        string norm = Util.NormalizeRel(rr);
+                        if (norm == null || !Util.HasDataExt(norm)) continue; // only data files, never .exe / .dll
+                        string full = Util.Inside(gta, norm);
+                        if (full == null || !File.Exists(full)) continue;
+                        RemoveFile(full, Path.Combine(qdir, norm.Replace('/', '\\')));
+                        res.Removed.Add(norm);
+                    }
+                    catch (Exception ex) { res.Failed.Add(rr + " (" + ex.Message + ")"); }
+                }
+
+                // 6. original GTA skins / cars inside the IMG archives must not be changed by the player
+                //    (ours from "img" are skipped). GTA files are not shipped: the player restores the original.
+                try
+                {
+                    var mine = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (ManifestFile q in m.img) mine.Add(q.path);
+                    foreach (string bad in ImgPatch.CheckClean(gta, m.imgclean, mine))
+                    {
+                        // one of ours that left the server: the original saved by the launcher goes back
+                        if (ImgPatch.RestoreOriginal(gta, bad)) { res.Removed.Add(bad + " (original GTA model back)"); continue; }
+                        res.Failed.Add(bad + " was changed (modded skin / car): put the original GTA file back (reinstall GTA or restore models\\gta3.img)");
+                    }
+                }
+                catch (Exception ex) { res.Failed.Add("IMG check (" + ex.Message + ")"); }
             }
             return res;
         }
@@ -1048,6 +1117,139 @@ namespace MegaLife
                     }
                     return Util.Hex(sha.ComputeHash(buf)) == f.sha256;
                 }
+            }
+        }
+
+        // sha256 of a whole entry (all its sectors), null when the name is not in the archive
+        static string EntrySha(FileStream fs, string name)
+        {
+            uint off; ushort sec; long dp;
+            if (Find(fs, name, out off, out sec, out dp) < 0) return null;
+            byte[] buf = new byte[(long)sec * Sector];
+            fs.Position = (long)off * Sector;
+            int got = 0;
+            while (got < buf.Length)
+            {
+                int n = fs.Read(buf, got, buf.Length - got);
+                if (n <= 0) break;
+                got += n;
+            }
+            using (var sha = new SHA256CryptoServiceProvider()) return Util.Hex(sha.ComputeHash(buf, 0, got));
+        }
+
+        // Paths from "imgclean" whose entry is not the original any more. The result is remembered while the
+        // archive does not change (size + time), so the check is only slow once after an update.
+        public static List<string> CheckClean(string gta, List<ManifestFile> clean, HashSet<string> skip)
+        {
+            var bad = new List<string>();
+            if (clean == null || clean.Count == 0) return bad;
+            var byArchive = new Dictionary<string, List<ManifestFile>>(StringComparer.OrdinalIgnoreCase);
+            foreach (ManifestFile c in clean)
+            {
+                if (c == null || !ValidPath(c.path) || !Util.IsSha(c.sha256) || skip.Contains(c.path)) continue;
+                string a = c.path.Substring(0, c.path.LastIndexOf('/'));
+                List<ManifestFile> l;
+                if (!byArchive.TryGetValue(a, out l)) { l = new List<ManifestFile>(); byArchive[a] = l; }
+                l.Add(c);
+            }
+            foreach (KeyValuePair<string, List<ManifestFile>> kv in byArchive)
+            {
+                string archive = Util.Inside(gta, kv.Key);
+                if (archive == null || !File.Exists(archive)) continue;
+                var fi = new FileInfo(archive);
+                var sig = new StringBuilder();
+                foreach (ManifestFile c in kv.Value) sig.Append(c.path).Append(c.sha256);
+                string stamp;
+                using (var sha = new SHA256CryptoServiceProvider())
+                    stamp = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks + ":" + Util.Hex(sha.ComputeHash(Encoding.UTF8.GetBytes(sig.ToString()))).Substring(0, 16);
+                string okFile = Path.Combine(Path.Combine(gta, Util.OwnDir), "imgclean_" + Path.GetFileName(archive) + ".ok");
+                try { if (File.Exists(okFile) && File.ReadAllText(okFile) == stamp) continue; }
+                catch { }
+                int before = bad.Count;
+                using (var fs = new FileStream(archive, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    foreach (ManifestFile c in kv.Value)
+                    {
+                        string name = c.path.Substring(c.path.LastIndexOf('/') + 1);
+                        string got = EntrySha(fs, name);
+                        if (got != null && !string.Equals(got, c.sha256, StringComparison.OrdinalIgnoreCase)) bad.Add(c.path);
+                    }
+                }
+                if (bad.Count == before)
+                {
+                    try { Directory.CreateDirectory(Path.GetDirectoryName(okFile)); File.WriteAllText(okFile, stamp); }
+                    catch { }
+                }
+            }
+            return bad;
+        }
+
+        // Puts back the original model saved by Apply (backup\img\<archive>\<name>). False when there is none.
+        public static bool RestoreOriginal(string gta, string rel)
+        {
+            int cut = rel.LastIndexOf('/');
+            string name = rel.Substring(cut + 1);
+            string archive = Util.Inside(gta, rel.Substring(0, cut));
+            if (archive == null || !File.Exists(archive)) return false;
+            string bfile = Path.Combine(Path.Combine(Path.Combine(Path.Combine(gta, Util.OwnDir), "backup"), "img"), Path.Combine(Path.GetFileName(archive), name));
+            if (!File.Exists(bfile)) return false;
+            var f = new ManifestFile();
+            f.path = rel;
+            Apply(gta, f, bfile);
+            File.Delete(bfile);                        // the model in the archive is the original again
+            return true;
+        }
+
+        // Admin: MegaLifeLauncher.exe --img-clean <clean GTA folder>  ->  imgclean.json next to the exe.
+        // The skins (data\peds.ide) and cars (data\vehicles.ide) of an UNMODDED GTA: their .dff / .txd entries
+        // in models\gta3.img with the sha256 of each entry. Only fingerprints, no GTA file is copied.
+        public static void MakeCleanList(string gtaDir)
+        {
+            try
+            {
+                var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string ide in new string[] { "peds.ide", "vehicles.ide" })
+                {
+                    string file = Path.Combine(Path.Combine(gtaDir, "data"), ide);
+                    if (!File.Exists(file)) throw new Exception("data\\" + ide + " not found: choose the GTA San Andreas folder");
+                    foreach (string raw in File.ReadAllLines(file))
+                    {
+                        string line = raw.Trim();
+                        if (line.Length == 0 || line.StartsWith("#") || !char.IsDigit(line[0])) continue;
+                        string[] p = line.Split(',');
+                        if (p.Length < 3) continue;
+                        string model = p[1].Trim(), txd = p[2].Trim();
+                        if (model.Length > 0) names.Add(model + ".dff");
+                        if (txd.Length > 0 && txd != "null") names.Add(txd + ".txd");
+                    }
+                }
+                string archive = Path.Combine(Path.Combine(gtaDir, "models"), "gta3.img");
+                var js = new StringBuilder();
+                js.Append("[");
+                int n = 0;
+                using (var fs = new FileStream(archive, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    var list = new List<string>(names);
+                    list.Sort(StringComparer.OrdinalIgnoreCase);
+                    foreach (string name in list)
+                    {
+                        string sha = EntrySha(fs, name);
+                        if (sha == null) continue;
+                        js.Append(n == 0 ? "\r\n" : ",\r\n");
+                        js.Append("    {\"path\": \"models/gta3.img/").Append(name.ToLowerInvariant()).Append("\", \"sha256\": \"").Append(sha).Append("\"}");
+                        n++;
+                    }
+                }
+                js.Append("\r\n]\r\n");
+                string outFile = Path.Combine(Config.ExeDir, "imgclean.json");
+                File.WriteAllText(outFile, js.ToString(), new UTF8Encoding(false));
+                MessageBox.Show("imgclean.json written: " + n + " skins / cars.\n\n" + outFile +
+                    "\n\nUse an UNMODDED GTA folder: every model in it becomes the only allowed one.",
+                    Config.AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("imgclean.json could not be written:\n" + ex.Message, Config.AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

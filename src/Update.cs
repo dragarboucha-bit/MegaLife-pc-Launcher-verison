@@ -198,6 +198,21 @@ namespace MegaLife
                 ser.MaxJsonLength = 16 * 1024 * 1024;
                 Manifest m = ser.Deserialize<Manifest>(File.ReadAllText(manifestFile, Encoding.UTF8));
 
+                // server_files\remove.txt: one old file of ours per line ("models/txd/old.txd", "models/gta3.img/old.dff")
+                // server_files\imgclean.json: made by --img-clean from an unmodded GTA (original skins / cars)
+                string removeFile = Path.Combine(serverFiles, "remove.txt");
+                if (File.Exists(removeFile))
+                {
+                    m.remove = new List<string>();
+                    foreach (string raw in File.ReadAllLines(removeFile))
+                    {
+                        string line = raw.Trim().Replace('\\', '/');
+                        if (line.Length > 0 && !line.StartsWith("#")) m.remove.Add(line);
+                    }
+                }
+                string cleanFile = Path.Combine(serverFiles, "imgclean.json");
+                if (File.Exists(cleanFile)) m.imgclean = ser.Deserialize<List<ManifestFile>>(File.ReadAllText(cleanFile, Encoding.UTF8));
+
                 // 1) game files pack: files/..., plugins/..., img/... (only what is in the manifest)
                 string pack = Path.Combine(outDir, "MegaLife_PC_Files.zip");
                 Util.TryDelete(pack);
