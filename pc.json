@@ -1,5 +1,5 @@
 {
-  "version": "a4fb8726b4b1",
+  "version": "9f200f984b53",
   "winter": true,
   "files": [
     {
@@ -323,8 +323,8 @@
     },
     {
       "path": "models/gta3.img/ambulan.txd",
-      "size": 3218532,
-      "sha256": "c4ae95c6f668ddf3aaf020236019ecf532de8d4e4d5474aafaf28b96ea00d23b"
+      "size": 2999976,
+      "sha256": "7a612872babbb2f3e98596117984399a7db83a27ab3fcb05f73feb9f33dd3c3b"
     }
   ],
   "allow": [
@@ -336,8 +336,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "a4fb8726b4b1bd3cf87a657df4c37a6a7cf800035d6b0f3899bf1d2c2865981a",
-    "size": 52753425
+    "sha256": "9f200f984b53f01468ae31b5ec55f8e56855c79173571408b78c4381f07c6cd5",
+    "size": 52724751
   },
   "launcher": {
     "build": 1,
