@@ -16,7 +16,7 @@ namespace MegaLife
     static class Config
     {
         public const string AppName = "Mega Life Launcher";
-        public const string AppVersion = "1.0.7";
+        public const string AppVersion = "1.0.8";
         // BDEL HADY: +1 for every new launcher you publish (pc.json "launcher.build" tells players to update)
         public const int AppBuild = 8;
 
@@ -804,7 +804,9 @@ namespace MegaLife
             "sensfix.asi", "sensfix xy.asi", "sensfix_xy.asi", "y-axis_sensitivity_fix_gta3vcsa.asi",
             "noshadows.asi", "normalmap.asi", "normalmapfix.asi", "colormod.asi", "ccolor_fast.asi", "ccolor_slow.asi",
             "fix_skygrad.asi", "fix_sizemap.asi", "flickr.asi", "crashes.asi", "anticrasher037.asi",
-            "skygfx.asi", "widescreenfix.asi", "gtasa.widescreenfix.asi", "fpslimit.asi", "fpsboost by dapo.asi"
+            "skygfx.asi", "widescreenfix.asi", "gtasa.widescreenfix.asi", "fpslimit.asi", "fpsboost by dapo.asi",
+            // limit adjusters: heavy HD cars (the 198 ambulance) stay untextured on PC without more streaming memory
+            "iii.vc.sa.limitadjuster.asi", "$fastman92limitadjuster.asi", "fastman92limitadjuster.asi", "streammemfix.asi"
         };
 
         // modloader keeps its graphics mods (.asi such as SkyGfx); scripts are taken out, and so are models /
