@@ -1,5 +1,5 @@
 {
-  "version": "71174af6e37d",
+  "version": "a4fb8726b4b1",
   "winter": true,
   "files": [
     {
@@ -319,12 +319,12 @@
     {
       "path": "models/gta3.img/ambulan.dff",
       "size": 7559168,
-      "sha256": "cf3b24c3de1fa7e488c24026d7eeda2a5423b92da75bf3a005fc3838ec6e6e20"
+      "sha256": "a266a36a31188d479bf6ea5aa9d32edddc00ef4a1d05b7a3b144b2fa655a5305"
     },
     {
       "path": "models/gta3.img/ambulan.txd",
       "size": 3218532,
-      "sha256": "9302ec4ad5821f238e503f317d91c6e33aedd4ce44b886acf2f6015907b958cb"
+      "sha256": "c4ae95c6f668ddf3aaf020236019ecf532de8d4e4d5474aafaf28b96ea00d23b"
     }
   ],
   "allow": [
@@ -336,8 +336,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "71174af6e37d5b46ae5fde49d4b97d1102a6f59b1266eb510f7378e74c05882f",
-    "size": 52753420
+    "sha256": "a4fb8726b4b1bd3cf87a657df4c37a6a7cf800035d6b0f3899bf1d2c2865981a",
+    "size": 52753425
   },
   "launcher": {
     "build": 1,
