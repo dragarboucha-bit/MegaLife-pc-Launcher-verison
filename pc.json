@@ -384,15 +384,15 @@
     {
       "id": "medium",
       "name": "Medium",
-      "enabled": false,
-      "size_label": "",
-      "description": "Better textures and models, for most PCs.",
-      "url": "",
+      "enabled": true,
+      "size_label": "1.1 GB",
+      "description": "Better textures and roads, for most PCs: SA-MP 0.3.7, CLEO, MoonLoader, modloader, FPS boost.",
+      "url": "https://cdn.mega-life.top/MEDUIM.zip",
       "mirror": "",
       "sha256": "",
       "size": 0,
-      "version": "",
-      "integrity_url": ""
+      "version": "1",
+      "integrity_url": "https://raw.githubusercontent.com/dragarboucha-bit/megalife-pc-launcher-verison/main/integrity_medium.json"
     },
     {
       "id": "high",

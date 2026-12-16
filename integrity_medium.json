@@ -1,0 +1,334 @@
+{
+  "version": "medium-1",
+  "generated": "2026-12-16 23:43 UTC",
+  "watch_dirs": [
+    "cleo",
+    "moonloader",
+    "sampfuncs",
+    "modloader",
+    "scripts",
+    "plugins"
+  ],
+  "code_ext": [
+    ".asi",
+    ".dll",
+    ".exe",
+    ".cs",
+    ".cleo",
+    ".lua",
+    ".luac",
+    ".sf"
+  ],
+  "ignore": [
+    "moonloader/lib/",
+    "moonloader/config/",
+    "moonloader/resource/"
+  ],
+  "files": [
+    {
+      "path": "anticrasher037.asi",
+      "size": 91136,
+      "sha256": "25dfa030c08f58fec7f29a1673d1090513a8a60caa6407cf8624458fc64258ad"
+    },
+    {
+      "path": "bass.dll",
+      "size": 124060,
+      "sha256": "81a0bf6f6485d6e239b044a1b57e773c8c10c5d67352d4642ee25a8bff241515"
+    },
+    {
+      "path": "CLEO.asi",
+      "size": 149504,
+      "sha256": "cd398fdb1166f24b1145796492e131dcb3937b0060c372aaec0d49b12282734f"
+    },
+    {
+      "path": "cleo/anticrasher037.cs",
+      "size": 18416,
+      "sha256": "f623ecbbac0e0220b4b10c2edeb29b7b8bb6e374da3414c1c1f46feed22f52ab"
+    },
+    {
+      "path": "cleo/Car Speed FPS Fix (Junior_Djjr).cs",
+      "size": 88,
+      "sha256": "70ba3dd70d9744a453ad211ee1d9fafba0ec815a61d52357ed9fa3c073f72111"
+    },
+    {
+      "path": "cleo/Car_Speed_FPS_Fix_Junior_Djjr.cs",
+      "size": 88,
+      "sha256": "70ba3dd70d9744a453ad211ee1d9fafba0ec815a61d52357ed9fa3c073f72111"
+    },
+    {
+      "path": "cleo/CCleaner v3.5 by Dapo Show.cs",
+      "size": 10807,
+      "sha256": "6f4389c466adc18e2f4041efbfcc421ebc441e5c9c2319c940cddfab4467768d"
+    },
+    {
+      "path": "cleo/DistFogEdit by Dapo Show.cs",
+      "size": 4338,
+      "sha256": "4b5ccac663eae0d0250f9b3391bbc19e235f2d6aac509069fc1ff772b158937a"
+    },
+    {
+      "path": "cleo/FileSystemOperations.cleo",
+      "size": 4096,
+      "sha256": "2cf06e8765375678d08061725fbe241a04c1182c2c91cc09ced8e7885336978b"
+    },
+    {
+      "path": "cleo/FPSUnlock.cs",
+      "size": 17929,
+      "sha256": "8c7f40bb90ac492758dd51863cbc6c46a9993160cd76e93c3e3de96abd02de35"
+    },
+    {
+      "path": "cleo/GxtHook.cleo",
+      "size": 49152,
+      "sha256": "38f787e6903ecf2344506c64c04ef1aae50bbfc6fc35159bbea55bb2ce70f4ab"
+    },
+    {
+      "path": "cleo/IniFiles.cleo",
+      "size": 4608,
+      "sha256": "019f00457c9f378cb2cb9e3abf87c6d849ab2e973d1c4be9ab579415574e9026"
+    },
+    {
+      "path": "cleo/IntOperations.cleo",
+      "size": 2560,
+      "sha256": "0dcefd111cd17f9b32c0bbb3651baf352a046cad16b6097e5e1d74b61f53c14c"
+    },
+    {
+      "path": "cleo/memfix.cs",
+      "size": 17697,
+      "sha256": "cb51c72dc4c99e7df67aa6eb53261c48aa3d62eb67d8ff8428377c9073c2593c"
+    },
+    {
+      "path": "cleo/memory2048.cs",
+      "size": 17560,
+      "sha256": "1488e08c43d7c2f8ac507cb755e12a223c750c200161ae491af233136ef8c215"
+    },
+    {
+      "path": "cleo/MemoryBoost.cs",
+      "size": 17932,
+      "sha256": "1b9b07a001eff2a58dac976691cc13794803c5ccee551488322c490d694f825b"
+    },
+    {
+      "path": "cleo/noradio.cs",
+      "size": 17927,
+      "sha256": "f7107f81e1e8815570578fc9b75e6fa75337586288da0126fcc3fa2b8db5acae"
+    },
+    {
+      "path": "cleo/Reconnect.cs",
+      "size": 18864,
+      "sha256": "b71a102c71f6e0db49fc985d3c79613420fcd26c9838138b14a00b239991206a"
+    },
+    {
+      "path": "colormod.asi",
+      "size": 110592,
+      "sha256": "7fc3bb164649b04dd0265a80ee33ec434d4fa59e742cc4f42c72717499204066"
+    },
+    {
+      "path": "crashes.asi",
+      "size": 243200,
+      "sha256": "2d60eaab590a62220034aeaf5416b1028494958a97e7d06ca8b3a266cbb22337"
+    },
+    {
+      "path": "CrashRpt1402.dll",
+      "size": 137728,
+      "sha256": "b6739df785b43bfe9504bf0c58e2cef09519007f0ae1318fdee103132540ee44"
+    },
+    {
+      "path": "CrashSender1402.exe",
+      "size": 942592,
+      "sha256": "ca3cbd2f17f923961fff0897d8095d4da9435a2b70fc5c8788820034d618743a"
+    },
+    {
+      "path": "dbghelp.dll",
+      "size": 1080656,
+      "sha256": "9a26ffaffb26fa6549c6da75f76238a903ca723f9dad356fba8d91067fe312fd"
+    },
+    {
+      "path": "eax.dll",
+      "size": 188416,
+      "sha256": "b2da4f1e47ef8054c8390ead0b97d1fbb0c547245b79b8861cfa92ce9ef153fb"
+    },
+    {
+      "path": "fix_sizemap.asi",
+      "size": 7680,
+      "sha256": "2151c8a9c4e87b1eeb4e32b7b664a50d7eea67bc199c5b9cfa2e56dc61c8d9d5"
+    },
+    {
+      "path": "fix_skygrad.asi",
+      "size": 13312,
+      "sha256": "8a1d48dd0104dd78f94f3bf71193fcbe400ebe77d34a1ac607ab27b008b6100c"
+    },
+    {
+      "path": "flickr.asi",
+      "size": 32768,
+      "sha256": "9bbdf766dcb6a8abff3b06d635fc78b0aabe7ccdfe1fa46b2f421b24727631f5"
+    },
+    {
+      "path": "FPSBOOST BY DAPO.asi",
+      "size": 253952,
+      "sha256": "6124a5fdd62933bcbebd07f9af18890bf61e1e4b5e94a9deb63195ac9469f34e"
+    },
+    {
+      "path": "FramerateVigilante.SA.asi",
+      "size": 255488,
+      "sha256": "39b79c0e7ac1df0dd6ba981f426d1964ba31f3034d975cd61191ce1bac9f3f11"
+    },
+    {
+      "path": "gta_sa.exe",
+      "size": 14383616,
+      "sha256": "f01a00ce950fa40ca1ed59df0e789848c6edcf6405456274965885d0929343ac"
+    },
+    {
+      "path": "lua51.dll",
+      "size": 606208,
+      "sha256": "ff976f6e965e3793e278fa9bf5e80b9b226a0b3932b9da764bffc8e41e6cdb60"
+    },
+    {
+      "path": "modloader.asi",
+      "size": 700928,
+      "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.asi.dll",
+      "size": 285184,
+      "sha256": "08bfaadf62cb8d5e93c9d472f219be3d5fe9e68c8c772cb2aa04942027c802f1"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.bank.dll",
+      "size": 293888,
+      "sha256": "abddfe1f653ed406107eb314072a117173ab821f9f233545e1ba11748c2fd315"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.data.dll",
+      "size": 3527680,
+      "sha256": "5eabc8cc52967293f061175d40a7537babae8a7e753ccbd6b15ba11ec646fe88"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.fx.dll",
+      "size": 399872,
+      "sha256": "3f34e574296d230d5da38a10f3f8983754d4d5ba2ea1606548a4b84675a76385"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.movies.dll",
+      "size": 174080,
+      "sha256": "6b146fba86c8210637e66259b3e3a8a1de59df724239c24ef366b24804403ba9"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.scm.dll",
+      "size": 174080,
+      "sha256": "4e1004c96af35c089a2e6df40ef903d7d28c813ba90535876f41a525d95d6cd1"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.sprites.dll",
+      "size": 482304,
+      "sha256": "4bc1043b00b086f1a785fd780e755cf48ca5d10bce89af342f1d3202cbd5f9b5"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.stream.dll",
+      "size": 584192,
+      "sha256": "49fa872faa2cee77835ecce13a84087bcdba7354a4ffc60f2a560b586adb0030"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.text.dll",
+      "size": 206336,
+      "sha256": "9dee51b660e5fa8b47910e0b69ef597cb7a96ba10b1a2d33c643760502f9f866"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.tracks.dll",
+      "size": 212992,
+      "sha256": "a220569ec2ab4ce9aebbb4203e3cd9a17691ab27d58bbf493b3fdd7294376acd"
+    },
+    {
+      "path": "MoonLoader.asi",
+      "size": 2076672,
+      "sha256": "33fcd4256b17c3cc52c96404b04728c71a5f07e914f21aa42a64674d21731a85"
+    },
+    {
+      "path": "moonloader/MegaLife_Sens.lua",
+      "size": 10367,
+      "sha256": "dff64d99c12f7ee75a280df5e9f3a70b66093dc8002674af7eb9fc2c96856b41"
+    },
+    {
+      "path": "moonloader/radarrect.lua",
+      "size": 1718,
+      "sha256": "2aa50cd5ef75171d22dbcacd15e02f982d0db9f027c92fb07077cc47aaa9999b"
+    },
+    {
+      "path": "moonloader/reload_all.lua",
+      "size": 458,
+      "sha256": "1526a13b1be861d7f7d636f8cea7f18d2e3fe3661f172b87fad9d5ed4fdf26db"
+    },
+    {
+      "path": "moonloader/SF Integration.lua",
+      "size": 2422,
+      "sha256": "6c8a75c7d4128b6797fe161068badb4fd26ed07bd10c6fa47acce492d57dec8d"
+    },
+    {
+      "path": "NoShadowsByALFEROV.asi",
+      "size": 21504,
+      "sha256": "8370e749ccc55542dd81057a4b471bf3404c89bd74ca1c05fc08c085b5b27a75"
+    },
+    {
+      "path": "ogg.dll",
+      "size": 36864,
+      "sha256": "4a4f65427e016b3c5ae0d2517a69db5f1cdc7a43d2c0a7957e8da5d6f378f063"
+    },
+    {
+      "path": "rcon.exe",
+      "size": 36864,
+      "sha256": "19f0d6d844f6f14856e3ea88853202b6310edc4726eb0c803710b67f641e596f"
+    },
+    {
+      "path": "RefreshRateFixByDarkP1xel32.asi",
+      "size": 75264,
+      "sha256": "836ef648b3b98cb6bafa116f15728746321f459898859add76f0f54b4e292497"
+    },
+    {
+      "path": "samp.dll",
+      "size": 2199552,
+      "sha256": "7e30f3c9cd99d5e2932410f486e8139affa2dad19bd65ad9c328f6a4071943f7"
+    },
+    {
+      "path": "samp.exe",
+      "size": 412672,
+      "sha256": "f7c4372c8545121938230ae0c9f1d9bd297836e8ad37afa710ee93f2c4791ade"
+    },
+    {
+      "path": "SAMPFUNCS.asi",
+      "size": 1726464,
+      "sha256": "cba1f7178f3fb2207440157ff577930ae0c69e85e838471864e82b0db62eeefb"
+    },
+    {
+      "path": "SAMPGraphicRestore.asi",
+      "size": 72192,
+      "sha256": "da0e1450d499f596986cfa5054403cf1b01d7833007df96b6af006b9e550106b"
+    },
+    {
+      "path": "shadows.asi",
+      "size": 51712,
+      "sha256": "606bd4382efb394ab771625f3664c87417ea9631b1bf183e79883e83be283daf"
+    },
+    {
+      "path": "SilentPatchSA.asi",
+      "size": 282624,
+      "sha256": "1da36a3b6e1f5091d9a039b8df5e7799a0662244972ada534af69c20dc368a37"
+    },
+    {
+      "path": "uninstall_crashes.exe",
+      "size": 50910,
+      "sha256": "04e1e3456d53c7dca2eaa3b54fb3dd527c1ef055008a70907a4ddaa3252a86a9"
+    },
+    {
+      "path": "vorbis.dll",
+      "size": 1060864,
+      "sha256": "fefda850b69e007fceba644483c7616bc07e9f177fc634fb74e114f0d15b0db0"
+    },
+    {
+      "path": "vorbisFile.dll",
+      "size": 18944,
+      "sha256": "a31cbc43a80a6737137500516b6e1973f47e93c24c8599e007f5272747ff0548"
+    },
+    {
+      "path": "vorbisHooked.dll",
+      "size": 65536,
+      "sha256": "a08923479000cec366967fb8259e0920b7aa18859722c7dda1415726bed4774f"
+    }
+  ]
+}
