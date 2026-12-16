@@ -1,5 +1,5 @@
 {
-  "version": "low-2",
+  "version": "low-2b",
   "generated": "2026-12-16 20:33 UTC",
   "watch_dirs": [
     "cleo",
@@ -114,6 +114,56 @@
       "path": "modloader.asi",
       "size": 700928,
       "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.asi.dll",
+      "size": 246272,
+      "sha256": "afb0ba470c7a34641bd343ee8f6d7ad6cc18935b10169a863cf7efc179a76219"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.bank.dll",
+      "size": 293888,
+      "sha256": "6185f80d9145504eaba0ed58c5c72d46fc9b99be59bea6252d531c97f94e00c5"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.data.dll",
+      "size": 3527680,
+      "sha256": "758284b173fff3586f869bc2dd6986927774b4ba204e889cf5e37249d881da86"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.fx.dll",
+      "size": 399872,
+      "sha256": "3a18af61e5d5376c9f73c7b72fc7aecc407aad84e89bf12a87a2cf7c63c93ab7"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.movies.dll",
+      "size": 174080,
+      "sha256": "fdf4f40ad244f11e65806c4b9037230602bf68793123ef8adcf753974c89fe57"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.scm.dll",
+      "size": 174080,
+      "sha256": "e695bb631a95ac12fd4cf2261a4fee37b86cec79d548c98c535bb6c8c713e0d8"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.sprites.dll",
+      "size": 482304,
+      "sha256": "8facf7cbc062c3001df6d9acfcb1034c7c36adddc02b55c5f88409d52152a431"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.stream.dll",
+      "size": 588800,
+      "sha256": "60b28444526a6cedc824769943c291f9c1b89082b11d8c3aea3d8570c7c343a2"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.text.dll",
+      "size": 206336,
+      "sha256": "59bca350a501fe2a01a344274379d3ec17d4b13bc22661934220134ae0eb84da"
+    },
+    {
+      "path": "modloader/.data/plugins/gta3/std.tracks.dll",
+      "size": 212992,
+      "sha256": "b594e15f104e5a1000443e7a8adc07c564ccdb32fd5614a5b93ece1a81719947"
     },
     {
       "path": "MoonLoader.asi",
