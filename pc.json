@@ -374,12 +374,12 @@
       "enabled": true,
       "size_label": "303 MB",
       "description": "Light pack for older PCs and laptops: SA-MP 0.3.7, CLEO, MoonLoader, FPS boost.",
-      "url": "https://www.mediafire.com/file/ulr9vf1h2m2z8wg/SAMP+LOW.zip/file",
-      "mirror": "",
+      "url": "https://cdn.mega-life.top/client.zip",
+      "mirror": "https://www.mediafire.com/file/ulr9vf1h2m2z8wg/SAMP+LOW.zip/file",
       "sha256": "",
       "size": 0,
       "version": "2",
-      "integrity_url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/integrity_low.json"
+      "integrity_url": "https://cdn.mega-life.top/integrity.json"
     },
     {
       "id": "medium",
