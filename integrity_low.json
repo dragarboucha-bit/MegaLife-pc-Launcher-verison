@@ -1,5 +1,5 @@
 {
-  "version": "low-3",
+  "version": "low-4",
   "generated": "2026-12-16 20:33 UTC",
   "watch_dirs": [
     "cleo",
@@ -172,8 +172,8 @@
     },
     {
       "path": "moonloader/MegaLife_Sens.lua",
-      "size": 4330,
-      "sha256": "35758eb7f6c29a82973390d6ce47007c69194d49ca7fd6fe79b753b2dd2374e0"
+      "size": 10367,
+      "sha256": "dff64d99c12f7ee75a280df5e9f3a70b66093dc8002674af7eb9fc2c96856b41"
     },
     {
       "path": "moonloader/sensfix.luac",
