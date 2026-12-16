@@ -1,0 +1,204 @@
+{
+  "version": "low-2",
+  "generated": "2026-12-16 20:33 UTC",
+  "watch_dirs": [
+    "cleo",
+    "moonloader",
+    "sampfuncs",
+    "modloader",
+    "scripts",
+    "plugins"
+  ],
+  "code_ext": [
+    ".asi",
+    ".dll",
+    ".exe",
+    ".cs",
+    ".cleo",
+    ".lua",
+    ".luac",
+    ".sf"
+  ],
+  "ignore": [
+    "moonloader/lib/",
+    "moonloader/config/",
+    "moonloader/resource/"
+  ],
+  "files": [
+    {
+      "path": "bass.dll",
+      "size": 136800,
+      "sha256": "83c170bae6bffe494a5534ad2059f080dd9feb32dd41ec427d70e5d0aa3dd31c"
+    },
+    {
+      "path": "bass_fx.dll",
+      "size": 43008,
+      "sha256": "9786aa5e7b0a6cfa3753550ac0855ec5053ed4f318852b52c73aadd8ca86ee05"
+    },
+    {
+      "path": "basswasapi.dll",
+      "size": 22376,
+      "sha256": "024dcb535b8727c8ccf71aae1ab4ab71bf3938001b555e1218bf2b21f26bb5e0"
+    },
+    {
+      "path": "Chat_ImGui1.2.asi",
+      "size": 250368,
+      "sha256": "784728cc06b21fc6d8d094162236a9f5b568941f802becc06184c81f7408669c"
+    },
+    {
+      "path": "CLEO.asi",
+      "size": 149504,
+      "sha256": "cd398fdb1166f24b1145796492e131dcb3937b0060c372aaec0d49b12282734f"
+    },
+    {
+      "path": "CLEO/FileSystemOperations.cleo",
+      "size": 65024,
+      "sha256": "29a802d73aba522f63c036d13d5c872edb6c445a1b6d6e7fa957b37ce8f5edbc"
+    },
+    {
+      "path": "CLEO/IniFiles.cleo",
+      "size": 4608,
+      "sha256": "019f00457c9f378cb2cb9e3abf87c6d849ab2e973d1c4be9ab579415574e9026"
+    },
+    {
+      "path": "CLEO/IntOperations.cleo",
+      "size": 2560,
+      "sha256": "0dcefd111cd17f9b32c0bbb3651baf352a046cad16b6097e5e1d74b61f53c14c"
+    },
+    {
+      "path": "CLEO/NoShadows.cs",
+      "size": 184,
+      "sha256": "b4e1c4739fcb8fa567dbd15e454c8152e789ac9da679f7855e4632cc143dfefd"
+    },
+    {
+      "path": "crashes.asi",
+      "size": 243200,
+      "sha256": "2d60eaab590a62220034aeaf5416b1028494958a97e7d06ca8b3a266cbb22337"
+    },
+    {
+      "path": "CrashRpt1402.dll",
+      "size": 137728,
+      "sha256": "b6739df785b43bfe9504bf0c58e2cef09519007f0ae1318fdee103132540ee44"
+    },
+    {
+      "path": "CrashSender1402.exe",
+      "size": 942592,
+      "sha256": "ca3cbd2f17f923961fff0897d8095d4da9435a2b70fc5c8788820034d618743a"
+    },
+    {
+      "path": "DistanceCrashFix.asi",
+      "size": 279040,
+      "sha256": "e7cb07e8a48ef7532f5b6f927374b957898292898cba18fe9d28b731d31f1717"
+    },
+    {
+      "path": "eax.dll",
+      "size": 188416,
+      "sha256": "b2da4f1e47ef8054c8390ead0b97d1fbb0c547245b79b8861cfa92ce9ef153fb"
+    },
+    {
+      "path": "FPSBOOST.asi",
+      "size": 253952,
+      "sha256": "6124a5fdd62933bcbebd07f9af18890bf61e1e4b5e94a9deb63195ac9469f34e"
+    },
+    {
+      "path": "gta_sa.exe",
+      "size": 14383616,
+      "sha256": "f01a00ce950fa40ca1ed59df0e789848c6edcf6405456274965885d0929343ac"
+    },
+    {
+      "path": "lua51.dll",
+      "size": 606208,
+      "sha256": "ff976f6e965e3793e278fa9bf5e80b9b226a0b3932b9da764bffc8e41e6cdb60"
+    },
+    {
+      "path": "modloader.asi",
+      "size": 700928,
+      "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
+    },
+    {
+      "path": "MoonLoader.asi",
+      "size": 2076672,
+      "sha256": "33fcd4256b17c3cc52c96404b04728c71a5f07e914f21aa42a64674d21731a85"
+    },
+    {
+      "path": "moonloader/sensfix.luac",
+      "size": 865458,
+      "sha256": "4d2e2420becf77a9984c5bd09bdb30a0787fe27522683ebbb89893aae922a084"
+    },
+    {
+      "path": "ogg.dll",
+      "size": 36864,
+      "sha256": "4a4f65427e016b3c5ae0d2517a69db5f1cdc7a43d2c0a7957e8da5d6f378f063"
+    },
+    {
+      "path": "Optimiser.asi",
+      "size": 56320,
+      "sha256": "73f5e1a5820358114771c96eab9dbc083c08454dcbae01ea079312fcae2040d9"
+    },
+    {
+      "path": "rcon.exe",
+      "size": 36864,
+      "sha256": "19f0d6d844f6f14856e3ea88853202b6310edc4726eb0c803710b67f641e596f"
+    },
+    {
+      "path": "RefreshRateFixByDarkP1xel32.ASI",
+      "size": 75264,
+      "sha256": "836ef648b3b98cb6bafa116f15728746321f459898859add76f0f54b4e292497"
+    },
+    {
+      "path": "samp.dll",
+      "size": 2199552,
+      "sha256": "7e30f3c9cd99d5e2932410f486e8139affa2dad19bd65ad9c328f6a4071943f7"
+    },
+    {
+      "path": "samp.exe",
+      "size": 412672,
+      "sha256": "f7c4372c8545121938230ae0c9f1d9bd297836e8ad37afa710ee93f2c4791ade"
+    },
+    {
+      "path": "samp_debug.exe",
+      "size": 147456,
+      "sha256": "f64d11680442cea5940614177b5ecff866e1e45c07a95cd5564327a94e8101d3"
+    },
+    {
+      "path": "SAMPFUNCS.asi",
+      "size": 1726464,
+      "sha256": "cba1f7178f3fb2207440157ff577930ae0c69e85e838471864e82b0db62eeefb"
+    },
+    {
+      "path": "SAMPUninstall.exe",
+      "size": 57675,
+      "sha256": "a9e0880e266c102b010f1d94716cc45b2d3c07c985abb9bd035a57dcda9a2f50"
+    },
+    {
+      "path": "sampvoice.asi",
+      "size": 3395496,
+      "sha256": "b290356ae21425d1d111056ba7936cf4557a8a4a19445e82fa76bc519e827dcf"
+    },
+    {
+      "path": "skygrad.asi",
+      "size": 13312,
+      "sha256": "8a1d48dd0104dd78f94f3bf71193fcbe400ebe77d34a1ac607ab27b008b6100c"
+    },
+    {
+      "path": "Uninstall.exe",
+      "size": 201199,
+      "sha256": "080e05ce96485665b392e32d39b25e0b3f36ea0b93c7e52942bd146770f9060e"
+    },
+    {
+      "path": "vorbis.dll",
+      "size": 1060864,
+      "sha256": "fefda850b69e007fceba644483c7616bc07e9f177fc634fb74e114f0d15b0db0"
+    },
+    {
+      "path": "vorbisFile.dll",
+      "size": 53760,
+      "sha256": "c33e1bafafd441b42eaa6d322393b9dd700f8a9c13fb2e7780daf49707a46353"
+    },
+    {
+      "path": "vorbisHooked.dll",
+      "size": 65536,
+      "sha256": "a08923479000cec366967fb8259e0920b7aa18859722c7dda1415726bed4774f"
+    }
+  ]
+}
