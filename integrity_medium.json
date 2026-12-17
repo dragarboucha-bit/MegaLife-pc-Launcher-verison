@@ -22,6 +22,7 @@
  "ignore": [
   "modloader/.data/cache/",
   "modloader/.data/config.ini",
+  "modloader/MegaLife_Winter/",
   "modloader/modloader.ini",
   "modloader/modloader.log",
   "moonloader/config/",
