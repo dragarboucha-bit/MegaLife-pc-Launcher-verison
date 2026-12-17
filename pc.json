@@ -346,6 +346,14 @@
     {
       "name": "modloader.asi",
       "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
+    },
+    {
+      "name": "MegaLife_Sens.lua (older version)",
+      "sha256": "35758eb7f6c29a82973390d6ce47007c69194d49ca7fd6fe79b753b2dd2374e0"
+    },
+    {
+      "name": "MegaLife_Sens.lua (older version)",
+      "sha256": "dff64d99c12f7ee75a280df5e9f3a70b66093dc8002674af7eb9fc2c96856b41"
     }
   ],
   "pack": {
