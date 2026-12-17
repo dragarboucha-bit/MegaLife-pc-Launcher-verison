@@ -1,5 +1,5 @@
 {
-  "version": "medium-8",
+  "version": "medium-9",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -237,8 +237,8 @@
     },
     {
       "path": "moonloader/MegaLife_Sens.lua",
-      "size": 12131,
-      "sha256": "cc0028a838eaf808237a4332bacca82eb23095492fe6433937c5d8a393982498"
+      "size": 11623,
+      "sha256": "05509855a3c7ce7c191e6453d05c490d0ce026c730d2f7c89c05c4119c7ff366"
     },
     {
       "path": "NoShadowsByALFEROV.asi",
