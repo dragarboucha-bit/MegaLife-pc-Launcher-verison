@@ -435,5 +435,9 @@
       "version": "",
       "integrity_url": ""
     }
+  ],
+  "early_open_utc": "2026-12-17T19:00:00Z",
+  "admin_sha256": [
+    "9a91872b75c09dbeed81746652738ba9b20326eef780d2786da57a78d7f5f2a9"
   ]
 }
