@@ -387,12 +387,12 @@
     "size": 56031537
   },
   "launcher": {
-    "build": 1,
-    "version": "1.0.0",
+    "build": 8,
+    "version": "1.0.7",
     "force": true,
-    "url": "",
+    "url": "https://cdn.mega-life.top/MegaLifeLauncher.exe",
     "mirror": "",
-    "sha256": ""
+    "sha256": "5baeab5f5d3f6990c161dbfd63ad0d3e726fe4d0f719548462db4ec317ee701c"
   },
   "allow_dirs": [
     "cleo",
