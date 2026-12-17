@@ -1,5 +1,5 @@
 {
-  "version": "medium-1",
+  "version": "medium-2",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -26,11 +26,6 @@
   ],
   "files": [
     {
-      "path": "anticrasher037.asi",
-      "size": 91136,
-      "sha256": "25dfa030c08f58fec7f29a1673d1090513a8a60caa6407cf8624458fc64258ad"
-    },
-    {
       "path": "bass.dll",
       "size": 124060,
       "sha256": "81a0bf6f6485d6e239b044a1b57e773c8c10c5d67352d4642ee25a8bff241515"
@@ -39,11 +34,6 @@
       "path": "CLEO.asi",
       "size": 149504,
       "sha256": "cd398fdb1166f24b1145796492e131dcb3937b0060c372aaec0d49b12282734f"
-    },
-    {
-      "path": "cleo/anticrasher037.cs",
-      "size": 18416,
-      "sha256": "f623ecbbac0e0220b4b10c2edeb29b7b8bb6e374da3414c1c1f46feed22f52ab"
     },
     {
       "path": "cleo/Car Speed FPS Fix (Junior_Djjr).cs",
