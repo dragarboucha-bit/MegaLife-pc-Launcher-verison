@@ -1,5 +1,5 @@
 {
-  "version": "medium-6",
+  "version": "medium-7",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -54,11 +54,6 @@
       "path": "cleo/Car_Speed_FPS_Fix_Junior_Djjr.cs",
       "size": 88,
       "sha256": "70ba3dd70d9744a453ad211ee1d9fafba0ec815a61d52357ed9fa3c073f72111"
-    },
-    {
-      "path": "cleo/CCleaner v3.5 by Dapo Show.cs",
-      "size": 10807,
-      "sha256": "6f4389c466adc18e2f4041efbfcc421ebc441e5c9c2319c940cddfab4467768d"
     },
     {
       "path": "cleo/DistFogEdit by Dapo Show.cs",
@@ -146,19 +141,9 @@
       "sha256": "b2da4f1e47ef8054c8390ead0b97d1fbb0c547245b79b8861cfa92ce9ef153fb"
     },
     {
-      "path": "fix_sizemap.asi",
-      "size": 7680,
-      "sha256": "2151c8a9c4e87b1eeb4e32b7b664a50d7eea67bc199c5b9cfa2e56dc61c8d9d5"
-    },
-    {
       "path": "fix_skygrad.asi",
       "size": 13312,
       "sha256": "8a1d48dd0104dd78f94f3bf71193fcbe400ebe77d34a1ac607ab27b008b6100c"
-    },
-    {
-      "path": "flickr.asi",
-      "size": 32768,
-      "sha256": "9bbdf766dcb6a8abff3b06d635fc78b0aabe7ccdfe1fa46b2f421b24727631f5"
     },
     {
       "path": "FPSBOOST BY DAPO.asi",
@@ -254,11 +239,6 @@
       "path": "moonloader/MegaLife_Sens.lua",
       "size": 10471,
       "sha256": "84df0b7cd2252fd94a8ca0c16ce97ebda02a0f0c11dffbb809fbaedd0073ba06"
-    },
-    {
-      "path": "moonloader/radarrect.lua",
-      "size": 1718,
-      "sha256": "2aa50cd5ef75171d22dbcacd15e02f982d0db9f027c92fb07077cc47aaa9999b"
     },
     {
       "path": "NoShadowsByALFEROV.asi",
