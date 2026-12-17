@@ -455,5 +455,13 @@
       "size": 2582,
       "sha256": "1b596bd951365942af53a12da39d55fb23697e072e1e12add2b59bf9aefdfe8a"
     }
-  ]
+  ],
+  "early_launcher": {
+    "build": 9,
+    "version": "1.0.8",
+    "force": true,
+    "url": "https://cdn.mega-life.top/MegaLife_EarlyAccess.exe",
+    "mirror": "",
+    "sha256": "a62f414a5e238f50919c3550ec0656f9e5d0f84d8222ce4bddfa99322f1f79b6"
+  }
 }
