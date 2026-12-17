@@ -191,6 +191,11 @@
    "sha256": "05509855a3c7ce7c191e6453d05c490d0ce026c730d2f7c89c05c4119c7ff366"
   },
   {
+   "path": "moonloader/MegaLife_Tab.lua",
+   "size": 6573,
+   "sha256": "b08ddf8a69859d83514fcb3cc5d4403f1f56a89851da1ffb0d84e0c2d80b00a2"
+  },
+  {
    "path": "moonloader/sensfix.luac",
    "size": 865458,
    "sha256": "4d2e2420becf77a9984c5bd09bdb30a0787fe27522683ebbb89893aae922a084"
