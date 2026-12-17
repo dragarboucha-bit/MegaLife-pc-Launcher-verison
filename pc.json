@@ -366,6 +366,10 @@
     {
       "name": "MegaLife_Guard.lua (older version)",
       "sha256": "0865d74af74589816c099a81f1e9dc60b6da282954939002b7b9c041119158a6"
+    },
+    {
+      "name": "MegaLife_Guard.lua (older version)",
+      "sha256": "16cdbfd3cedf938dc06c5a6971ea09043052cf27e2eb0b24cc0a70126e0bd6a8"
     }
   ],
   "pack": {
