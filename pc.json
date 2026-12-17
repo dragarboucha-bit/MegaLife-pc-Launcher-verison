@@ -370,6 +370,10 @@
     {
       "name": "MegaLife_Guard.lua (older version)",
       "sha256": "16cdbfd3cedf938dc06c5a6971ea09043052cf27e2eb0b24cc0a70126e0bd6a8"
+    },
+    {
+      "name": "MegaLife_Tab.lua v1",
+      "sha256": "b08ddf8a69859d83514fcb3cc5d4403f1f56a89851da1ffb0d84e0c2d80b00a2"
     }
   ],
   "pack": {
