@@ -1,5 +1,5 @@
 {
-  "version": "medium-5",
+  "version": "medium-6",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -181,6 +181,11 @@
       "sha256": "ff976f6e965e3793e278fa9bf5e80b9b226a0b3932b9da764bffc8e41e6cdb60"
     },
     {
+      "path": "MegaGuard.asi",
+      "size": 89600,
+      "sha256": "fe7306068dd8e34539b58fb034f494b992b86b922a44007d37d3ec7931e2cfd2"
+    },
+    {
       "path": "modloader.asi",
       "size": 700928,
       "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
@@ -239,6 +244,11 @@
       "path": "MoonLoader.asi",
       "size": 2076672,
       "sha256": "33fcd4256b17c3cc52c96404b04728c71a5f07e914f21aa42a64674d21731a85"
+    },
+    {
+      "path": "moonloader/MegaLife_Guard.lua",
+      "size": 1995,
+      "sha256": "0865d74af74589816c099a81f1e9dc60b6da282954939002b7b9c041119158a6"
     },
     {
       "path": "moonloader/MegaLife_Sens.lua",
