@@ -20,11 +20,20 @@
   ".sf"
  ],
  "ignore": [
-  "moonloader/lib/",
+  "modloader/.data/cache/",
+  "modloader/.data/config.ini",
+  "modloader/modloader.ini",
+  "modloader/modloader.log",
   "moonloader/config/",
+  "moonloader/lib/",
   "moonloader/resource/"
  ],
  "files": [
+  {
+   "path": "anim/ped.ifp",
+   "size": 1433248,
+   "sha256": "f7483f49080a0f833dc73ef09aa2224f99a9e90757fa5c2b7db5505cbef33eac"
+  },
   {
    "path": "bass.dll",
    "size": 136800,
@@ -121,9 +130,64 @@
    "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
   },
   {
+   "path": "modloader/.data/CHANGELOG.md",
+   "size": 9679,
+   "sha256": "2973de786cc5a734643848a6acabece04c6d7f82561950dfad065da525a5ba9a"
+  },
+  {
+   "path": "modloader/.data/Command Line Arguments.md",
+   "size": 1187,
+   "sha256": "4666450ff83a215caf6cdc22021df7cd24b488e1c707ccd0fbd2b4cad19f560e"
+  },
+  {
+   "path": "modloader/.data/Leia-me.md",
+   "size": 4602,
+   "sha256": "e39a398fb58dd8d09c647c99e38be0d71b0c2547a57bf34ec76d83e27802efa8"
+  },
+  {
+   "path": "modloader/.data/LICENSE",
+   "size": 1135,
+   "sha256": "fdd80441e323a3ef4df8e47673b1e4cb4a90b54eb3ac0478dad1e69ab19c2d76"
+  },
+  {
+   "path": "modloader/.data/licenses/boost.txt",
+   "size": 1539,
+   "sha256": "00ad852a3b23b6debd5f770b64214d84ac2bd3e9bc4d28180d246106984b388b"
+  },
+  {
+   "path": "modloader/.data/licenses/cereal.txt",
+   "size": 1741,
+   "sha256": "d193d8bde2c5fdc87c957841cb2c219faa9a139d510b14787da779a9b6432442"
+  },
+  {
+   "path": "modloader/.data/licenses/tinympl.txt",
+   "size": 1564,
+   "sha256": "ff9638022eaa2119a4d5c973d4961b7e47de69c7247ba0aa539fa8efa1207f7a"
+  },
+  {
+   "path": "modloader/.data/licenses/utf8-cpp.txt",
+   "size": 1524,
+   "sha256": "c0aa239fbb34c870f73cff1ea03a170a5c25b8b2dbe5c068dda04a6a2086f49f"
+  },
+  {
+   "path": "modloader/.data/modloader.ini.0",
+   "size": 1095,
+   "sha256": "2aac15d6bae1413652afcd2aef1b253687c19d7b4972e9a9d84396be04b7dddd"
+  },
+  {
+   "path": "modloader/.data/plugins.ini.0",
+   "size": 592,
+   "sha256": "2d534da354961d3c285e8cf11545476efd276ccb1d8b314f5f2659185f9c9bdb"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.asi.dll",
    "size": 246272,
    "sha256": "afb0ba470c7a34641bd343ee8f6d7ad6cc18935b10169a863cf7efc179a76219"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.asi.md",
+   "size": 508,
+   "sha256": "91d62f0c7afb4d3088e05b6d609086221ef81cad2249d5fe0ff219e4157ee8b2"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.bank.dll",
@@ -131,9 +195,19 @@
    "sha256": "6185f80d9145504eaba0ed58c5c72d46fc9b99be59bea6252d531c97f94e00c5"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.bank.md",
+   "size": 927,
+   "sha256": "60084b7e4ef6e5dd5372f8df3952f0ea02d6c8ff375164b6acbd35c4dd676371"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.data.dll",
    "size": 3527680,
    "sha256": "758284b173fff3586f869bc2dd6986927774b4ba204e889cf5e37249d881da86"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.data.md",
+   "size": 3665,
+   "sha256": "9294181ca7743f28c078ca13eb259338b2ef74661002a24c92f7a11b70d70f25"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.fx.dll",
@@ -141,9 +215,19 @@
    "sha256": "3a18af61e5d5376c9f73c7b72fc7aecc407aad84e89bf12a87a2cf7c63c93ab7"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.fx.md",
+   "size": 392,
+   "sha256": "500688ac03414bdd17e8d084405b059953dff8ba0e71e8d46009bfb798484f0c"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.movies.dll",
    "size": 174080,
    "sha256": "fdf4f40ad244f11e65806c4b9037230602bf68793123ef8adcf753974c89fe57"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.movies.md",
+   "size": 400,
+   "sha256": "94875bccd5db51562c8bba69e8df96a4769285b7cd84b3cd32ad0a8073b9ed41"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.scm.dll",
@@ -151,9 +235,19 @@
    "sha256": "e695bb631a95ac12fd4cf2261a4fee37b86cec79d548c98c535bb6c8c713e0d8"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.scm.md",
+   "size": 384,
+   "sha256": "294939ab3ec2083d6928f853286c10ce62ac69eb9e212023f4e8cdd43e869798"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.sprites.dll",
    "size": 482304,
    "sha256": "8facf7cbc062c3001df6d9acfcb1034c7c36adddc02b55c5f88409d52152a431"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.sprites.md",
+   "size": 568,
+   "sha256": "0beda69fa492540902619bdd1f41b6878c61448c84755e13ec9fb2dbd64fbfed"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.stream.dll",
@@ -161,14 +255,59 @@
    "sha256": "60b28444526a6cedc824769943c291f9c1b89082b11d8c3aea3d8570c7c343a2"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.stream.md",
+   "size": 1449,
+   "sha256": "69691f4b501abd2b7d815d83e04019d01906c5afd935055afdfb00d17f7f850e"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.text.dll",
    "size": 206336,
    "sha256": "59bca350a501fe2a01a344274379d3ec17d4b13bc22661934220134ae0eb84da"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.text.md",
+   "size": 426,
+   "sha256": "2df452bc48dfedec0f8220baa2fbfc04f5ab81b19878584c6cdfcd64639feee5"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.tracks.dll",
    "size": 212992,
    "sha256": "b594e15f104e5a1000443e7a8adc07c564ccdb32fd5614a5b93ece1a81719947"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.tracks.md",
+   "size": 469,
+   "sha256": "e4881ffdc037d2697fd18f4dc7979046b96974e885b4b7305d37a6c491824a9c"
+  },
+  {
+   "path": "modloader/.data/plugins/plugins.ini",
+   "size": 592,
+   "sha256": "2d534da354961d3c285e8cf11545476efd276ccb1d8b314f5f2659185f9c9bdb"
+  },
+  {
+   "path": "modloader/.data/Profiles.md",
+   "size": 4104,
+   "sha256": "16e02821f3fe05c18a8899c4459f08dd4fed8610c717cdeb5cca44707e9c1e96"
+  },
+  {
+   "path": "modloader/.data/Readme.md",
+   "size": 4341,
+   "sha256": "372de2de0a1fbb18acf47e7cfaf95ec8d8b7b9afe8f5436c43ed3e13e3445c40"
+  },
+  {
+   "path": "modloader/.data/text/1033/menu.fxt",
+   "size": 1379,
+   "sha256": "89e38b1ce8136187631fe44f6e15af89a4de9d1a3b926d713c2aabc18319d561"
+  },
+  {
+   "path": "modloader/[timecyc] low distance/timecyc.dat",
+   "size": 39745,
+   "sha256": "4cc2d7383629ebfc38d1f33041e7b34b1618bd0f6fc75deebb28bf81073c1c36"
+  },
+  {
+   "path": "modloader/timecyc w3 t12/timecyc.dat",
+   "size": 51081,
+   "sha256": "29043cea3ff6a6615afe27d9c82c9b6c95adc726dbbe7ea04239f975365306b0"
   },
   {
    "path": "MoonLoader.asi",
@@ -275,5 +414,9 @@
    "size": 65536,
    "sha256": "a08923479000cec366967fb8259e0920b7aa18859722c7dda1415726bed4774f"
   }
+ ],
+ "full_dirs": [
+  "anim",
+  "modloader"
  ]
 }
