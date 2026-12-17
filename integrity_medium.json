@@ -20,11 +20,30 @@
   ".sf"
  ],
  "ignore": [
-  "moonloader/lib/",
+  "modloader/.data/cache/",
+  "modloader/.data/config.ini",
+  "modloader/modloader.ini",
+  "modloader/modloader.log",
   "moonloader/config/",
+  "moonloader/lib/",
   "moonloader/resource/"
  ],
  "files": [
+  {
+   "path": "anim/anim.img",
+   "size": 11061248,
+   "sha256": "c7f92148f7918e7521810c1dc804da80d4ec775d17c8b65a63d5b7fba212435f"
+  },
+  {
+   "path": "anim/cuts.img",
+   "size": 2088,
+   "sha256": "86db79f67925ae274917bae4654c269bffed10cf4d861189192f01222494c4be"
+  },
+  {
+   "path": "anim/ped.ifp",
+   "size": 1433248,
+   "sha256": "f7483f49080a0f833dc73ef09aa2224f99a9e90757fa5c2b7db5505cbef33eac"
+  },
   {
    "path": "bass.dll",
    "size": 136800,
@@ -181,9 +200,64 @@
    "sha256": "9354beb050850fb4c5188e45241d0aa661b6994b9353064ff1ade90d7aa5fcd8"
   },
   {
+   "path": "modloader/.data/CHANGELOG.md",
+   "size": 10187,
+   "sha256": "d176275dbde5806dcbd33401f5603ce30337d016a87ec1b2490910f6d0db0952"
+  },
+  {
+   "path": "modloader/.data/Command Line Arguments.md",
+   "size": 1187,
+   "sha256": "4666450ff83a215caf6cdc22021df7cd24b488e1c707ccd0fbd2b4cad19f560e"
+  },
+  {
+   "path": "modloader/.data/Leia-me.md",
+   "size": 4636,
+   "sha256": "9ba747f278e93ebae31f1131756ccccf549cf1eaa1c4db00ebd8306abf9b9fec"
+  },
+  {
+   "path": "modloader/.data/LICENSE",
+   "size": 1135,
+   "sha256": "fdd80441e323a3ef4df8e47673b1e4cb4a90b54eb3ac0478dad1e69ab19c2d76"
+  },
+  {
+   "path": "modloader/.data/licenses/boost.txt",
+   "size": 1539,
+   "sha256": "00ad852a3b23b6debd5f770b64214d84ac2bd3e9bc4d28180d246106984b388b"
+  },
+  {
+   "path": "modloader/.data/licenses/cereal.txt",
+   "size": 1741,
+   "sha256": "d193d8bde2c5fdc87c957841cb2c219faa9a139d510b14787da779a9b6432442"
+  },
+  {
+   "path": "modloader/.data/licenses/tinympl.txt",
+   "size": 1564,
+   "sha256": "ff9638022eaa2119a4d5c973d4961b7e47de69c7247ba0aa539fa8efa1207f7a"
+  },
+  {
+   "path": "modloader/.data/licenses/utf8-cpp.txt",
+   "size": 1524,
+   "sha256": "c0aa239fbb34c870f73cff1ea03a170a5c25b8b2dbe5c068dda04a6a2086f49f"
+  },
+  {
+   "path": "modloader/.data/modloader.ini.0",
+   "size": 1095,
+   "sha256": "2aac15d6bae1413652afcd2aef1b253687c19d7b4972e9a9d84396be04b7dddd"
+  },
+  {
+   "path": "modloader/.data/plugins.ini.0",
+   "size": 592,
+   "sha256": "2d534da354961d3c285e8cf11545476efd276ccb1d8b314f5f2659185f9c9bdb"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.asi.dll",
    "size": 285184,
    "sha256": "08bfaadf62cb8d5e93c9d472f219be3d5fe9e68c8c772cb2aa04942027c802f1"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.asi.md",
+   "size": 508,
+   "sha256": "91d62f0c7afb4d3088e05b6d609086221ef81cad2249d5fe0ff219e4157ee8b2"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.bank.dll",
@@ -191,9 +265,19 @@
    "sha256": "abddfe1f653ed406107eb314072a117173ab821f9f233545e1ba11748c2fd315"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.bank.md",
+   "size": 927,
+   "sha256": "60084b7e4ef6e5dd5372f8df3952f0ea02d6c8ff375164b6acbd35c4dd676371"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.data.dll",
    "size": 3527680,
    "sha256": "5eabc8cc52967293f061175d40a7537babae8a7e753ccbd6b15ba11ec646fe88"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.data.md",
+   "size": 3665,
+   "sha256": "9294181ca7743f28c078ca13eb259338b2ef74661002a24c92f7a11b70d70f25"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.fx.dll",
@@ -201,9 +285,19 @@
    "sha256": "3f34e574296d230d5da38a10f3f8983754d4d5ba2ea1606548a4b84675a76385"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.fx.md",
+   "size": 392,
+   "sha256": "500688ac03414bdd17e8d084405b059953dff8ba0e71e8d46009bfb798484f0c"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.movies.dll",
    "size": 174080,
    "sha256": "6b146fba86c8210637e66259b3e3a8a1de59df724239c24ef366b24804403ba9"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.movies.md",
+   "size": 400,
+   "sha256": "94875bccd5db51562c8bba69e8df96a4769285b7cd84b3cd32ad0a8073b9ed41"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.scm.dll",
@@ -211,9 +305,19 @@
    "sha256": "4e1004c96af35c089a2e6df40ef903d7d28c813ba90535876f41a525d95d6cd1"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.scm.md",
+   "size": 384,
+   "sha256": "294939ab3ec2083d6928f853286c10ce62ac69eb9e212023f4e8cdd43e869798"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.sprites.dll",
    "size": 482304,
    "sha256": "4bc1043b00b086f1a785fd780e755cf48ca5d10bce89af342f1d3202cbd5f9b5"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.sprites.md",
+   "size": 568,
+   "sha256": "0beda69fa492540902619bdd1f41b6878c61448c84755e13ec9fb2dbd64fbfed"
   },
   {
    "path": "modloader/.data/plugins/gta3/std.stream.dll",
@@ -221,14 +325,3089 @@
    "sha256": "49fa872faa2cee77835ecce13a84087bcdba7354a4ffc60f2a560b586adb0030"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.stream.md",
+   "size": 1449,
+   "sha256": "69691f4b501abd2b7d815d83e04019d01906c5afd935055afdfb00d17f7f850e"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.text.dll",
    "size": 206336,
    "sha256": "9dee51b660e5fa8b47910e0b69ef597cb7a96ba10b1a2d33c643760502f9f866"
   },
   {
+   "path": "modloader/.data/plugins/gta3/std.text.md",
+   "size": 426,
+   "sha256": "2df452bc48dfedec0f8220baa2fbfc04f5ab81b19878584c6cdfcd64639feee5"
+  },
+  {
    "path": "modloader/.data/plugins/gta3/std.tracks.dll",
    "size": 212992,
    "sha256": "a220569ec2ab4ce9aebbb4203e3cd9a17691ab27d58bbf493b3fdd7294376acd"
+  },
+  {
+   "path": "modloader/.data/plugins/gta3/std.tracks.md",
+   "size": 469,
+   "sha256": "e4881ffdc037d2697fd18f4dc7979046b96974e885b4b7305d37a6c491824a9c"
+  },
+  {
+   "path": "modloader/.data/plugins/plugins.ini",
+   "size": 592,
+   "sha256": "2d534da354961d3c285e8cf11545476efd276ccb1d8b314f5f2659185f9c9bdb"
+  },
+  {
+   "path": "modloader/.data/Profiles.md",
+   "size": 4104,
+   "sha256": "16e02821f3fe05c18a8899c4459f08dd4fed8610c717cdeb5cca44707e9c1e96"
+  },
+  {
+   "path": "modloader/.data/Readme.md",
+   "size": 4382,
+   "sha256": "fea69557880c85bf93e3940e4b4fe064469cb8c6a477304b891458a9bcdb2234"
+  },
+  {
+   "path": "modloader/.data/text/1033/menu.fxt",
+   "size": 1379,
+   "sha256": "89e38b1ce8136187631fe44f6e15af89a4de9d1a3b926d713c2aabc18319d561"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_004.wav",
+   "size": 12734,
+   "sha256": "9335c50c1d6cd1be1399ab6658b4a65a83f52c5d7af89f55ed2d2fa20235c554"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_005.wav",
+   "size": 12734,
+   "sha256": "9335c50c1d6cd1be1399ab6658b4a65a83f52c5d7af89f55ed2d2fa20235c554"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_007.wav",
+   "size": 28884,
+   "sha256": "938490b6cf2e32c8d35af2cc1634befd99bd7070e6ae2f80ee7b6ec9fc7b26fc"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_008.wav",
+   "size": 28884,
+   "sha256": "938490b6cf2e32c8d35af2cc1634befd99bd7070e6ae2f80ee7b6ec9fc7b26fc"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_022.wav",
+   "size": 23588,
+   "sha256": "7573823ac7b08944cf7a4de8a306ac644f4f7e0aaf60532ff378d409a0d16f56"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/sound_023.wav",
+   "size": 23588,
+   "sha256": "7573823ac7b08944cf7a4de8a306ac644f4f7e0aaf60532ff378d409a0d16f56"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/Sound_027.wav",
+   "size": 103086,
+   "sha256": "c1bf6514cce96d9b575bd64417d51e6813364b2155797ea995d39f734c1cc006"
+  },
+  {
+   "path": "modloader/GENRL/bank_137/Sound_028.wav",
+   "size": 103086,
+   "sha256": "c1bf6514cce96d9b575bd64417d51e6813364b2155797ea995d39f734c1cc006"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/admiral.txd",
+   "size": 432,
+   "sha256": "cecb20638524f65b48d4817086fb13752b8c70e675c91782a8abed32eaac4826"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/alpha.txd",
+   "size": 688,
+   "sha256": "51e1a85d9e994fd728001202dd22c4b35217364868e83d72a1f54b0025c579c0"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/ambulan.txd",
+   "size": 568,
+   "sha256": "4d099eadee3bac17775535f64e997a4351068bbf68b31281e271c20a296c5c26"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/androm.txd",
+   "size": 312,
+   "sha256": "0511d64472f21732a1c100d34cc063c744af663b8a2aae0e61692c9bc84db359"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/at400.txd",
+   "size": 680,
+   "sha256": "38591bc7f50cf4688a332fba6f8ae767ee3f5e136a2fd00ff4750fcebd228ded"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/baggage.txd",
+   "size": 568,
+   "sha256": "792576e0ea9f7f8617e9d1f1d2a8ae1a8a665de94f30dc8a7152739bd8775726"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bandito.txd",
+   "size": 592,
+   "sha256": "e5ccb372cc19c89362f44f3ba53d075c620fec81bb08f80a51b9d09383436d04"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/banshee.txd",
+   "size": 496,
+   "sha256": "b05dc87d1b495e7543f55a302fecbb2ac7a9785c5a450ba23e3e15471afc1f5e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/barracks.txd",
+   "size": 1000,
+   "sha256": "a9a99155caede90094818ae4b0e75e447fccd1607c734789a5ed8ee78aafa019"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/beagle.txd",
+   "size": 308,
+   "sha256": "d5c1339e912d8d972decd20d006364ad557bf3f306cd2ead9d2963e71ab6681c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/benson.txd",
+   "size": 860,
+   "sha256": "c1ad23c4ec50dd71be6ed652e0efef80cae71ba453b5e3d7e823dceb48244093"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bf400.txd",
+   "size": 632,
+   "sha256": "bd5b88fca0d4e1bc858b6654a8f78fd13cf075ae9bec011c325cabccd2b112eb"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bfinject.txd",
+   "size": 432,
+   "sha256": "7d9f3226e3777a55dfa7d3a93488790430c5725329d39f8da57ec45a773dc372"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bike.txd",
+   "size": 440,
+   "sha256": "10902ddde14d4f82bc09c749994497dec5ac87aaee41778287f59729bfcc3758"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/blade.txd",
+   "size": 568,
+   "sha256": "ed0377fa352c9a8b10c2e093c016bbf50f63f72d0eddd7de4fe89e233962be02"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/blistac.txd",
+   "size": 312,
+   "sha256": "1f05a64e27967b9ed8d03b1642554923f5d3ebb470c344cbeba2a82efc39b1a7"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bloodra.txd",
+   "size": 700,
+   "sha256": "f527da67e0dd22a8bad44df45952f53b3e8aa35b591338354a6a05052b97efd1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bloodrb.txd",
+   "size": 896,
+   "sha256": "27e0c58bd8ab343b6eb577e718916b1f3f5758d3a00aa1485dafb4f02f169505"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bmx.txd",
+   "size": 744,
+   "sha256": "5c485d8828bc2710f6f93c3dbff79cc65016e4695d8069c84978d96d3aabf2b3"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bobcat.txd",
+   "size": 684,
+   "sha256": "a1e91de411b497905331fdbe5eb45bf6dc6e2eb688a98e4260a78e5bac44cb6e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/boxville.txd",
+   "size": 744,
+   "sha256": "1dccb7e5637c84521c87c02aa6e9c620c4b157dfa83c1008c775b0579d329491"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bravura.txd",
+   "size": 432,
+   "sha256": "60e8f2f29284264a71b00508b85449b24cbb35e3a4ef460340f5ad9a068aa74b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/broadway.txd",
+   "size": 808,
+   "sha256": "e3dea872f3952e9bcd9868a493c4362115fac683b6c529a3f150519ac141052c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/buccanee.txd",
+   "size": 432,
+   "sha256": "0a48bf012b20094e8417c308fca1d23a0518a26493512a71fd49a85a40484233"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/buffalo.txd",
+   "size": 336,
+   "sha256": "320818b6af9edadbb91c6a5f4344abd08768ca7bd37d0333ee7e0e8c1d16c075"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bullet.txd",
+   "size": 176,
+   "sha256": "bb06fbbc6fbbb34c01e7be80875e47aee214bd906ee3b394c1fe439a1f5a88f5"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/burrito.txd",
+   "size": 432,
+   "sha256": "016ad3f688cbf98d1e203b5239577587e5862f32e636b8bcc02918bdf779507d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/bus.txd",
+   "size": 620,
+   "sha256": "a67526621caf74cd6aeb67c0961b6651ac7396eb720f955429727890c9190466"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cabbie.txd",
+   "size": 624,
+   "sha256": "0466bd25fe6ed8eb955e5327b49da814e1735552598ed65d34fd67c61f88991e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/caddy.txd",
+   "size": 688,
+   "sha256": "450e5f07470f64403a31c7392670d36958372564ce5044d3c8a7ba14994f8e2f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cadrona.txd",
+   "size": 432,
+   "sha256": "97e5ade3e98dd1cade20aa47e8fb6d1b72e2974e78262c1f6160cfef4706cba4"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/camper.txd",
+   "size": 312,
+   "sha256": "6c014fb99a082828cd8720bc0edd99bdc9f6c2a3e5e1f80fe5b65e2eb3e6b708"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cargobob.txd",
+   "size": 428,
+   "sha256": "1d31f336466b4211cbc5028be95cd5af7a718f2c474d32cb159cd974adb5a655"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cement.txd",
+   "size": 564,
+   "sha256": "26004ecd379d9bd202a8f168c75ab796732e34d7dd7fa52cc401a8719951df04"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cheetah.txd",
+   "size": 184,
+   "sha256": "07c5db312871aff2a9629b53091888e882b76574b55a554f81f7d04d34aeaf81"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/clover.txd",
+   "size": 680,
+   "sha256": "2bc49d10b483b2bf0783fbcb84023074ede9e9373e2c4f439bfbced1152822ea"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/club.txd",
+   "size": 296,
+   "sha256": "8097376ae554a09a2c1fa38404f5d01c78e66f5db8a3a0374ba24de27f5555a2"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/coach.txd",
+   "size": 572,
+   "sha256": "32b7fe4eb4851c185c5cbb23cf822f9f88a67deb73acd60c8e66a81243479211"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/coastg.txd",
+   "size": 492,
+   "sha256": "9e8d95e935a88e3c884d2147bb26cdd849e234f1ab4027a5ca607ed691c86e2a"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/combine.txd",
+   "size": 624,
+   "sha256": "cec1be8261ace219c1d6121cd9f698c34637e20c18a6aa10ee84f7995eac860e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/comet.txd",
+   "size": 336,
+   "sha256": "39ab5e510a85f381eb15466db99f4a040d16f789728556cb0ee38d1af50fb4a7"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/cropdust.txd",
+   "size": 524,
+   "sha256": "1deb79c571a2b12838b503a6a8cd8384294e8d3b49fa47acd99b09ca270795a7"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/dft30.txd",
+   "size": 688,
+   "sha256": "e09dc6d5bb940d3c0e7fee4a0a88f8d53ab8ef6e40a78599109ab8425f0cc8e4"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/dinghy.txd",
+   "size": 428,
+   "sha256": "e9a5d37c335243c45ffe6a16a45c6f2b4601d898a1e2d1f4e88cdf8626fe9632"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/dodo.txd",
+   "size": 752,
+   "sha256": "cb14b4095344ef38d35bd455486f68ffc22467ec5a0a17f738790161946bc46d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/dozer.txd",
+   "size": 588,
+   "sha256": "1a1cf53f2d5732177e05fda84e8082e83a885816d09eadb20ee40e7a22c10172"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/dumper.txd",
+   "size": 684,
+   "sha256": "d0eca5ba41fea907454f718b217d04db74657955784cb695b73440f07316962a"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/elegant.txd",
+   "size": 432,
+   "sha256": "264b4edf4c666b1c11047e8d541b26a7d7a5397a4ee6e8ac15a777519daf0ba0"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/elegy.txd",
+   "size": 312,
+   "sha256": "7049bc579076fd5af890ec2fa16d5928761c1183ee3c7b2a06292d050f1a818f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/emperor.txd",
+   "size": 432,
+   "sha256": "1bc5a7f8707ef0e067859c1354d7746710c3007ed570eeadea9f1309ffaa8d9d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/enforcer.txd",
+   "size": 432,
+   "sha256": "46c719e5b95a44655927419161caf5c95cc49707cf6b0ccd67a7c2d1f30dd972"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/esperant.txd",
+   "size": 432,
+   "sha256": "10cf7c626170cd197f7a72bb3c01f291cf9d795deab033615dac4bc983ab56f6"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/euros.txd",
+   "size": 368,
+   "sha256": "1175ac1102e0b6030297d082472e509d01844e0a6a211cd3e8c9dcfac77b5dee"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/faggio.txd",
+   "size": 176,
+   "sha256": "7c5dc2eceedff4362a10ef8386133ab08e749618b6ad21d19e4c8642704c70cb"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/fbiranch.txd",
+   "size": 432,
+   "sha256": "135d088469eda6d9a199cf48964dae4163f1753bb5ccded00a2d03b53df27f73"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/fbitruck.txd",
+   "size": 572,
+   "sha256": "5272d314529befa82832ee4fcfcd26e8f4d4de7a3a9e771f3f496ec8d948ebdc"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/fcr900.txd",
+   "size": 936,
+   "sha256": "83bb18407d418d6088fa7953dddd4e91cdee094dae7cf16a903e39d317259079"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/feltzer.txd",
+   "size": 432,
+   "sha256": "f2de6ab0899f9e9f8481addfcbe899dfc07f48e6648559f93820d78d64b55ea2"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/firetruk.txd",
+   "size": 1000,
+   "sha256": "d48e53dfa3f828f6c527641066e0cd5be58ad5140bec9674fd7280021c5c4d1c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/flash.txd",
+   "size": 312,
+   "sha256": "b67ef1e144746c1132d5c9dcc3101158b2961ec7af22e1604752f4b1bdc986f6"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/flatbed.txd",
+   "size": 896,
+   "sha256": "a3e9aa98c742d1377265fe0f99d1db418f2e7280b55b77c32f9a76f52c99a816"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/forklift.txd",
+   "size": 432,
+   "sha256": "ad6b76ce8cb7ae5062f9026cd0358f1e4415f170a85638d9a71f5e9fc7f394ad"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/fortune.txd",
+   "size": 432,
+   "sha256": "f614e9de2182355efe4a35444adafdd575b7b5be4f261bac2a6c8a59e6c2a859"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/freeway.txd",
+   "size": 328,
+   "sha256": "c2d90b159c59d97d8b7bc943a3294f5b0290ab5c2968755da9c7e9d5973cb719"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/freight.txd",
+   "size": 944,
+   "sha256": "635c27d5c88deaa5c388480fda2f8ab9687a31d7e433bf2c7c1167a6f5517039"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/glendale.txd",
+   "size": 432,
+   "sha256": "57d9eb78e621e49a56b16711a16ed392dbf6ec7fffab4557337d50828d8cf546"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/greenwoo.txd",
+   "size": 312,
+   "sha256": "0bc7330a6ed4718e52582f733aa67819e0ecf0466545ba0f6c62e6fe05c2364c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hermes.txd",
+   "size": 432,
+   "sha256": "ace204e8335dd26bcca5db0cd98a0eca54068ba16e39c1e02a8a75661d4e4554"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hotdog.txd",
+   "size": 836,
+   "sha256": "8767e4994f6b882fa0c2a0e0bf59a788995eb40c70390b7e218f80af7b98531b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hotknife.txd",
+   "size": 704,
+   "sha256": "1a926316e68a19986bfbd2bc5907af1129f05b6234dcf1d9b7135d01a814e432"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hotrina.txd",
+   "size": 768,
+   "sha256": "05cba60e51069be04fd9c240a15c56d66455f3b538250b10d35908f52194c51d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hotrinb.txd",
+   "size": 768,
+   "sha256": "634809204bccc51d5c1a5ed84ce58b9df0e17ef8111bfcb22c3fc59bd817f2f1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hotring.txd",
+   "size": 768,
+   "sha256": "6b09c20b63dba627046313545679590e184537dabc0c1e4cab1fd9de9d791f90"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hunter.txd",
+   "size": 972,
+   "sha256": "da5aa3f600fdff45ae243ce8a70c983b03909b32ad9970e4a8cf225ba2fc6679"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/huntley.txd",
+   "size": 176,
+   "sha256": "90ab00a5fc01ee7a026e97474ec847c91b2b25398a6d98fa71579db39e13cb29"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hustler.txd",
+   "size": 432,
+   "sha256": "7dd4d108e078869e4d0b5b23bc739e1a7c37c3aa76063705c2075891e7d11682"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/hydra.txd",
+   "size": 508,
+   "sha256": "4d55e4d027b499f86d9aae6d6d1375522a1ca7a15e68184754d6fe89387469e4"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/infernus.txd",
+   "size": 1468,
+   "sha256": "f529d7748fa082de68e2a349bd4829a1f7fc861ace9f041d908db75cd14ceaaa"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/intruder.txd",
+   "size": 432,
+   "sha256": "cb2330de2f299269a491c3599b70bd5cee05f6d4b60cc514d57c4b6b7cac7551"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/jester.txd",
+   "size": 312,
+   "sha256": "c75635ec83bfe5442bf7e5a4fc7677cedcf543ed9faf87d14222d0b1588b2f25"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/jetmax.txd",
+   "size": 308,
+   "sha256": "efc5cb8ea97944d9d0b24df6485e9ed170994aa5e7da269ccd08b10198b8f3fb"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/journey.txd",
+   "size": 1016,
+   "sha256": "9709698972fb2d3a2464db68a7ecfdf41bdb36737a99401cf9e8d59729e6fff1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/kart.txd",
+   "size": 944,
+   "sha256": "6e8f5ed8f87aff7cb6e2c7d6d2860cfd40580e58a9f88f39830cb546bfdc43a9"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/landstal.txd",
+   "size": 312,
+   "sha256": "77edca22166c87889f45f5bf835df25526520016fb58169ed853fa1243498344"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/launch.txd",
+   "size": 308,
+   "sha256": "f3e289c0e57081b24cbbe1cbf5788ffc05cac5f218cd9936b33d1f7f6cfd4140"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/leviathn.txd",
+   "size": 308,
+   "sha256": "4a7590197b1b3c7fcac681e2ba2c24e9fcefc0876c009392fa713e7faf19cc50"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/linerun.txd",
+   "size": 900,
+   "sha256": "2cc133eb268f324f2e5a61da4168954105a946b321db53ee854bc56ee6d94d98"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/majestic.txd",
+   "size": 184,
+   "sha256": "7441a738a4630b6811bd4b6a93a355e88af4c7aab0a70af77ccb063108c6b0ad"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/manana.txd",
+   "size": 432,
+   "sha256": "d763de363b2364504537bde83e0b6f875e590486528e99fb55b4d3bc56174614"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/marquis.txd",
+   "size": 428,
+   "sha256": "9391481c4f04f55cf88287217377c994bb8d981e00a310da053112d6252d344e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/maverick.txd",
+   "size": 824,
+   "sha256": "6b4a9a95be8c82f658f392350a464030be7cca06ce3cd5bbc8d0277c6cef0348"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/merit.txd",
+   "size": 488,
+   "sha256": "5aabc408d5c0750f0988ff12de2ec26738eca72733c7c98e0350fb34846cb252"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/mesa.txd",
+   "size": 176,
+   "sha256": "27414ca09aeec292163f5245af0cb0e42155b2d8a6c4bfe408b75aca398e62b4"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/monster.txd",
+   "size": 760,
+   "sha256": "9980f11433586877a2476d7ab8480523595e993941287562147d1e38f2c4453e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/monstera.txd",
+   "size": 952,
+   "sha256": "3b74ec9e2eca05322bb38a6e17c047b61dedd3c70e42ff2a3b8fb22fcf75f77f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/monsterb.txd",
+   "size": 952,
+   "sha256": "ad7dd3ba3c5b4f7afb88d25d2c018364101f51f4f32541467fa48188b98bf071"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/moonbeam.txd",
+   "size": 432,
+   "sha256": "0c5bcb666ab04d9e59e62056074b89086463da3e62f3f6fc96bc2bd95729e724"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/mower.txd",
+   "size": 312,
+   "sha256": "8403e8c4bf8df5a29febf82d5782b831542535b609f2bd99d206d13e3ed6be1a"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/mrwhoop.txd",
+   "size": 560,
+   "sha256": "f39ac6ad7dbd50431cde810f7d7535f9c725100376e4ffde9f51645bfac6fa9b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/mtbike.txd",
+   "size": 872,
+   "sha256": "891c4e1de9fc147873a6ea748e8a4179771f2a1c3373b6614dee8f24d6ef8aee"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/mule.txd",
+   "size": 684,
+   "sha256": "dda4a31cd4d5d703a5f22da8b2a33a08af2ca392eb181116e5605f892c250b4b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/nebula.txd",
+   "size": 432,
+   "sha256": "6b0f9c49c010f187add3793828626294940e569b908fb708e550676525a5dab0"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/nevada.txd",
+   "size": 812,
+   "sha256": "0b0cfeb003151d76e278eaac8bf73b1db8a0125ada62fc37e0a66724214c586e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/newsvan.txd",
+   "size": 564,
+   "sha256": "7c9a4eefb175729d693da7a681e6c23d4c10b95125d441ece9480e0c91909b35"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/nrg500.txd",
+   "size": 1004,
+   "sha256": "636ea4f0b65159ea075314316ce21811cfddf84db2caf0ea9b03ad9256e33d7f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/oceanic.txd",
+   "size": 432,
+   "sha256": "b837858e07538e425538e82c07d2c70bd01d7bd550f8e9823fd1c5c452f60f44"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/packer.txd",
+   "size": 432,
+   "sha256": "6cde5a17a0d4f34df87223cce4ec9ab1b1961806b6e416c143b97a130e09b529"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/patriot.txd",
+   "size": 432,
+   "sha256": "96fefd207c128a2c892fc0384cc78e7235a678aefc79e4637fab35ffe0d4f909"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/pcj600.txd",
+   "size": 1000,
+   "sha256": "7e1f33e50c1e453e7e17452c55dca08f7ce710e4cd52b57a223edb1209e81deb"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/peren.txd",
+   "size": 432,
+   "sha256": "3c13ce9a60f17ddeadc262f46aa6c90a74981a8a6bfa8179651d2f0eea5c762d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/petro.txd",
+   "size": 564,
+   "sha256": "21b60b25973b420aec8f5a6e6a53fcbed123f1febdaf3950ff7415f5f2aabf14"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/petrotr.txd",
+   "size": 564,
+   "sha256": "4e1fa74a9cf1681368b33709a07aa8ccc5d0f37e0b029676a5a4b1274fbdab4b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/phoenix.txd",
+   "size": 432,
+   "sha256": "d04e8b1c00730c615608912445d247ffa848edacfae9921ec8caaa851c1b1cf5"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/picador.txd",
+   "size": 432,
+   "sha256": "06396545c92e9422402a224965a6cfebd4e1800805fc824de878d6a253bcca7b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/pizzaboy.txd",
+   "size": 432,
+   "sha256": "b3216d2bf86c7cf731f30d73ec7e5f5cd3344b196b4bbb5d3d65119a5d814c49"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/polmav.txd",
+   "size": 904,
+   "sha256": "e48347f2d1d717e616efe9516d6ab4f1763f6284109f18e46cad8484cc085b52"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/pony.txd",
+   "size": 488,
+   "sha256": "232fdad078b7c5da33f428e0d80597d57fce0baac17e5044d4cfa2f587f6208e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/predator.txd",
+   "size": 684,
+   "sha256": "e7ce5d7987b530cd00f8903ce65988c963f07a585696e5fb72efcab496ef9d7f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/premier.txd",
+   "size": 432,
+   "sha256": "11a89bf92d8193f3fa11694e11f1f3955d516de8a156daf5d1e1b1f9ca00b02b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/previon.txd",
+   "size": 432,
+   "sha256": "a22c04b123dec5aa00d77c0a67c7fd5e1ebf99656a8b73b1a47013ea77f547cf"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/primo.txd",
+   "size": 176,
+   "sha256": "71d5e590e2b8e2d3f9aa682ba649f7bec2d1b89338e2ab3a7336e948b0e4b120"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/quad.txd",
+   "size": 976,
+   "sha256": "69f5d34528c70b4a723258ce75d689d8af02dabc1a983b1e579e3ac396a88a25"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/raindanc.txd",
+   "size": 836,
+   "sha256": "f47b1910a7dc5876764d629e32f46cfd9ee4acd2b939d88c5523a599058d4dcd"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rancher.txd",
+   "size": 432,
+   "sha256": "cd745314c9fb1da82ce861fa4a0e649f413c4861237d44c96fd141e5154d683e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rcbandit.txd",
+   "size": 424,
+   "sha256": "53b75f0d2b9831eeb76526f7e337485d0a7d2628802bd91d18b5101f3c551a07"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rcbaron.txd",
+   "size": 680,
+   "sha256": "378efcc29a09bfb4606d0562f091b9568e5daf8bee9c45af3459d84c141e67a3"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rccam.txd",
+   "size": 936,
+   "sha256": "e9dfb69af7d793436bbee6b8d7ed9f297721c9efab009e4e68885efc277b8620"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rcgoblin.txd",
+   "size": 936,
+   "sha256": "5b4e0e754d9cbb0578e78a7e0d40be4872fd084bd16593b565de941ad1973e33"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rcraider.txd",
+   "size": 936,
+   "sha256": "74d4b4c6bceaa20bcd83fd7ac8743d52f8ec554a2f43dde8e693c9fd04f29d50"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rctiger.txd",
+   "size": 808,
+   "sha256": "69ff724af33fc491ba4c0bea61a609544005e343b7069f99179099f86553626e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rdtrain.txd",
+   "size": 564,
+   "sha256": "9604bde95a4e4db0246a595e61c24fb6ab096937d429fa10a999f94be735579c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rdtraint.txd",
+   "size": 936,
+   "sha256": "0db1f6943301d2ded2cabb636c876373a7eb40b2d77199ecb7ebbc9fa44e281c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/reefer.txd",
+   "size": 688,
+   "sha256": "ca1766def12ee73dd55d595a7ed60aa3ed4746fd5de3298bd8bcc35d50c07f97"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/regina.txd",
+   "size": 432,
+   "sha256": "8bd7b35fe2c11c62f18c02e792344e9798014eca0d4686d3ec168dddbbb9f9f8"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/remingtn.txd",
+   "size": 488,
+   "sha256": "d7da565ece202919dc7475e6e2b420db3cc45dfb4e4d54d6cd85cc0512a9bab5"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rhino.txd",
+   "size": 552,
+   "sha256": "505746605b442927311cba3489dae333fa38584d59430807678325754765b571"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rnchlure.txd",
+   "size": 432,
+   "sha256": "cd745314c9fb1da82ce861fa4a0e649f413c4861237d44c96fd141e5154d683e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/romero.txd",
+   "size": 744,
+   "sha256": "e3b613023b62fe971a685594bf74ae50956985b2546f3eb7b9ae4d871d600de1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rumpo.txd",
+   "size": 564,
+   "sha256": "7ba4cc537d244df2c45bd84e78d178486feeee5bb877f24ef19c991f26351741"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/rustler.txd",
+   "size": 680,
+   "sha256": "d7262da1a5a71dfad97a2cc3bd8b8444725f9afddc7c385d70fd4ad0564f9ce2"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sabre.txd",
+   "size": 432,
+   "sha256": "0584c189aad4316316a3495422c66d629bfd6aaf34a1f5d064a06a60327ccb44"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sadler.txd",
+   "size": 688,
+   "sha256": "ba4f0dd72ebbfa7c73de9353d77dab300e031a3c18d621b17f26fcbdc2998b2f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sanchez.txd",
+   "size": 696,
+   "sha256": "730b5e374f67aabbb6ca3fe565623375727b0d7fba20989854efb7a7777e4345"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sandking.txd",
+   "size": 700,
+   "sha256": "9ab341cc77a2ac6e1a98f04eecd0b1014e22669b0a0a6ef714d5df5f209005dd"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/savanna.txd",
+   "size": 968,
+   "sha256": "d9d68ccd1aad574e12e123511428d5cd03b8959632104082e96f9d1028846a09"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/seaspar.txd",
+   "size": 1224,
+   "sha256": "a678f2c8bc26d40634980bedad3c4d070013630b16a4f418164979034988827d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/securica.txd",
+   "size": 1004,
+   "sha256": "67b28c1efef92f973bdffabf759f1cfd20b607b558d3e483d27befab22a42b5b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sentinel.txd",
+   "size": 432,
+   "sha256": "77b3ca34a45311938260c696aa5709e6501908052314b82615408ccfaa0e4cf3"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/shamal.txd",
+   "size": 368,
+   "sha256": "51762edb6c050862885aea387673d48b76fe33d700847d16bae17d83d3785d28"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/skimmer.txd",
+   "size": 432,
+   "sha256": "5f7b70b51181ce338ac62761b31db220c123df5c96ed76805fe3f4396f2ef295"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/slamvan.txd",
+   "size": 600,
+   "sha256": "7ecb4895ccbeb4e1e660ee586fa3cd85572800196f03330b0ad8586223a0bff6"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/solair.txd",
+   "size": 488,
+   "sha256": "21c122580c5f0f11575665ee7c2e6731751e3d41ba26de25d1a309f261fc05ac"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sparrow.txd",
+   "size": 968,
+   "sha256": "4491b72d12f885ad4722bb38f1b180e91f7b7f54bd28a9d8df7c73602e5df7af"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/speeder.txd",
+   "size": 696,
+   "sha256": "d1717ec017fbd04128cd279cff501c4d54e61ec4f871cddd1e0c3b123cb643ca"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/squalo.txd",
+   "size": 308,
+   "sha256": "2847c433cf40084904d5d66a82e9e9fd7b174bc0ec5b8c8cc0e2640c9dfb0db7"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/stafford.txd",
+   "size": 432,
+   "sha256": "cef1b2758c4d3a9cfaa9cbb9d1a53fea943100b8a50edf0e3538dbbec8a4d569"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/stallion.txd",
+   "size": 432,
+   "sha256": "90e22f2f6ec3e8f257567b35547d93cac5032cf4756644665cd12df12fb42163"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/stratum.txd",
+   "size": 444,
+   "sha256": "489149cca81695e9cd933899c7779135168d55f8031c7151a2527a13e0a7373b"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/streak.txd",
+   "size": 576,
+   "sha256": "eb533557ec1b15a9f90da12338ca7431dd1e2fd8f80728def8b28380483bcb49"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/streakc.txd",
+   "size": 500,
+   "sha256": "ba568fa256acd19e5639248cc6f6340f02bbd0953f1d6dde3f05362135751a30"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/stretch.txd",
+   "size": 624,
+   "sha256": "a30011a0a925967e3964f0ec2a82c8b0936230fb71074c0a9856845a5960ef8e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/stunt.txd",
+   "size": 296,
+   "sha256": "c07dea90cbb31c12294ba3edb5067145e9709ccd5fe0189e8be1a5c044f2561c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sultan.txd",
+   "size": 444,
+   "sha256": "dfaa852644e2ff5845d1c527be58076e75a8df1e45990f09803d9f3483c30a08"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sunrise.txd",
+   "size": 312,
+   "sha256": "739d87d12b88e546eebfe83e6a2b088ca56d2dc3a0da4d05a248a2901cf4aae1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/supergt.txd",
+   "size": 176,
+   "sha256": "281d32ff49a7740bef1147d484cf46681427e821e9db598d8878230c6abc2750"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/swatvan.txd",
+   "size": 428,
+   "sha256": "c6686d9a6134afe21cf98507563d8fdaf27e6eb6c2a018963c92ab32491f028e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/sweeper.txd",
+   "size": 564,
+   "sha256": "826bdea799f84c3be02cdba1d510250cf82a9d06e6d3449edec0df3eade66e47"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tahoma.txd",
+   "size": 176,
+   "sha256": "5c8dfdb820c879bc32f80044c410c16a1a6b9ab95b7e235a35a7a4f892f22855"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tampa.txd",
+   "size": 432,
+   "sha256": "727d40d4b7a723d17191dace2468586b9e55099ff684b597ae8103ec800f9d4a"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/taxi.txd",
+   "size": 564,
+   "sha256": "9d7140a87cb0ac2c1efeb5c183725e99ade4c430d755aa625aa5a3203c3bba9a"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tornado.txd",
+   "size": 568,
+   "sha256": "35a4557fd8ae14a851644e35ae52f28b0e6c6ad111adbceebf9d182a0fc4e36e"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/towtruck.txd",
+   "size": 680,
+   "sha256": "15af55730651f9ad048ebf55449e0c8df458432ee1f72b4d3abfe7971a48d218"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tractor.txd",
+   "size": 552,
+   "sha256": "e2bb7ed0d9076ee8a0ace3b2d9db4e11946251b84f254ad9bddf89eaf9acb923"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tram.txd",
+   "size": 556,
+   "sha256": "3cc4dd031af58cf21cab701d2418e209b8eaa193a5147088d03ba48f4d88b40d"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/trash.txd",
+   "size": 620,
+   "sha256": "09e1d5302fd2a39a3a67095623d1b0e318a8b51ce7b6b878bce77536c2fb6419"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tropic.txd",
+   "size": 564,
+   "sha256": "f209c9cd2347b6710fc47e435ef5381d04e25f8f7bfc2a2eb894c9384a6a9860"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tug.txd",
+   "size": 552,
+   "sha256": "fbdcf876ae0c0bd20453fad8acbb43a318c8c092817573d885a112f878ab6a6f"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/tugstair.txd",
+   "size": 296,
+   "sha256": "000a77514389f03c4e3591294a5681e7082b6c2999544cd666f80a152097b8a3"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/turismo.txd",
+   "size": 176,
+   "sha256": "281d32ff49a7740bef1147d484cf46681427e821e9db598d8878230c6abc2750"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/uranus.txd",
+   "size": 312,
+   "sha256": "8413d79ed00b942242da2e041197621243b87af763fe415b1926d87f57eb9eee"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/utility.txd",
+   "size": 756,
+   "sha256": "b688212b8acf1e20db84e8b12a41de2b41712dcdced1d85d9b431909041817e7"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/vcnmav.txd",
+   "size": 904,
+   "sha256": "d368f7eabf81accc927c22ef1c6e3c5e5e72d7f3b66b9704494b27bcf6548144"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/vincent.txd",
+   "size": 312,
+   "sha256": "2a626e2081db0ae1a95a4056a441e0d2ba7ee1b2956dec2d41c70f7982f13dc2"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/virgo.txd",
+   "size": 432,
+   "sha256": "efc9fb3c949be899191244b2176f753c6f2b3052b323c0502d1cae0550a240df"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/voodoo.txd",
+   "size": 432,
+   "sha256": "c0995c5ed7c1ebc772d61c4105202737bec404debe1a3799dc715f4d38aebf8c"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/vortex.txd",
+   "size": 616,
+   "sha256": "08a41dbf433524da6d9465e0d9e694054911be89084b6854a2c40e46176a7238"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/walton.txd",
+   "size": 688,
+   "sha256": "ce5de353d21c4be50854b3752278b21d8413cd89afde597e1e480b68d659f2f5"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/washing.txd",
+   "size": 432,
+   "sha256": "9dde872f75a24ba23142525f63dcc506fd7fcd8d84bc680c9d14b7cb894564e6"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/wayfarer.txd",
+   "size": 320,
+   "sha256": "c0d6c0236ccc95e2765eed4c94ac961dace6b4464c8b246146e950fef62fcd12"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/willard.txd",
+   "size": 432,
+   "sha256": "23af85ea7f1b99d59e2cd908ff08b1bfd8602911e967df2317e0a8fb1330ede1"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/windsor.txd",
+   "size": 176,
+   "sha256": "eae009ab34957ec006dd47852e1a4b82d0b907048be7ad14247c2ce45f8c9bd3"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/yankee.txd",
+   "size": 700,
+   "sha256": "413045e3b7397ef468d486d6049e5ff6d607e64594e837e42e1cb89a5bbb91dc"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/yosemite.txd",
+   "size": 176,
+   "sha256": "37f816fb24fb36e04a5e22a57bc7f20543d683873d76945f557cbd9dc3e9a5bf"
+  },
+  {
+   "path": "modloader/LQ car interiors FPS boost/zr350.txd",
+   "size": 364,
+   "sha256": "eca9dbddd047b6eebd9fa588740010b151bab25b0d20c91c4a7b3050d0893c3f"
+  },
+  {
+   "path": "modloader/Map/radar00.txd",
+   "size": 65704,
+   "sha256": "0e779dc6714ac50ea7424a3d1960771bd7ba10250f963c97ecdc370d5b5da65c"
+  },
+  {
+   "path": "modloader/Map/radar01.txd",
+   "size": 65704,
+   "sha256": "43aad2e68e10b8831422463b6216fd07a338d3869d219f54ccf863a9dddb36aa"
+  },
+  {
+   "path": "modloader/Map/radar02.txd",
+   "size": 65704,
+   "sha256": "ffa28d6f8c4ea6dcd4aa6212a87541c5dfb8599f7c28794134b4b9a4e232e5ca"
+  },
+  {
+   "path": "modloader/Map/radar03.txd",
+   "size": 65704,
+   "sha256": "1e3e576eefcc3488201934a3270e9727fcf9adefa7233eac52ee56bc9b8a32c2"
+  },
+  {
+   "path": "modloader/Map/radar04.txd",
+   "size": 65704,
+   "sha256": "1420cb1c77855a0628b6f9b75914d0c6d423f5eee672d58b86a4e41931c61fd5"
+  },
+  {
+   "path": "modloader/Map/radar05.txd",
+   "size": 65704,
+   "sha256": "077973c7c3f801908ac631f4536d4d564516e2dfed98b51f0124869f1ccb8e3b"
+  },
+  {
+   "path": "modloader/Map/radar06.txd",
+   "size": 65704,
+   "sha256": "5562afbac50465a00ba349633e607341106b9644306be1283602ab8bad373524"
+  },
+  {
+   "path": "modloader/Map/radar07.txd",
+   "size": 65704,
+   "sha256": "3593f632b49951cb7b3e2430c9e1070ae59f5b771ee49ba2d9466bf1f04d4ee4"
+  },
+  {
+   "path": "modloader/Map/radar08.txd",
+   "size": 65704,
+   "sha256": "2f9e772fcd9a5d809521db49074a0df7ef6debb043aa7fa1134605606239330c"
+  },
+  {
+   "path": "modloader/Map/radar09.txd",
+   "size": 65704,
+   "sha256": "b0bea6244572bc04ace216b979c895d132b18d3e3134ea8db32bde078166120e"
+  },
+  {
+   "path": "modloader/Map/radar10.txd",
+   "size": 65704,
+   "sha256": "9de8fb5a3b02472cb3b82d4860c1d9b569b37f96c15e334c218bd6640722a023"
+  },
+  {
+   "path": "modloader/Map/radar100.txd",
+   "size": 65704,
+   "sha256": "e44824ade48f7aab5091ffcbedb1c9c210b633bddcd46a324962895185582d8f"
+  },
+  {
+   "path": "modloader/Map/radar101.txd",
+   "size": 65704,
+   "sha256": "cb75da333bc72b5dd8ce3f112d8b87756d94df4c0b3b6f45e08c9fc11eb549bf"
+  },
+  {
+   "path": "modloader/Map/radar102.txd",
+   "size": 65704,
+   "sha256": "686337b687253cadf622a9aa71163232495c4b988cb899f6d2dd4e51d6cabc76"
+  },
+  {
+   "path": "modloader/Map/radar103.txd",
+   "size": 65704,
+   "sha256": "aa80af831a09fa24c76b9b4a512061a1a2f964fe905529cf108068acebc33be4"
+  },
+  {
+   "path": "modloader/Map/radar104.txd",
+   "size": 65704,
+   "sha256": "7d98bae6a1d23423d9e651a0145baea20ec74a89c097dfa773e954f3023e4c7e"
+  },
+  {
+   "path": "modloader/Map/radar105.txd",
+   "size": 65704,
+   "sha256": "90e021f6f78f093f26c6c5034691ab56fe30ae8db4cfb401c8a509a8841fe13e"
+  },
+  {
+   "path": "modloader/Map/radar106.txd",
+   "size": 65704,
+   "sha256": "82e26d9377493f301e2f514b5fb48b71c4c278eed778ed23524486499ddaf013"
+  },
+  {
+   "path": "modloader/Map/radar107.txd",
+   "size": 65704,
+   "sha256": "3d559e888a6ae224350070bbde76201cf3f187b8ea4581bd86454b8549d084e3"
+  },
+  {
+   "path": "modloader/Map/radar108.txd",
+   "size": 65704,
+   "sha256": "da1b4daf80b847703bd89bfe84f5722e3272dca95c0371b1181cb73d2619fe2d"
+  },
+  {
+   "path": "modloader/Map/radar109.txd",
+   "size": 65704,
+   "sha256": "345e7ab6b2ca5aff190abbacfc2ba9a968ec05de837f122284ba9fc5a9e2a9f4"
+  },
+  {
+   "path": "modloader/Map/radar11.txd",
+   "size": 65704,
+   "sha256": "48afa9c8ce367fae89789959720ddd99eac5f7a2fa00ecb1e213981833845697"
+  },
+  {
+   "path": "modloader/Map/radar110.txd",
+   "size": 65704,
+   "sha256": "4f13def429d5c50738ea537f212de65e5baa5178921fd04b41f86381f6d4e6b1"
+  },
+  {
+   "path": "modloader/Map/radar111.txd",
+   "size": 65704,
+   "sha256": "26bbfdb27443d5ddb2247fa4dc76121606607102bca045e49f4fde3e445356ba"
+  },
+  {
+   "path": "modloader/Map/radar112.txd",
+   "size": 65704,
+   "sha256": "e346791bcf4f3f085bf1911f74aef56146cb27a591b61ddd9c7fb7cdc126c1c4"
+  },
+  {
+   "path": "modloader/Map/radar113.txd",
+   "size": 65704,
+   "sha256": "09861a98521d5b9b8f22d6959619360f76a355b83042c434cb97a67c32cc71a2"
+  },
+  {
+   "path": "modloader/Map/radar114.txd",
+   "size": 65704,
+   "sha256": "d2fc75bd909794d408996a66780859fa020bb0df2b9c885c4db634b404c18721"
+  },
+  {
+   "path": "modloader/Map/radar115.txd",
+   "size": 65704,
+   "sha256": "362505c282d42740da837f14cb6d36c46b8f4b3a903ecd2bd1e0869541f034aa"
+  },
+  {
+   "path": "modloader/Map/radar116.txd",
+   "size": 65704,
+   "sha256": "d991a25c63d82e28f66ac97a535314070de18de249eababe21bae0cfee62feb6"
+  },
+  {
+   "path": "modloader/Map/radar117.txd",
+   "size": 65704,
+   "sha256": "0ca1694aeb7f5d8e1d5e505950b6a039c9903d5060acd77588daf214b09b715a"
+  },
+  {
+   "path": "modloader/Map/radar118.txd",
+   "size": 65704,
+   "sha256": "1cc406c1df6f8e45958c4c4993d7500e66f4d846d5da56a06d9644531fee94ef"
+  },
+  {
+   "path": "modloader/Map/radar119.txd",
+   "size": 65704,
+   "sha256": "37e05b07de1917005c37247b5969e91704a2b704d6d77f2c20ba8b6f20d659d6"
+  },
+  {
+   "path": "modloader/Map/radar12.txd",
+   "size": 65704,
+   "sha256": "186be393f5eaa8f07a705da0002535a6a9944d211d1ff0ecc3ce0ca7d281af79"
+  },
+  {
+   "path": "modloader/Map/radar120.txd",
+   "size": 65704,
+   "sha256": "0b66c8be7e979eda36cc7f82e0d9a4a8d328e137745b3ca59f05b519d95afef6"
+  },
+  {
+   "path": "modloader/Map/radar121.txd",
+   "size": 65704,
+   "sha256": "f2f844c8817aa5a2dd0d70f358f39077a3222d000521da02b2401a302c880d2f"
+  },
+  {
+   "path": "modloader/Map/radar122.txd",
+   "size": 65704,
+   "sha256": "6725faa39808f4058f9557dbc2eb7b8b9b5386137af19a5797c76abae71cec87"
+  },
+  {
+   "path": "modloader/Map/radar123.txd",
+   "size": 65704,
+   "sha256": "743451b8adfd1fcbe35aa4f267f4c977765bdc85ae398e40634d4fc373fe20e6"
+  },
+  {
+   "path": "modloader/Map/radar124.txd",
+   "size": 65704,
+   "sha256": "b8bb32608c31dadd3ec6d945b6d8a4d0e8fab9005eb965c8832047c18942e5c9"
+  },
+  {
+   "path": "modloader/Map/radar125.txd",
+   "size": 65704,
+   "sha256": "7cae47312cdce006b1cfb38203d032b643797356d66d98c4c4983eef98b42737"
+  },
+  {
+   "path": "modloader/Map/radar126.txd",
+   "size": 65704,
+   "sha256": "64f4bc74130f96b353ca2e73d7f2f40416b35e14be89bbfaff47cb5d6e8eb9b0"
+  },
+  {
+   "path": "modloader/Map/radar127.txd",
+   "size": 65704,
+   "sha256": "ab03686fd7ff7a303a1e57c3653f64844a4cde9649b18e40cb68efa08fa7ead5"
+  },
+  {
+   "path": "modloader/Map/radar128.txd",
+   "size": 65704,
+   "sha256": "6044f7119989375e7d5c879342aa05442e8d3d171f267323208673f1f073ccb9"
+  },
+  {
+   "path": "modloader/Map/radar129.txd",
+   "size": 65704,
+   "sha256": "9666651cdf0e191a5aecd9952a6593af3c47d1ed925c6a7c13f33fb2e07ffb56"
+  },
+  {
+   "path": "modloader/Map/radar13.txd",
+   "size": 65704,
+   "sha256": "0ae1bad56beea900980bc7b0646a4bcaad9f912eb1ced42d49c79e713d07608a"
+  },
+  {
+   "path": "modloader/Map/radar130.txd",
+   "size": 65704,
+   "sha256": "d3410830be37da0df899f7e2ecc4273c05b392d40f2d30fce85a438318d20d0f"
+  },
+  {
+   "path": "modloader/Map/radar131.txd",
+   "size": 65704,
+   "sha256": "2789f0d72789a9a287472f431b269f1c11091a0d00332b1abd4b40ee3eac82e4"
+  },
+  {
+   "path": "modloader/Map/radar132.txd",
+   "size": 65704,
+   "sha256": "8fe0c92ce2322e688f262218cd190dc5ee69d2c03849c874477692d49410e2d4"
+  },
+  {
+   "path": "modloader/Map/radar133.txd",
+   "size": 65704,
+   "sha256": "20bcc86cc093cf399f626c8d4e468c09264577548f88050ebe2dabe3cec97bec"
+  },
+  {
+   "path": "modloader/Map/radar134.txd",
+   "size": 65704,
+   "sha256": "4d7e2acdb181e11eeef95385ce05188e520a06a9e30869bf4114bd2feb6a125d"
+  },
+  {
+   "path": "modloader/Map/radar135.txd",
+   "size": 65704,
+   "sha256": "34fc36d4173b34871c11ed05163d038268eb22c9f1a2d1d852bb6606c9335406"
+  },
+  {
+   "path": "modloader/Map/radar136.txd",
+   "size": 65704,
+   "sha256": "70351758a85990368ef6553c9b081181e0c57bdeb5dc8f30e5a7cc9726a3f051"
+  },
+  {
+   "path": "modloader/Map/radar137.txd",
+   "size": 65704,
+   "sha256": "3f0f43c4a3f6b4f3f1385d5d9a85f82d6982372622ea2509a92da3653e992f95"
+  },
+  {
+   "path": "modloader/Map/radar138.txd",
+   "size": 65704,
+   "sha256": "87cb72bd2843590e28810a11281f86738bd58fe7010b5bd8a0ad963fc47003fd"
+  },
+  {
+   "path": "modloader/Map/radar139.txd",
+   "size": 65704,
+   "sha256": "3a3506e0fd14f558f0fbc3b864ad622f8fb84610ee745d06eefa7a67ae0d85b5"
+  },
+  {
+   "path": "modloader/Map/radar14.txd",
+   "size": 65704,
+   "sha256": "9156d52e10003c455c29edb1e438c1d67ada1a67029821b0ee973dd48fb35abe"
+  },
+  {
+   "path": "modloader/Map/radar140.txd",
+   "size": 65704,
+   "sha256": "c84b65aca33a13becaf9dfc2c341b781ee1774e373187571657d1913f9424902"
+  },
+  {
+   "path": "modloader/Map/radar141.txd",
+   "size": 65704,
+   "sha256": "05ad5a708af876c398c6c0f3bd713a8b3ed2bc2b22f86b68ccecc7536097168b"
+  },
+  {
+   "path": "modloader/Map/radar142.txd",
+   "size": 65704,
+   "sha256": "f48a5ed7865c56ec1e46d2749894672e6b762d36582e624970c16531f15e7259"
+  },
+  {
+   "path": "modloader/Map/radar143.txd",
+   "size": 65704,
+   "sha256": "363b6425e87cbed91dbd1464868cb4d8935f84eb91d4d44445d2dde5d1c4f3f9"
+  },
+  {
+   "path": "modloader/Map/radar15.txd",
+   "size": 65704,
+   "sha256": "d1f5c72ba2353ef2a0c9fd79b102718cce61e78010b84c1739c2a8ec5888d4d1"
+  },
+  {
+   "path": "modloader/Map/radar16.txd",
+   "size": 65704,
+   "sha256": "8acdf32009b3c34291b367423b006e3f97fcafad5ac12744818471451bceef72"
+  },
+  {
+   "path": "modloader/Map/radar17.txd",
+   "size": 65704,
+   "sha256": "b732faa6a56ffd72e0fdc25151dfdea8b1df3ad893c002b51d90266b3fc93d5b"
+  },
+  {
+   "path": "modloader/Map/radar18.txd",
+   "size": 65704,
+   "sha256": "ba33ede482a8eda5b51702ce70758a163420277bc28978b443552e34a5844da6"
+  },
+  {
+   "path": "modloader/Map/radar19.txd",
+   "size": 65704,
+   "sha256": "d9313505e5a7beed4648ae9b393009ebd31bdd5694d8330c10e40d63b055bbce"
+  },
+  {
+   "path": "modloader/Map/radar20.txd",
+   "size": 65704,
+   "sha256": "60579e8dedf9114a1e79279769beacf53a31e7544868e70862398050884832e8"
+  },
+  {
+   "path": "modloader/Map/radar21.txd",
+   "size": 65704,
+   "sha256": "f33816e0a112de1ac8b818b8aa225323336e0e922a878371b454dd4ef11cd973"
+  },
+  {
+   "path": "modloader/Map/radar22.txd",
+   "size": 65704,
+   "sha256": "3fdc78465c9b0bf3e74fea982be45cbf017d662cbcce1d843b51d73fa512af05"
+  },
+  {
+   "path": "modloader/Map/radar23.txd",
+   "size": 65704,
+   "sha256": "16258f7d3d5ab4f8641c3bacef6c8e954dc186c31416fc8eb69efee1957500c5"
+  },
+  {
+   "path": "modloader/Map/radar24.txd",
+   "size": 65704,
+   "sha256": "09b3f693ed92d261d0d80cf2d28108e17ec1a100f85844643c91b3531c80d70b"
+  },
+  {
+   "path": "modloader/Map/radar25.txd",
+   "size": 65704,
+   "sha256": "c1a22ddbfc1eac7c01ad8c946de3959b35bc68f6d15a859080cac25859d97192"
+  },
+  {
+   "path": "modloader/Map/radar26.txd",
+   "size": 65704,
+   "sha256": "f2873f6d7f778a20ee82ffdb79e6b66b6129661f5b3cf5f07854f4ae8cbdd9df"
+  },
+  {
+   "path": "modloader/Map/radar27.txd",
+   "size": 65704,
+   "sha256": "dddbffc4d275ae795d7dfba3c5fbf823d70678fedc882c60e038c1beb4d67078"
+  },
+  {
+   "path": "modloader/Map/radar28.txd",
+   "size": 65704,
+   "sha256": "8d9d6c3410db158d4a0335f136252278a8da3de6352997249af1beec012ac410"
+  },
+  {
+   "path": "modloader/Map/radar29.txd",
+   "size": 65704,
+   "sha256": "7c6d621c40409777b91557427bd582b73331f3b665a375fda1cf230290ae6d3b"
+  },
+  {
+   "path": "modloader/Map/radar30.txd",
+   "size": 65704,
+   "sha256": "66403714963a85cc7fe58617be2d75c5a5d08622066a313397f6f6de36694685"
+  },
+  {
+   "path": "modloader/Map/radar31.txd",
+   "size": 65704,
+   "sha256": "421aaf418931e4702499700a00b95a546cb3a179531561e8ad6ac9ce814d2560"
+  },
+  {
+   "path": "modloader/Map/radar32.txd",
+   "size": 65704,
+   "sha256": "0b7f996734b152d88e218c5cdd35a41c20af32e095bd9d31d5c69120cf1258ce"
+  },
+  {
+   "path": "modloader/Map/radar33.txd",
+   "size": 65704,
+   "sha256": "34228a56e06914b84afb5b795bf2ba6345f3eb098ad6231ba2eb2f935ab8d1bc"
+  },
+  {
+   "path": "modloader/Map/radar34.txd",
+   "size": 65704,
+   "sha256": "a43e11e92725a53b1bbc86c5015be2effb08f0c4ba32e718bd1446a97e2e48b6"
+  },
+  {
+   "path": "modloader/Map/radar35.txd",
+   "size": 65704,
+   "sha256": "0253e29033b6200f425e0c49273b0e9b104ee9e37e19eadd89bf7a0ea6ed6ed2"
+  },
+  {
+   "path": "modloader/Map/radar36.txd",
+   "size": 65704,
+   "sha256": "aab8cad06a6722d6c95a50638d1fa55d9ec9f775f8825026afc163d62b53bf9a"
+  },
+  {
+   "path": "modloader/Map/radar37.txd",
+   "size": 65704,
+   "sha256": "f026531927f80cb37285749e4a62600bcceaff1811122709e040dd0950f0a4ba"
+  },
+  {
+   "path": "modloader/Map/radar38.txd",
+   "size": 65704,
+   "sha256": "ecbef6117913f7375eb10a3495e2d4e2fc7b443b447f2b364e01ac820243f664"
+  },
+  {
+   "path": "modloader/Map/radar39.txd",
+   "size": 65704,
+   "sha256": "a85e9f995990f1abe25cb8e125c9a2c02f0c5263a83d875aab068ca7a472dfca"
+  },
+  {
+   "path": "modloader/Map/radar40.txd",
+   "size": 65704,
+   "sha256": "ad55e7c4a5c3d25922bb3525ee3348df81f60ebf58d836a0bcaee2f78a42c92c"
+  },
+  {
+   "path": "modloader/Map/radar41.txd",
+   "size": 65704,
+   "sha256": "7c31876218ef30117e0cd602ebf27fafe6b48a947244964bce7c9be490eeae09"
+  },
+  {
+   "path": "modloader/Map/radar42.txd",
+   "size": 65704,
+   "sha256": "3602515e43cd1079d246e07d7ebd0d4e1625f49bf2de8453bccc089730d83890"
+  },
+  {
+   "path": "modloader/Map/radar43.txd",
+   "size": 65704,
+   "sha256": "c14711e194fff780ad393cd1f6e7f5e6c48c8f33eb2b8e3750ce4c25cdaaa0f9"
+  },
+  {
+   "path": "modloader/Map/radar44.txd",
+   "size": 65704,
+   "sha256": "455767134957b135ce894235f26b21a850f74073fa6f4bd5927da0c4a7fd5a9e"
+  },
+  {
+   "path": "modloader/Map/radar45.txd",
+   "size": 65704,
+   "sha256": "333d07391da342dc390f682751884fc456b7e90953daeaccbaba0ff190965bca"
+  },
+  {
+   "path": "modloader/Map/radar46.txd",
+   "size": 65704,
+   "sha256": "a40b120e462e709b4bf0cec885b5e8bec68db1a12fd026558ff652bc9dce919c"
+  },
+  {
+   "path": "modloader/Map/radar47.txd",
+   "size": 65704,
+   "sha256": "0e91a73448a8ce193bedbc082e5993b398f0436f8e71af26ac70f7027f60c6da"
+  },
+  {
+   "path": "modloader/Map/radar48.txd",
+   "size": 65704,
+   "sha256": "65e789cd18f339f8044d73b9290bbc8b54600528921b6ba88e50cd7a5d29e788"
+  },
+  {
+   "path": "modloader/Map/radar49.txd",
+   "size": 65704,
+   "sha256": "68e5d6f416cca1045187d2c31fbfc0bcfdfcbf40d6b3df07b80ced982009001b"
+  },
+  {
+   "path": "modloader/Map/radar50.txd",
+   "size": 65704,
+   "sha256": "b444a6c875f8febed95aac9e17c0923caa77fbb3075f7e2ec2cfe2e3a868c5d3"
+  },
+  {
+   "path": "modloader/Map/radar51.txd",
+   "size": 65704,
+   "sha256": "941631702f296db61e700c0011049cc23419cd5e22b508a2df2124b4ca441533"
+  },
+  {
+   "path": "modloader/Map/radar52.txd",
+   "size": 65704,
+   "sha256": "4029533e8faa07ba82f2c72eb27b8b06c8740ef7b2dfd5944e6fe86df8a7effd"
+  },
+  {
+   "path": "modloader/Map/radar53.txd",
+   "size": 65704,
+   "sha256": "2f8a051777afa8e9bc68b3efe5ecfecec44b7689a5bb5ec85d45d6fae039f1b0"
+  },
+  {
+   "path": "modloader/Map/radar54.txd",
+   "size": 65704,
+   "sha256": "06f85f9e519d6b04a08e3998b5cae33410c0768080b44f268d05bc14aa9cfd89"
+  },
+  {
+   "path": "modloader/Map/radar55.txd",
+   "size": 65704,
+   "sha256": "8a46e3e2723c2493c1ea58172a2cd811423c39065741d0d4ac14ae0c2f08ee21"
+  },
+  {
+   "path": "modloader/Map/radar56.txd",
+   "size": 65704,
+   "sha256": "456a182ab46f2a51ae36d27420b3d39ad1af5055f18f9b584ef0dc5d1f412aba"
+  },
+  {
+   "path": "modloader/Map/radar57.txd",
+   "size": 65704,
+   "sha256": "b133626a373f622d5d9f90af7dc60fe0e23b2f14101835517e863b194bb26397"
+  },
+  {
+   "path": "modloader/Map/radar58.txd",
+   "size": 65704,
+   "sha256": "2ad10f42667e27a57e110b0ab8640c386f5dc873c801dc4c4e49d7f072c599ee"
+  },
+  {
+   "path": "modloader/Map/radar59.txd",
+   "size": 65704,
+   "sha256": "b6b6c02966b59c637f0389c45f5b461645f82b769c38c7c3105aa25360276a4b"
+  },
+  {
+   "path": "modloader/Map/radar60.txd",
+   "size": 65704,
+   "sha256": "87fb8945074241106c9574ccba404b168d532825e9c7069b9df93304c205a663"
+  },
+  {
+   "path": "modloader/Map/radar61.txd",
+   "size": 65704,
+   "sha256": "041e28c7ddd7173ab035c020bec01a9b9444ea5b1001f60d1efbff7698b1f545"
+  },
+  {
+   "path": "modloader/Map/radar62.txd",
+   "size": 65704,
+   "sha256": "72526e71187d83e1c501770229ae1dc8c8252ab041e83c58f00d9d22db3f0496"
+  },
+  {
+   "path": "modloader/Map/radar63.txd",
+   "size": 65704,
+   "sha256": "064f636ed2f81c75a91c9046bf9c1d1ae5e4b6e493b82bd17a34d3d08ec0730f"
+  },
+  {
+   "path": "modloader/Map/radar64.txd",
+   "size": 65704,
+   "sha256": "d804507c453d5344ede3ae6e760a1237c2a481f3948aa503c161a4a139050441"
+  },
+  {
+   "path": "modloader/Map/radar65.txd",
+   "size": 65704,
+   "sha256": "df232237b409560eeeff18a5263c5effe047145c4d04fad2a5bdf216db974204"
+  },
+  {
+   "path": "modloader/Map/radar66.txd",
+   "size": 65704,
+   "sha256": "56562676ba84f0a8fc4069bd5dd2fb327a43c6f041cf8b3355eda3f73f3a0afb"
+  },
+  {
+   "path": "modloader/Map/radar67.txd",
+   "size": 65704,
+   "sha256": "b2a3c7e630443bf1c37edcf901f22509aa872f002548979631da5cbad37a8ed4"
+  },
+  {
+   "path": "modloader/Map/radar68.txd",
+   "size": 65704,
+   "sha256": "7366979097abc6324e4802e49728901c5cd6792f6650ead257b273f2cb731f56"
+  },
+  {
+   "path": "modloader/Map/radar69.txd",
+   "size": 65704,
+   "sha256": "1f236c01acff63176a573d5625d5845c8a74613e5af67921ae2f9bf480709598"
+  },
+  {
+   "path": "modloader/Map/radar70.txd",
+   "size": 65704,
+   "sha256": "60b78bae5dda08a597b8e0eb4c8200d417da72e11cca52addeaf417d6ee54a89"
+  },
+  {
+   "path": "modloader/Map/radar71.txd",
+   "size": 65704,
+   "sha256": "e52f71acc9e1de5d165a7dce1ce4bcd6df109cd7391b96b9c1b6b5e5035441ea"
+  },
+  {
+   "path": "modloader/Map/radar72.txd",
+   "size": 65704,
+   "sha256": "8b8e0ed3d7356f08f742e068779473764d5c014f2a09986a029a5267b14bf9db"
+  },
+  {
+   "path": "modloader/Map/radar73.txd",
+   "size": 65704,
+   "sha256": "f6cb1e7bf2f1877f7183abf93d75bcc92650cf4f84fe98fef3cc42aac16166d4"
+  },
+  {
+   "path": "modloader/Map/radar74.txd",
+   "size": 65704,
+   "sha256": "d71ee2b7b021612717f956007401794b03edae2b1a0c5bb775127c12c34801b7"
+  },
+  {
+   "path": "modloader/Map/radar75.txd",
+   "size": 65704,
+   "sha256": "17513cbc14e2b75681780bc80267c50a274e3e76ad8c1f6e4856da03e53f9859"
+  },
+  {
+   "path": "modloader/Map/radar76.txd",
+   "size": 65704,
+   "sha256": "d233b2a7c6a6d9e09df037d536be9e0e8f34d0b480a60ace306444ab6e51d4cc"
+  },
+  {
+   "path": "modloader/Map/radar77.txd",
+   "size": 65704,
+   "sha256": "4c07a471d56001e92cec1b96abb820c98e6831e9169b8d103890448d1570f927"
+  },
+  {
+   "path": "modloader/Map/radar78.txd",
+   "size": 65704,
+   "sha256": "bb487ccfeba84422cc5a2b9e2a1ed301d54c497293680c130594be4617cbcd10"
+  },
+  {
+   "path": "modloader/Map/radar79.txd",
+   "size": 65704,
+   "sha256": "18b92201430c175f1f887ec350d8c81e51fc884ddcc0766d714628b3502077a2"
+  },
+  {
+   "path": "modloader/Map/radar80.txd",
+   "size": 65704,
+   "sha256": "2ba2a9fd865ea1fb5644dd21f9d16dbe8a9de6be1af5bfefe13c7e20747ca689"
+  },
+  {
+   "path": "modloader/Map/radar81.txd",
+   "size": 65704,
+   "sha256": "3ac651902ad027abac0aa7eb7516108663164c88ed3a3a3f29a21214389d610d"
+  },
+  {
+   "path": "modloader/Map/radar82.txd",
+   "size": 65704,
+   "sha256": "c8bd987aae47d9d6e0316da814ea34e6ccdaaf09ec9598ab808e5c6bd130b6a2"
+  },
+  {
+   "path": "modloader/Map/radar83.txd",
+   "size": 65704,
+   "sha256": "d7fe002a5f08f22ac567c80d5f8e736e4aabd8fca031c3caaa1eae94fb352808"
+  },
+  {
+   "path": "modloader/Map/radar84.txd",
+   "size": 65704,
+   "sha256": "79b0e5cc97dbb320e88108049fea8482f4fe4d48a60b17fd45d970f1a45e6b0e"
+  },
+  {
+   "path": "modloader/Map/radar85.txd",
+   "size": 65704,
+   "sha256": "965f83252acf807b47aefd8c932f147703104bb1191d2e5c8461e4d72fb9e68c"
+  },
+  {
+   "path": "modloader/Map/radar86.txd",
+   "size": 65704,
+   "sha256": "11449e8525debd1193665efb1bce2ab5eba946716e818ae7c3a5c864751b9d47"
+  },
+  {
+   "path": "modloader/Map/radar87.txd",
+   "size": 65704,
+   "sha256": "5bca00bcb935b9f2a96c54272bf7cea467d848f55e73f531e3d6136043308ef4"
+  },
+  {
+   "path": "modloader/Map/radar88.txd",
+   "size": 65704,
+   "sha256": "14c61730a3482c6284c578e16fffab996edaf30a06e9e4591b169c3606a6fc93"
+  },
+  {
+   "path": "modloader/Map/radar89.txd",
+   "size": 65704,
+   "sha256": "854a628d27485701c120c8e0303766ced8253aa32853de2095853bac14f0a5b8"
+  },
+  {
+   "path": "modloader/Map/radar90.txd",
+   "size": 65704,
+   "sha256": "1326d146c9b63fb00a928982134326d7e5f95c13a1a1be9a97aa2b83f1302d75"
+  },
+  {
+   "path": "modloader/Map/radar91.txd",
+   "size": 65704,
+   "sha256": "32928fdc98d4d6b8f3b43440cea268ebbe847e0b0766b2b1cf4e0d4fb2b08ba0"
+  },
+  {
+   "path": "modloader/Map/radar92.txd",
+   "size": 65704,
+   "sha256": "e389614657382f6044b4bba6b05bd2a8587293e76404b7fc27005b33b6926aaa"
+  },
+  {
+   "path": "modloader/Map/radar93.txd",
+   "size": 65704,
+   "sha256": "f437f97ef5b7d81e1262ce9d252226a3afd97066b84bef8281ebe625f5b6258a"
+  },
+  {
+   "path": "modloader/Map/radar94.txd",
+   "size": 65704,
+   "sha256": "e96b1ed91cf474a59b2283c32fe37d0057356d589c92b5452387bef0dfcaa50e"
+  },
+  {
+   "path": "modloader/Map/radar95.txd",
+   "size": 65704,
+   "sha256": "85ec2fb87d6c979dcc310e38dd32611196981cd9ba8b03548642b83453cc63a2"
+  },
+  {
+   "path": "modloader/Map/radar96.txd",
+   "size": 65704,
+   "sha256": "49bf65cdb3b705529fc123fac5d884fbf5269d449dc1c93e066fbb9747a95a1a"
+  },
+  {
+   "path": "modloader/Map/radar97.txd",
+   "size": 65704,
+   "sha256": "dfc3e1e46a93adba73ad3794d0e940d2a88e4b030c6052ccd1a6ce07c4f1b5fe"
+  },
+  {
+   "path": "modloader/Map/radar98.txd",
+   "size": 65704,
+   "sha256": "12aa670a0d451a6a71e177c80aa8fce96bee42c2d9614d9e65375fc5fc16c42e"
+  },
+  {
+   "path": "modloader/Map/radar99.txd",
+   "size": 65704,
+   "sha256": "30d9ed4518dbdf270f9b55adfabd2292deae078d62c2fca5668391ad36658727"
+  },
+  {
+   "path": "modloader/roads2/a51_detailstuff.txd",
+   "size": 221904,
+   "sha256": "3cdbcae68f91959779ca912962aa17e59dfee9b2a05a989af55cd6750378c39e"
+  },
+  {
+   "path": "modloader/roads2/a51_ext.txd",
+   "size": 425332,
+   "sha256": "ea18df7a283f12b365ef6f7ddf8f2f1ea8b212172855af017774c24dcf808da9"
+  },
+  {
+   "path": "modloader/roads2/a51_undergrnd.txd",
+   "size": 60980,
+   "sha256": "23f546048f035cf170918ed75c0fdc31bbe5e1c0f8ded83b2c0a30c1a7ee96a5"
+  },
+  {
+   "path": "modloader/roads2/airoads_las.txd",
+   "size": 146460,
+   "sha256": "896efba8679fc265d8d3d2e520eb4d83caf131f2fd8d36025c479fd64719be41"
+  },
+  {
+   "path": "modloader/roads2/airport2.txd",
+   "size": 243104,
+   "sha256": "b4f79734141bbd0995a028298037b21dd28165c97cab7bec766c58eb1a139e44"
+  },
+  {
+   "path": "modloader/roads2/airport_las.txd",
+   "size": 284500,
+   "sha256": "2626ef187bcebc235fa850bd57d876fc1c59cc554455300ab2d0421e38c86e89"
+  },
+  {
+   "path": "modloader/roads2/airportroads_sfse.txd",
+   "size": 147336,
+   "sha256": "878243934a53874481a7e5216271ca91dcee3e9cb82e4032ef151e6b6f64e366"
+  },
+  {
+   "path": "modloader/roads2/airprtrunway_las.txd",
+   "size": 279476,
+   "sha256": "8a5bb1b3970ee648729e3b2a9889882fc01a30a6b28c4c2af91efe80a5911867"
+  },
+  {
+   "path": "modloader/roads2/backroad_sfs.txd",
+   "size": 66592,
+   "sha256": "cbdeeb63b09b46d61a3c97397e0a22bcca619c4bce98634017484ff92c11e6d3"
+  },
+  {
+   "path": "modloader/roads2/barrio1_lae.txd",
+   "size": 194524,
+   "sha256": "60ae83bdcd4e596c14a1ddb1abbd962fa7f9922ec414d02688f3eef9d3cc6d4c"
+  },
+  {
+   "path": "modloader/roads2/barrio1_lae2.txd",
+   "size": 144080,
+   "sha256": "79e4a1c12e85cc50cc40fe1351cadce457ff5868b57bcd27086066e4cdf17bd0"
+  },
+  {
+   "path": "modloader/roads2/beach_las2.txd",
+   "size": 144344,
+   "sha256": "5e682246de2dca94b871dfba7e23809295eaac5b0aba1dcb747794518da02f83"
+  },
+  {
+   "path": "modloader/roads2/beach_sfs.txd",
+   "size": 77684,
+   "sha256": "1d49f5a74a0a37739cdb2d5ad26508f1f867f4c97282e8539b1b70a7516845f8"
+  },
+  {
+   "path": "modloader/roads2/beachbx_sfw.txd",
+   "size": 215732,
+   "sha256": "1e5d66f519a134312cfbdfbe00f8305daca64e09456a7aa4982a7352654398b4"
+  },
+  {
+   "path": "modloader/roads2/bendytunnel_sfse.txd",
+   "size": 78044,
+   "sha256": "0feb1d4c40eebe7e25a9069223c1343571ab665a75105f2ce7f3b5feee2f70fe"
+  },
+  {
+   "path": "modloader/roads2/blackwestran1_lae2.txd",
+   "size": 27708,
+   "sha256": "4cecbcd5e1c28b0311e80480184622ef46099e4f95d21d7bd782ae3e40bc3e62"
+  },
+  {
+   "path": "modloader/roads2/break_f_w.txd",
+   "size": 44128,
+   "sha256": "782391464581f9cae6408dfe2f40a585c2141f0c0368056dfa0f712925661070"
+  },
+  {
+   "path": "modloader/roads2/ce_traintrack1.txd",
+   "size": 83476,
+   "sha256": "f35103ef618fafc0e8f15c041f20fc0fc81677acb66085799f4144fea40a6598"
+  },
+  {
+   "path": "modloader/roads2/ce_traintrack2.txd",
+   "size": 80916,
+   "sha256": "c7927ef351d8c5fd9fc742fc4f1ffc98ff59acd23462eeeddbbb5536ef696184"
+  },
+  {
+   "path": "modloader/roads2/cephotoblockcs_t.txd",
+   "size": 133504,
+   "sha256": "9a0f5f1a9def5c577afb4c152c2f3a3a2c46c173655375d44344aa2b442c312b"
+  },
+  {
+   "path": "modloader/roads2/cinemart_alpha.txd",
+   "size": 70844,
+   "sha256": "75505dffc56506e44052975724b2ba746bc1a1daf6f30ff157a85705336b0c44"
+  },
+  {
+   "path": "modloader/roads2/cityhall_lan.txd",
+   "size": 205332,
+   "sha256": "4d274db3b75a8a6ad3888f2ffb32203a9cbedd60f2f28ad418ca7a0bf648c584"
+  },
+  {
+   "path": "modloader/roads2/cityhall_tr_lan.txd",
+   "size": 40088,
+   "sha256": "2b7d5f9b1bb7f27fa2ba4ee3fa650a21d461ff13ca0830ccf6b306c830b44ddf"
+  },
+  {
+   "path": "modloader/roads2/cityhallblok_lan.dff",
+   "size": 24576,
+   "sha256": "e27980deca1f33cf1230b2197687166985b7c4c2b416008d1ec064d3190de36d"
+  },
+  {
+   "path": "modloader/roads2/civic03_lan.txd",
+   "size": 305340,
+   "sha256": "cd20fa9ac40abc379ee3145976ad52e2bc352a40a422a2ef84f9ed8a017a8bfe"
+  },
+  {
+   "path": "modloader/roads2/civic04_lan.txd",
+   "size": 282820,
+   "sha256": "9202e6889b3578dc4e7c9e09c34d206128f862a80cc1d85e1aeeb5c85565e5eb"
+  },
+  {
+   "path": "modloader/roads2/cn_nwbrigstuff.txd",
+   "size": 127556,
+   "sha256": "097c6dba1fde5ca815b06c0f1763b647b3c00aff9938a834b77f0c8d3a288938"
+  },
+  {
+   "path": "modloader/roads2/coast_las2.txd",
+   "size": 117440,
+   "sha256": "b428f2e49f76320544acba312824440034438eb24d79786650ccd65fae628504"
+  },
+  {
+   "path": "modloader/roads2/comedprj1_la.txd",
+   "size": 94256,
+   "sha256": "0f2adc222b440ce9738b0b5018d97b6780a601f9ebe639045029d88d206b79ae"
+  },
+  {
+   "path": "modloader/roads2/copshop_sfe.txd",
+   "size": 176696,
+   "sha256": "9809511db3262cf602cede5fd38b996cc9080927d38367acabdb5408d41de4ed"
+  },
+  {
+   "path": "modloader/roads2/countryclbgnd_sfs.txd",
+   "size": 99712,
+   "sha256": "f25cbaf4779c2919e3c0b793060d6fe1cb05f1ea50eafff4b75f8d4713c01e94"
+  },
+  {
+   "path": "modloader/roads2/countryclbtnis_sfs.txd",
+   "size": 169348,
+   "sha256": "c232da511c7523eec80289c2fd8abb0adde310b99cdaff520afcc2f0c861658c"
+  },
+  {
+   "path": "modloader/roads2/cs_ebridge.txd",
+   "size": 66436,
+   "sha256": "d9d1061cad0157b86787fd461c54eff429c84661e1df044e6acf4ad3c0af7c35"
+  },
+  {
+   "path": "modloader/roads2/cs_roads.txd",
+   "size": 122052,
+   "sha256": "28f7b8108a07b67f96c3f623e4f7de015c3c844f640a0c693bb592590cc7058e"
+  },
+  {
+   "path": "modloader/roads2/cunte_town1.txd",
+   "size": 199900,
+   "sha256": "d3347681f7848c4efaae3bffbb690aa2bceca899e61f72b53c3005e27ddf9b83"
+  },
+  {
+   "path": "modloader/roads2/cunteroads1.txd",
+   "size": 133364,
+   "sha256": "af6e7a25a8b83eda1c38a149ae7f562623eac84cd2b4c6d2c831f279f5ce82da"
+  },
+  {
+   "path": "modloader/roads2/cunteroads2.txd",
+   "size": 160964,
+   "sha256": "9924d2d77a4fceebd8be710129ebc6fb80b0f6011636c3873189502ae3e1b386"
+  },
+  {
+   "path": "modloader/roads2/cunteroads3.txd",
+   "size": 99868,
+   "sha256": "f91923e55de1f6f2c0f4716039b90a7d12438b16d7333e6a102408383c5dd702"
+  },
+  {
+   "path": "modloader/roads2/cunteroads4.txd",
+   "size": 172056,
+   "sha256": "8ab74eb05e57bc735a61fc56d963ae925c295c649415c2bbd132d0de7a28a04a"
+  },
+  {
+   "path": "modloader/roads2/cunteroads5.txd",
+   "size": 172056,
+   "sha256": "cb51f88f56272ca3f235b2b38812de95f59ab893599373e65f14d96efa816ade"
+  },
+  {
+   "path": "modloader/roads2/cunteroads6.txd",
+   "size": 88956,
+   "sha256": "e13c51e1ba83f977ae71f65fb986c9f5f90e1b512d46ca352ed5d2f60ab4c4c5"
+  },
+  {
+   "path": "modloader/roads2/cuntwtunnel.txd",
+   "size": 144080,
+   "sha256": "c9d3febd580ec1fba43f54852dd883ff97d104c66f6b6bf83605c8967979cd9f"
+  },
+  {
+   "path": "modloader/roads2/cw2_photoblockcs_t.txd",
+   "size": 208768,
+   "sha256": "b834ded195a5b1dfef4e46a848c17e200e05a299a4b03048382f371c10508eca"
+  },
+  {
+   "path": "modloader/roads2/cw_road.txd",
+   "size": 22224,
+   "sha256": "2128d25b847e748e8d054893bf98ef542fe4f3eb730f529da1546a9bfde224eb"
+  },
+  {
+   "path": "modloader/roads2/cxref_savhus.txd",
+   "size": 208252,
+   "sha256": "a232a075ca76055cfd04b11a06956377d70dac017f5cc487f69fa5004d828d6a"
+  },
+  {
+   "path": "modloader/roads2/des_cen.txd",
+   "size": 321388,
+   "sha256": "239b10e7344c72455d3a29651b734d268c0a4a69db5909ff4b84a5cf065dbe51"
+  },
+  {
+   "path": "modloader/roads2/des_ebridge.txd",
+   "size": 66436,
+   "sha256": "86104c53bab6a740dcb40572c5b9d1e5bc138f7045859c0e282e1159ccef7eac"
+  },
+  {
+   "path": "modloader/roads2/des_n.txd",
+   "size": 432488,
+   "sha256": "1f38eed7d4412bc6ed2fa522ceb711b9ef3d26a75596a455beb9bc2a7961db9a"
+  },
+  {
+   "path": "modloader/roads2/des_nbridge.txd",
+   "size": 36212,
+   "sha256": "7c10b1dc4410533ab38bfdd7ced503b9b3bda52478c98fce4e1dfbc6d84779a8"
+  },
+  {
+   "path": "modloader/roads2/des_ne.txd",
+   "size": 512688,
+   "sha256": "d94e99c1563d578c6556951f8c9b367aafa8a11345e08b85c6fac161dc080425"
+  },
+  {
+   "path": "modloader/roads2/des_nw.txd",
+   "size": 426692,
+   "sha256": "bb2471acb41059faef6717d0d14a6f00b5381c0d8aae899d580a0b23005faa7b"
+  },
+  {
+   "path": "modloader/roads2/des_nw2.txd",
+   "size": 365916,
+   "sha256": "19c3d8648175cab411d3558eeca15244c2eec9e235625f4b7174f23fe37478e2"
+  },
+  {
+   "path": "modloader/roads2/des_quarry.txd",
+   "size": 177380,
+   "sha256": "d5dd388d0a5ac69728220d466aae2994460364980a9d3644ba41ab339376cbfb"
+  },
+  {
+   "path": "modloader/roads2/des_quarrybits.txd",
+   "size": 399808,
+   "sha256": "911ec2d3f67a396c144b3d8936949830aa0a8bd8ccc5d11dcdd2968366fe43ba"
+  },
+  {
+   "path": "modloader/roads2/des_refinery.txd",
+   "size": 80472,
+   "sha256": "ff6b137fdf35ac6e8d15c0d941aac5ec6d3e64092b866452f6bb630ce57eea7b"
+  },
+  {
+   "path": "modloader/roads2/des_s.txd",
+   "size": 377168,
+   "sha256": "b7f492c08be18a03f3f554957c00f9a033d3659e14051ef582736420d4a49918"
+  },
+  {
+   "path": "modloader/roads2/des_se1.txd",
+   "size": 360300,
+   "sha256": "12758754b7c7f94963487d51cba02e20150f280c9cc924509764071857f171f7"
+  },
+  {
+   "path": "modloader/roads2/des_se2.txd",
+   "size": 99868,
+   "sha256": "3b807e78e7db6885a92121afd8fc81a9383a02a00d724ed75dce0a4327054084"
+  },
+  {
+   "path": "modloader/roads2/des_se3.txd",
+   "size": 277340,
+   "sha256": "e883e2ad46de3f51e522f1734c3650104275ca3cc9ffb911f9899557af691f17"
+  },
+  {
+   "path": "modloader/roads2/des_se4.txd",
+   "size": 343736,
+   "sha256": "0045dfc6b4b0246a8dc7b10d31e4c4c491e48a2d6cb3dcb3faf67bdb5e3e080d"
+  },
+  {
+   "path": "modloader/roads2/des_stownw.txd",
+   "size": 171900,
+   "sha256": "8fd5297a5544fec1e6422b3388537c0dba7280f5d6d71aac3e03c4863da3c9e2"
+  },
+  {
+   "path": "modloader/roads2/des_sw.txd",
+   "size": 401928,
+   "sha256": "3be3c9c5607b5f29e401fd2ae7a05955150f731eaea0ebcfe117af614c39a754"
+  },
+  {
+   "path": "modloader/roads2/des_telescopestuff.txd",
+   "size": 324324,
+   "sha256": "4d91fdad388083f9b76cd635dce6ab38a24c417dd4b0296805dcb55b781a3891"
+  },
+  {
+   "path": "modloader/roads2/des_trainstuff.txd",
+   "size": 155532,
+   "sha256": "03db2bfaee27260e1c8c2b8894821d5c2ccf41d9f6d1bcbc36ae369229f44eac"
+  },
+  {
+   "path": "modloader/roads2/des_wdam.txd",
+   "size": 97488,
+   "sha256": "c681aab405e1b44eec4f558aee5948ee759e2f174cdadd9b4763903504076c86"
+  },
+  {
+   "path": "modloader/roads2/des_wtownmain.txd",
+   "size": 322852,
+   "sha256": "30c57081e3b4d42586017bf706adc8e119944bab77e5fa152fc39a24f4e156be"
+  },
+  {
+   "path": "modloader/roads2/desn2_alphabits.txd",
+   "size": 51672,
+   "sha256": "7014681534b2b6d34d4ad8a87b22f1dd2adbff67e6c72b751b2e904152fc808f"
+  },
+  {
+   "path": "modloader/roads2/desn_teepee.txd",
+   "size": 91696,
+   "sha256": "f4c1ca10452c4438fc1f4737ea5ccda39cb69f91488d72e583e05c71608aa3a7"
+  },
+  {
+   "path": "modloader/roads2/desn_trainstuff.txd",
+   "size": 119360,
+   "sha256": "8acee5b80ebb316e495ddaa534c06fc14579fbed3dbc209f085660b6e20a23d7"
+  },
+  {
+   "path": "modloader/roads2/dockroad_sfse.txd",
+   "size": 72228,
+   "sha256": "8346d47a3312bec61cfa4691357c4385305368c8be25a411334b206975ef818b"
+  },
+  {
+   "path": "modloader/roads2/docks2_las2.txd",
+   "size": 136908,
+   "sha256": "8552502a2ff72ef59849d7831eb5f96dbab0dbe0ec9ebfd6ac8b490096c2d3e6"
+  },
+  {
+   "path": "modloader/roads2/docks_las2.txd",
+   "size": 248320,
+   "sha256": "7018c9a80ce4d77bc3248cda5333e6cd321a681566d8cd7decb1eee0eca44b0e"
+  },
+  {
+   "path": "modloader/roads2/dynhydrent.txd",
+   "size": 44408,
+   "sha256": "24a7bb8c17f963ae3d478ef94cf6e801f4a22d4d76ccd16608803d1716fd0128"
+  },
+  {
+   "path": "modloader/roads2/eastbeach2a_lae2.txd",
+   "size": 296964,
+   "sha256": "ced8f80962ff6f35fab8ebd98168a88a32eb3427b476e80b1d1b0df7c427e62d"
+  },
+  {
+   "path": "modloader/roads2/eastbeach8_lae2.txd",
+   "size": 177200,
+   "sha256": "99956314efefdd1b4046435b6c854504954a3cd897feb3f7bdfafa200e0d48f6"
+  },
+  {
+   "path": "modloader/roads2/ebeachcineblok.txd",
+   "size": 289304,
+   "sha256": "b12d60d95ef59c39fec63cbe241c5daa47127296680f25661fd4dd0908a39582"
+  },
+  {
+   "path": "modloader/roads2/elecfence_bar.txd",
+   "size": 38976,
+   "sha256": "eaf38a3919179de31af0bced4a42b791fddb8ee1991711b058c88c5cd6a5f284"
+  },
+  {
+   "path": "modloader/roads2/excalibur.txd",
+   "size": 217096,
+   "sha256": "77111aee7a1c1cd125df28cdf84332ce3920d5605d02a6b6896566051948aa02"
+  },
+  {
+   "path": "modloader/roads2/ext_doors2.txd",
+   "size": 55704,
+   "sha256": "f34b5863a4f1b5d50b41372ab879eb602d6a1e60d6dade1e640331ccc8391c22"
+  },
+  {
+   "path": "modloader/roads2/factryfence.txd",
+   "size": 22068,
+   "sha256": "ab98de7808d4404dc1c979b65d1ea7a8efd8aa2d427ea87d33d1c149f068f545"
+  },
+  {
+   "path": "modloader/roads2/fire_hydrant.dff",
+   "size": 79631,
+   "sha256": "3c34183975ca98a7944662d3f29078c6024704a4921031331038cf64cac0b34c"
+  },
+  {
+   "path": "modloader/roads2/fosterroads_sfse.txd",
+   "size": 50044,
+   "sha256": "358a22b737d5ccf462439d3ce8d440767b88c2908066f32a8e8fa15170f9d41f"
+  },
+  {
+   "path": "modloader/roads2/freeway2_las.txd",
+   "size": 100556,
+   "sha256": "36f62862ba1020318cf954f865498c142b8155428c5af101ce791d780534d487"
+  },
+  {
+   "path": "modloader/roads2/freeway2_las2.txd",
+   "size": 111648,
+   "sha256": "7f74d2a1d1d6327eb04975830c2f8e2aeae0b72b854d722f76427a631681622f"
+  },
+  {
+   "path": "modloader/roads2/freeway2_sfs.txd",
+   "size": 77684,
+   "sha256": "5b79caaeb974d7e0c37a9672ab9b67256387fe4c4d3c489756c35311f635d354"
+  },
+  {
+   "path": "modloader/roads2/freeway_las.txd",
+   "size": 261660,
+   "sha256": "089697f2caab81d8290e79416a299f5b84f8cf1e1f01a8b866111445f676880d"
+  },
+  {
+   "path": "modloader/roads2/freeway_sfs.txd",
+   "size": 66592,
+   "sha256": "9f66a954632ee15f5eaf5396540870e584f23ba471510e1d75e8e31de2224046"
+  },
+  {
+   "path": "modloader/roads2/freeways2_sfse.txd",
+   "size": 77684,
+   "sha256": "d63db16dbd336da95cb3bbe4f7eba4eb9e1cc2b108344438e03608693f90060d"
+  },
+  {
+   "path": "modloader/roads2/freeways3_sfse.txd",
+   "size": 74912,
+   "sha256": "fce56eea1109318c405c037c0fa5861a2a285541c39f0a41145ae98272eb33e9"
+  },
+  {
+   "path": "modloader/roads2/freeways_sfse.txd",
+   "size": 110960,
+   "sha256": "543440cff821fc33e89a5f861871196f0daf7d210d63c6eaa168a6e63eea2132"
+  },
+  {
+   "path": "modloader/roads2/ganton01_lae2.txd",
+   "size": 144440,
+   "sha256": "5b766fa9a1a8d23f08c2ae0429998f3f7ed0470738674b237c5bb2487199cc7b"
+  },
+  {
+   "path": "modloader/roads2/genroads_sfse.txd",
+   "size": 61136,
+   "sha256": "a2fc39ce79f5938ccd7d7b8b3b100fb04290041e6151302c8d851e9394b85859"
+  },
+  {
+   "path": "modloader/roads2/ggbridge_sfn.txd",
+   "size": 72072,
+   "sha256": "81335f3bf7551cf20ba5f35ef7eef16e2e679da23e6c847660ebb142450bfaa2"
+  },
+  {
+   "path": "modloader/roads2/golftunnel_sfs.txd",
+   "size": 55500,
+   "sha256": "a8ab5a4c42be8bc7b7ad13a861df9740f1e0fe909c5ea6be7f6b2b05c3a86626"
+  },
+  {
+   "path": "modloader/roads2/griffobs_las.txd",
+   "size": 254544,
+   "sha256": "d51b9d2683f4691436e486735a0d63fe908a6891004ae255df0c36517c5921d5"
+  },
+  {
+   "path": "modloader/roads2/ground3_las.txd",
+   "size": 206536,
+   "sha256": "07eda9957f44f8cf608b12d4ab63611d9cdd8fc938f7dc265eae98bc894a75f1"
+  },
+  {
+   "path": "modloader/roads2/ground4_las.txd",
+   "size": 288444,
+   "sha256": "3b7a94d042c4afcf364dcbe2c82d4a5a7da3114f6f8bf6310f0cb95559860916"
+  },
+  {
+   "path": "modloader/roads2/ground5_las.txd",
+   "size": 278588,
+   "sha256": "52a7d3cf450448ac16f66a60cdec06158f72d62a1cf7102ba3cae9eac43c7ca8"
+  },
+  {
+   "path": "modloader/roads2/hashblock1_sfs.txd",
+   "size": 171468,
+   "sha256": "dd0979b5c17d8b83b03f73f2ead5104c990ee9c8e1dc35a29d42dc5b67874ce0"
+  },
+  {
+   "path": "modloader/roads2/highway_sfn.txd",
+   "size": 44408,
+   "sha256": "79d1fd08b51ec70e2ad01d432e83b4bd76c1d57944864f4b6c538c4e542c3946"
+  },
+  {
+   "path": "modloader/roads2/hotelback_sfs.txd",
+   "size": 119492,
+   "sha256": "f35b7a5b766b96eac58a225fe66910de9c74c468e9eabfd3d71da4e63b1f769d"
+  },
+  {
+   "path": "modloader/roads2/hub_alpha.txd",
+   "size": 79716,
+   "sha256": "8808e0d669f19d5bf511fc13a61adf4d6c2e504efb664e0b53472e8e99a1a02b"
+  },
+  {
+   "path": "modloader/roads2/idlewood6_detail.txd",
+   "size": 199904,
+   "sha256": "8e2000013a9d85a201092871b135293ea93471446500130189963590f46d64d3"
+  },
+  {
+   "path": "modloader/roads2/im_xtra.txd",
+   "size": 102128,
+   "sha256": "a0132cbe770314de1798d67a40b545fd03c3517600f334f7fa21234032d52f89"
+  },
+  {
+   "path": "modloader/roads2/imm_roomss.txd",
+   "size": 209780,
+   "sha256": "1e0e946a2a9251a83f645e3665b5b7bdd081b56a13cb71af1ae0e57b9137dd6f"
+  },
+  {
+   "path": "modloader/roads2/immy_furn.txd",
+   "size": 255196,
+   "sha256": "9c526a3e0be968da7f5c9689ffbbac0ce78a4b1a86d028654da615b2a8eccefe"
+  },
+  {
+   "path": "modloader/roads2/imy_motel.txd",
+   "size": 283372,
+   "sha256": "c71033ce510f5f7361e3df1ad7c1a2a069f830fba390509199cf0539d7cc717a"
+  },
+  {
+   "path": "modloader/roads2/imy_motel2.txd",
+   "size": 316984,
+   "sha256": "9dd1c0da8aa9489dfabaee449694450aad5712747876e850aedb0db5f8a9d400"
+  },
+  {
+   "path": "modloader/roads2/imy_mtlcouch.txd",
+   "size": 11132,
+   "sha256": "caf9070eb3c115c387fdbb2b1f8876a84288255fb1702e8710c44c1a8408abeb"
+  },
+  {
+   "path": "modloader/roads2/inglewood01_lax.txd",
+   "size": 88620,
+   "sha256": "d5f11de9b46ad8b617294b38b1cd69b070a337a9ebdb05280a0a1453a2b8e322"
+  },
+  {
+   "path": "modloader/roads2/jeffers4_lae.txd",
+   "size": 408292,
+   "sha256": "0bd58751fd88761671f2fb301563a13a181fb849614e1ed03a4df6bad2f502e2"
+  },
+  {
+   "path": "modloader/roads2/lacityhall1_lan.dff",
+   "size": 102400,
+   "sha256": "df62302f30958437b3ccd3ad69a107744dac276f83aad6d4a1bd0f4a6b11ae05"
+  },
+  {
+   "path": "modloader/roads2/lacityhall2_lan.dff",
+   "size": 20480,
+   "sha256": "190078fa327fd60e1c1f5b472ad2d949647eb78725e54ca16e7453aa64eb68eb"
+  },
+  {
+   "path": "modloader/roads2/lacityhalltrans_lan.dff",
+   "size": 8192,
+   "sha256": "19493b71a9d5085cbd0ecd641d736323c6e889df70932ff13cf650210eef97fd"
+  },
+  {
+   "path": "modloader/roads2/lae2roads.txd",
+   "size": 338436,
+   "sha256": "536996a0eb88510e19339fca5be9e55b061a08f2690852b4c9d948496d9c7b20"
+  },
+  {
+   "path": "modloader/roads2/lae2roadscoast.txd",
+   "size": 186044,
+   "sha256": "9bd0138129902bdfc2b09830fa27510f7e61b4f02c5a3f15fe38e253f7a767c7"
+  },
+  {
+   "path": "modloader/roads2/lae2roadshub.txd",
+   "size": 194240,
+   "sha256": "e69dae32fc14edb24b6203cddbddc727f899a92d11262e6a920fcf23cc5c66d8"
+  },
+  {
+   "path": "modloader/roads2/laeroads.txd",
+   "size": 224464,
+   "sha256": "c360c869887524ddb59204fa0ac4bc4ca68d434323826fce95cb3c4c92eaf059"
+  },
+  {
+   "path": "modloader/roads2/laeroads2s.txd",
+   "size": 166600,
+   "sha256": "3c8b95310a7b3880997c6ef159a1a1c066cf4a32fabdd18314b7e5b88d6c7ee6"
+  },
+  {
+   "path": "modloader/roads2/lahillsla_roads.txd",
+   "size": 94412,
+   "sha256": "21e2eeb70fb2321dc8494b99955fbed6d09f9b05b4e2c5ef01c5df8d80f090b2"
+  },
+  {
+   "path": "modloader/roads2/lahillslaroads.txd",
+   "size": 188784,
+   "sha256": "a8f5276ff66972c003c2ce1cb1c8f4b4cd5ac080bbba4d033025961171c627fd"
+  },
+  {
+   "path": "modloader/roads2/lahillsroads6.txd",
+   "size": 44408,
+   "sha256": "cfa5e974a8227a16f0c3382b5f8715a36b3e4a9b98d1d6fecd0a5a0d8c1ab4c1"
+  },
+  {
+   "path": "modloader/roads2/lahillsroadscoast.txd",
+   "size": 172056,
+   "sha256": "76ad1edf443385a83f227dfbabb33546bd2a173c40d2a3099a82c8a6ea5fd500"
+  },
+  {
+   "path": "modloader/roads2/lan2freeway.txd",
+   "size": 155328,
+   "sha256": "72497172c0bcc2ced4f22ac0ecf5393da000d9224ad650d4005f82b5cc71b440"
+  },
+  {
+   "path": "modloader/roads2/lanbloke.txd",
+   "size": 280728,
+   "sha256": "e57f0587d19f0212eac3cfef6679e8ab2fe0fd2bf6bd6c1107b2785368a958b1"
+  },
+  {
+   "path": "modloader/roads2/landhub.txd",
+   "size": 244244,
+   "sha256": "efaca3a099738b685261c5db4d2a5e49b67f5d7501a8abc2f3cacbef80564454"
+  },
+  {
+   "path": "modloader/roads2/lanfireesc_tr.txd",
+   "size": 107820,
+   "sha256": "b24d4b3a3a7fec463d790e51e2335fdbe631139de7b2543d3e680028f8098d7f"
+  },
+  {
+   "path": "modloader/roads2/lanpolicecp.txd",
+   "size": 116596,
+   "sha256": "399b53a713db0d3c946bf65de6967546f14d68c02c47c6019e06decebd3d6c5f"
+  },
+  {
+   "path": "modloader/roads2/lanroad.txd",
+   "size": 223060,
+   "sha256": "1ae312f320f0eb1a2051e541a8ee261d6cfe3d09d1785974752723b9c4731709"
+  },
+  {
+   "path": "modloader/roads2/lasground2_las2.txd",
+   "size": 192544,
+   "sha256": "e242f1477c865c56dbac9fa7df85461937998bf2e49f9eb26c727e18f6d3238b"
+  },
+  {
+   "path": "modloader/roads2/lasground_las2.txd",
+   "size": 225664,
+   "sha256": "26ab3577e1eb9e01415d9c415038c1cdc4198fc266984ef993b99d96c2037b7d"
+  },
+  {
+   "path": "modloader/roads2/lasraodnshops.txd",
+   "size": 156532,
+   "sha256": "abdeb484f2d3cd45033493f181039f983e73bc3dbe2b61c023bd4bd12c22b0e7"
+  },
+  {
+   "path": "modloader/roads2/lasroads_las.txd",
+   "size": 161808,
+   "sha256": "970421a8fc1516dc8967981bcc370119482eeb31efd76cb0b8a0876b0c3a0875"
+  },
+  {
+   "path": "modloader/roads2/lasroads_las2.txd",
+   "size": 125792,
+   "sha256": "e384e50a3de98f30002e54ddd07aa42cb64921bd500e6aaf0c9b615d996a5223"
+  },
+  {
+   "path": "modloader/roads2/law2_roadsb.txd",
+   "size": 219320,
+   "sha256": "003522bb86fa17f8b70bada4f75285eeb28d68bf2908ea0a01493a745593d26a"
+  },
+  {
+   "path": "modloader/roads2/law_beach1.txd",
+   "size": 136748,
+   "sha256": "ca0b19571f56ac5d2de3371fd9f851c348aa55ed02ec8766ab7421f52ab2b7a3"
+  },
+  {
+   "path": "modloader/roads2/law_beach2.txd",
+   "size": 484688,
+   "sha256": "d9dccbf6eb4a1fe09ebb70c59d2fc6566ae05172311bc81efafe9a6e10ad30f2"
+  },
+  {
+   "path": "modloader/roads2/lawalphav.txd",
+   "size": 6784,
+   "sha256": "5268e461328977868b71323507208774b969fc51358b29e069e6fcd2a49a2531"
+  },
+  {
+   "path": "modloader/roads2/milbase.txd",
+   "size": 364904,
+   "sha256": "1a5bb46a298246b5b685e8de3f6e5b6ce2fa48602ca970e63c704baecd95e79e"
+  },
+  {
+   "path": "modloader/roads2/mullho03_lahills.txd",
+   "size": 202592,
+   "sha256": "c6adf31bb1fe4e0b9b9e170fb0827b134adfd45a9fa1ea409614a80ef868c040"
+  },
+  {
+   "path": "modloader/roads2/mullho03a_lahills.txd",
+   "size": 324788,
+   "sha256": "a3bad3f179af1bafd4bcd412791806a25d40ca3e2e978b05c04e415fa2db1225"
+  },
+  {
+   "path": "modloader/roads2/mullho05_lahills.txd",
+   "size": 55500,
+   "sha256": "4ca3057f80612c526714086fb559a6310c7cc28c2a8b3a6627d1e7e30a59cfb8"
+  },
+  {
+   "path": "modloader/roads2/navyroad_sfse.txd",
+   "size": 61136,
+   "sha256": "05150ea34fc0012f7f0f7d484f0c17f5b1b93ab71d3b0fd89821bc1b31306f96"
+  },
+  {
+   "path": "modloader/roads2/oldfreeway_sfse.txd",
+   "size": 22224,
+   "sha256": "f48af7f0df01858aa689acd4797fa349ba9be455de01ab727f9a3d2d2f1adfd3"
+  },
+  {
+   "path": "modloader/roads2/oldgarage_sfse.txd",
+   "size": 125308,
+   "sha256": "05719df7b102ebbf88d23177c059a0b3a90f2084903c0b1c68facd870954fc51"
+  },
+  {
+   "path": "modloader/roads2/oldwest.txd",
+   "size": 308828,
+   "sha256": "eb3ed29fa0dd5216f130d01a7fb9ff127d1822380d1b675e42252c271f295a3d"
+  },
+  {
+   "path": "modloader/roads2/palette.dff",
+   "size": 38912,
+   "sha256": "089de449af4c15deb723eb841f6b0563b81f5e84a0a9e9cf746f1bc9be54e822"
+  },
+  {
+   "path": "modloader/roads2/parktunnel_sfs.txd",
+   "size": 80600,
+   "sha256": "34ea1cf5054d19c9c1ed79d3b001eb2e9517ccdd65b7836e6350d23994d3fdc2"
+  },
+  {
+   "path": "modloader/roads2/piera_law2.txd",
+   "size": 132988,
+   "sha256": "8003530c17810068485467f47a4798fa30889d48b74a501311579ca41d6044db"
+  },
+  {
+   "path": "modloader/roads2/pierb_law2.txd",
+   "size": 316116,
+   "sha256": "89e4b9af78a70b729c789296dd2cf2a3906a3acec9073542c697ff9e976ce951"
+  },
+  {
+   "path": "modloader/roads2/pierc_law2.txd",
+   "size": 417016,
+   "sha256": "d36c70b7a6fc6fc4996765ec5d38323b02aa5a7244caaee26d538cc9b9bc6efa"
+  },
+  {
+   "path": "modloader/roads2/pinkcarpark_sfs.txd",
+   "size": 88956,
+   "sha256": "33acc240f5a5ac0853926483b7f8864a0b707c3d576afefeba1a7cfb0b26200a"
+  },
+  {
+   "path": "modloader/roads2/punchbag2.txd",
+   "size": 22224,
+   "sha256": "8330c254e75795b56452ace139d5cbeefa04bac0f6dbbbcbbb15238b274c4810"
+  },
+  {
+   "path": "modloader/roads2/punchbagnu.dff",
+   "size": 540558,
+   "sha256": "2dd6e11d8221ceccf5c359f3ea034b07600b98aefc684f977fc837c221eb8d73"
+  },
+  {
+   "path": "modloader/roads2/railbridge_sfse.txd",
+   "size": 99712,
+   "sha256": "7ecdaffcdc73135191deb3a1c3f17d7a5ad76be9a3ce819077d86d6dff26ae0e"
+  },
+  {
+   "path": "modloader/roads2/railtracklae.txd",
+   "size": 164352,
+   "sha256": "45a776cd1dad72b1078a973d347e75b59571cc232ba0f24e90f4205984710bbe"
+  },
+  {
+   "path": "modloader/roads2/railtunn1_law2.txd",
+   "size": 44408,
+   "sha256": "d0b213e0a1d62f718821f006917072e83c81558f368d6b09108a795916f70f6c"
+  },
+  {
+   "path": "modloader/roads2/railway_las.txd",
+   "size": 216424,
+   "sha256": "8a7b0c8a5397e40c38e6eb24c0ffe758b222236897c5b4e84fdf2f6849d994ed"
+  },
+  {
+   "path": "modloader/roads2/railwaycuntw.txd",
+   "size": 66592,
+   "sha256": "d3fe2ec46c78f9ced0091e796e975efdf09ad24610a1db1a376ce6f9baaf1664"
+  },
+  {
+   "path": "modloader/roads2/road2sfe.txd",
+   "size": 94412,
+   "sha256": "978aaceed1f4bf0eda1ab98d7483323704d87522963c0eec23dc2844584c62a0"
+  },
+  {
+   "path": "modloader/roads2/roadbridge_sfse.txd",
+   "size": 86184,
+   "sha256": "05a6e5d0a020834eb1e26017bfa79e6d4be22783b972c598dc35bdca7aa5105e"
+  },
+  {
+   "path": "modloader/roads2/roadlan2.txd",
+   "size": 41848,
+   "sha256": "fb7caca2a9ddd7764aa09ddcdf58f4adcf5f5d667af3ee25b3df0c0a6a8b100d"
+  },
+  {
+   "path": "modloader/roads2/roads_cunte.txd",
+   "size": 33316,
+   "sha256": "a9b91c3567927c9b312d5e0f041bbdef16c265bafc9936c14a2dae53d46672e5"
+  },
+  {
+   "path": "modloader/roads2/roads_lahills.txd",
+   "size": 122052,
+   "sha256": "26222fba19dc818b4ba3b16d40187fff1328088b305f96eb0eceb9f999c50c08"
+  },
+  {
+   "path": "modloader/roads2/roads_law.txd",
+   "size": 105504,
+   "sha256": "291deb121ecd10a1d7c7288f336f4d28da9322b43f25b4e3544d31a416a5dd3d"
+  },
+  {
+   "path": "modloader/roads2/roads_lawn.txd",
+   "size": 255336,
+   "sha256": "816a35def34e82fe6406ad59581ca6ac51ee0100807aff6c6278c9a6e01fbd14"
+  },
+  {
+   "path": "modloader/roads2/roads_sfs.txd",
+   "size": 66592,
+   "sha256": "56872edb50890cdd1541a4a3ec773f60aa366b5ce1cd67eba9e5ee1e55579d2d"
+  },
+  {
+   "path": "modloader/roads2/roads_tunnellahills.txd",
+   "size": 124792,
+   "sha256": "c99f8c15a82ed4a91e23acea96e3a7d767661baeedd5651b721b932bd294b9bb"
+  },
+  {
+   "path": "modloader/roads2/roadsanfranse.txd",
+   "size": 50044,
+   "sha256": "800d0bc9e2fdcb1fa064fac60e47a5053d1b626be93367f6dbd9b8c6f8f028fc"
+  },
+  {
+   "path": "modloader/roads2/roadsfe.txd",
+   "size": 83320,
+   "sha256": "2e6c7cae734cb1689bc86c41046978c52c2e7045822e2676500a2a46c1eb89ea"
+  },
+  {
+   "path": "modloader/roads2/roadslahills.txd",
+   "size": 191500,
+   "sha256": "c9b10414b38f006c219ae30ebe2480f0babda763c046bf9814ced6eaf4a6e8ce"
+  },
+  {
+   "path": "modloader/roads2/rodeo03_law2.txd",
+   "size": 183148,
+   "sha256": "c69ead0535436a68fbb604b6b3f530ed2a5fc041b219259b743ecd37a1afef5b"
+  },
+  {
+   "path": "modloader/roads2/sancliff_law2.txd",
+   "size": 172420,
+   "sha256": "8f58e7a31ffab8f3af61db6bda64eff19f696584fc3b0c394388c66dd2e64bbd"
+  },
+  {
+   "path": "modloader/roads2/sanfranfreeway.txd",
+   "size": 33316,
+   "sha256": "0c810a45bc658611ddece4ba63c1d0eef6926709e037512e0d38e3395abcd56b"
+  },
+  {
+   "path": "modloader/roads2/sanfrantrains.txd",
+   "size": 22224,
+   "sha256": "b5382e7eeecba61f592af31e3de6704c66102b7d12562c8512ac2163aa4edc2c"
+  },
+  {
+   "path": "modloader/roads2/santamonicalaw2.txd",
+   "size": 114528,
+   "sha256": "8f74683ecc30ab30f9e34bf3d8a2f1d48815927566e7efcb80e85e469076477f"
+  },
+  {
+   "path": "modloader/roads2/santamonicalaw2a.txd",
+   "size": 113856,
+   "sha256": "5d4875c3565c400e7ace4bcec77b06888a25fd528b127f1bb8879aac2a900d27"
+  },
+  {
+   "path": "modloader/roads2/santamopollaw2.txd",
+   "size": 62828,
+   "sha256": "5f6e0111962d59943baf90c4e24701431b56d18726b6bd1bc1bdd01d4afd06d6"
+  },
+  {
+   "path": "modloader/roads2/santavenice3.txd",
+   "size": 93208,
+   "sha256": "577454b25a076bfc699cac75ddaba8e10f66d31106b85a85972c4a2d8f3817a0"
+  },
+  {
+   "path": "modloader/roads2/seabed.txd",
+   "size": 77684,
+   "sha256": "159877aa4869439e1fd56c51a6f0000574db5801b85c809a105b771403d3f8f1"
+  },
+  {
+   "path": "modloader/roads2/sfe_copchop.txd",
+   "size": 166004,
+   "sha256": "cf7976601c79d92595cd32976f3c639c2b7a34403170c4bc7f34d4fbb4f9e358"
+  },
+  {
+   "path": "modloader/roads2/sfn_roadssfn.txd",
+   "size": 77684,
+   "sha256": "f90aab610e7fa9c9bf5dfb16f6971a09ea3d26d57ae96c9476145ef7178ef8fc"
+  },
+  {
+   "path": "modloader/roads2/sfsroads.txd",
+   "size": 27860,
+   "sha256": "28252227df39387df7c2e145faef8ce6bcd9dca7a438233b761aebd72ec8bf4b"
+  },
+  {
+   "path": "modloader/roads2/silconland_sfse.txd",
+   "size": 110960,
+   "sha256": "acf87ae9b9f2209475ff060aba2eba5a3d62a219ba3c2abce219f45a6a706cd7"
+  },
+  {
+   "path": "modloader/roads2/stadjunct_sfse.txd",
+   "size": 111140,
+   "sha256": "e820e9d921a1bef4233f085a1c2e27285e2cca5ceed3002cf5ad1166a29237be"
+  },
+  {
+   "path": "modloader/roads2/stadtplaza_lae2.txd",
+   "size": 24964,
+   "sha256": "417552f1a8ae4260c455b62a5f1f852972af31ba7bb0ec78ca01bd773a85f790"
+  },
+  {
+   "path": "modloader/roads2/stapl.txd",
+   "size": 186064,
+   "sha256": "740f0171d1870adde9af67682603c599009d8fd73efce0dbace0e750f2458bde"
+  },
+  {
+   "path": "modloader/roads2/stationtunnel.txd",
+   "size": 72228,
+   "sha256": "9df881cd1d2afc1700f66f2df5f9dec21f9bfdaa36413fa78ccb3b7c5d017633"
+  },
+  {
+   "path": "modloader/roads2/stormdrain2_las2.txd",
+   "size": 33156,
+   "sha256": "86b20dcd1b7e566bda2ff909f876cc81b5a61c4c3254bb23ae7b7ec6ed6888e4"
+  },
+  {
+   "path": "modloader/roads2/stormdrain_las2.txd",
+   "size": 270032,
+   "sha256": "0d2427781eb641670d6838b30dbaed929c8e76a1858c35ec272bc06357ef6ceb"
+  },
+  {
+   "path": "modloader/roads2/stripshop1.txd",
+   "size": 102608,
+   "sha256": "404a99eed88c159910e55301bc18597bf83f195451b92d3592bd4f1d5dcaa3f9"
+  },
+  {
+   "path": "modloader/roads2/sv_ground_sfs.txd",
+   "size": 33316,
+   "sha256": "823b8c4cfc7c40fda84dbfe5fb35431a10945d0210f57f7c551e229fbaed51ee"
+  },
+  {
+   "path": "modloader/roads2/sw_block04.txd",
+   "size": 169360,
+   "sha256": "c7818aabbf3a4482cab2dbd6d1852ae5948179166111b467c6dcf3e4b6540b15"
+  },
+  {
+   "path": "modloader/roads2/sw_brewery.txd",
+   "size": 213732,
+   "sha256": "9b17026e95a62e7ecde4071d8b92df978da1d49c1d55ad71372c092c64e47512"
+  },
+  {
+   "path": "modloader/roads2/temproadtxd.txd",
+   "size": 33316,
+   "sha256": "94ec9607629460421f1935b67e06fe7a69a15149c7761d1dda0ee1fb93c07806"
+  },
+  {
+   "path": "modloader/roads2/traincross.txd",
+   "size": 36212,
+   "sha256": "08efd3f3fd4e469667d2f5bce1420cfc0dd21668738a1013890ce83f4006a310"
+  },
+  {
+   "path": "modloader/roads2/traindocks_sfse.txd",
+   "size": 55500,
+   "sha256": "3ed89ea8d1a8129666ad0716f2ec8b7cc68d6b099ea26f0e8f7564a25cf9ae0e"
+  },
+  {
+   "path": "modloader/roads2/traingen_sfse.txd",
+   "size": 59240,
+   "sha256": "93746f501c1045ed4937d7b02a18c90b9ab444e6397dc9f8c44573bba7d9f13b"
+  },
+  {
+   "path": "modloader/roads2/trainplatform_sfse.txd",
+   "size": 55500,
+   "sha256": "c64dc17a3f13179a6dece54f091314feb4df0cddc99c808714513a6049a5ebd9"
+  },
+  {
+   "path": "modloader/roads2/traintrack_las.txd",
+   "size": 127688,
+   "sha256": "d12b089652a5a54fadb3bba0c1be41f050bb8624602a2614eaae0f38a039fb53"
+  },
+  {
+   "path": "modloader/roads2/traintrack_las2.txd",
+   "size": 72384,
+   "sha256": "55310372365c13f902739baa3a667325393cbb818757974742a13681d0233c94"
+  },
+  {
+   "path": "modloader/roads2/traintunnel1_sfse.txd",
+   "size": 66592,
+   "sha256": "4bef3aeae03bf39c1b71704e8c38754ed8ab0adbd81fc1082c6251f78b93d15f"
+  },
+  {
+   "path": "modloader/roads2/traintunnel2_sfse.txd",
+   "size": 55500,
+   "sha256": "4d1c53664077da3db4614f7d3091e0629cf03cf350df891816047cec2c1aa242"
+  },
+  {
+   "path": "modloader/roads2/tramstatsfw.txd",
+   "size": 105860,
+   "sha256": "5ccb518d53f8e0f62904a35c342771d67640915f751827bd596ba4a741590959"
+  },
+  {
+   "path": "modloader/roads2/tunnel_law.txd",
+   "size": 33316,
+   "sha256": "58148de60117c87e730e8d87efcd00b3e7ab1f6d2a86327bc605dd0c564125b7"
+  },
+  {
+   "path": "modloader/roads2/tunnel_sfe.txd",
+   "size": 61136,
+   "sha256": "6ca741081bb237be5e1a7814199e9fd7495576804c62bf3ba7d4562e330d3b0e"
+  },
+  {
+   "path": "modloader/roads2/vegashse2.txd",
+   "size": 272980,
+   "sha256": "384a5e08bbf5d1d8d911133ca38231cfd6d2000a96d9b621c064f836aa42ac1d"
+  },
+  {
+   "path": "modloader/roads2/vegashse8.txd",
+   "size": 228392,
+   "sha256": "4b637ab14bfe3aeb14d320e2c813e2e04b1da3fdf9140827ca91b97d9ed0e42c"
+  },
+  {
+   "path": "modloader/roads2/vegassvehse7.txd",
+   "size": 261632,
+   "sha256": "40bf38788aaa54cb44031b0dc06bc5f7cc8b9d6e69e9f8440063c90f7cf331cb"
+  },
+  {
+   "path": "modloader/roads2/vgesvhouse01.txd",
+   "size": 153636,
+   "sha256": "4ce35a39b61d22a0290efa04c89db4a02a11d467999b00b21f5b32d07ec6e3a7"
+  },
+  {
+   "path": "modloader/roads2/vgnbasktball.txd",
+   "size": 44276,
+   "sha256": "131cb8568d79bc9cf44858efee5a2d5956ff1550973397029ed3821d53e9ffac"
+  },
+  {
+   "path": "modloader/roads2/vgnbball.txd",
+   "size": 271908,
+   "sha256": "2ed77918e7a882cdfd18e45611262c345eabc49bdb5e15ab9e050237affb3d6d"
+  },
+  {
+   "path": "modloader/roads2/vgnbballsign2.txd",
+   "size": 198076,
+   "sha256": "eaafe2096a43b5c23e4a7adf8263008678a853cee5e298b225b6273d87198032"
+  },
+  {
+   "path": "modloader/roads2/vgncondos1.txd",
+   "size": 180592,
+   "sha256": "e234310e73e9bb97b0510536909e2c008a70f64e98dd64374131f86ff33726e7"
+  },
+  {
+   "path": "modloader/roads2/vgncorp1.txd",
+   "size": 278212,
+   "sha256": "cbc7c5a695e22b63c64ca4333c1c01444ffe6aa49a538d687cc2288131a15948"
+  },
+  {
+   "path": "modloader/roads2/vgnewfence.txd",
+   "size": 33160,
+   "sha256": "9ffe5d4f5071b33b3f29e45a45da361c8eb85097a643a14e41da35b732d37242"
+  },
+  {
+   "path": "modloader/roads2/vgnfirestat.txd",
+   "size": 261308,
+   "sha256": "ac2018249278cc0a3a5b6382146b1c4d41f875592896ce3e82b67439e275e3ea"
+  },
+  {
+   "path": "modloader/roads2/vgnfremnt1.txd",
+   "size": 453368,
+   "sha256": "ccc4840ec0a473b6c64cb2df3184648451fec5e2875cabeaf8fcc82e4dc04c7d"
+  },
+  {
+   "path": "modloader/roads2/vgnground.txd",
+   "size": 111140,
+   "sha256": "8d3d65b76ca7b5b9584073e53e4c67e10e9f53c125159b1b9f4e4cd5b7f6d31c"
+  },
+  {
+   "path": "modloader/roads2/vgnground2.txd",
+   "size": 44588,
+   "sha256": "2cf1a38c5dc48aa4447e83d72889a43f8d5326f4caecc5540d6e5a7897fa6f57"
+  },
+  {
+   "path": "modloader/roads2/vgnground3.txd",
+   "size": 75144,
+   "sha256": "bcbf73135647861ad43035c45b4f4abbb7318ab3b97fce0c6107ec3bdc93590e"
+  },
+  {
+   "path": "modloader/roads2/vgnhseing1.txd",
+   "size": 211480,
+   "sha256": "2ce4afd6940450c4d608d194e39b3a58e36ee7684e6298740272884f8a85f46a"
+  },
+  {
+   "path": "modloader/roads2/vgnlowbild.txd",
+   "size": 216604,
+   "sha256": "483117414017f051b09e5437d11ab8cad62df300ccc36ea995bb169f26ac8a64"
+  },
+  {
+   "path": "modloader/roads2/vgnlowwall.txd",
+   "size": 47148,
+   "sha256": "ec6bd2c14a31b776916afc730ec8882c47e395bb4a8ac3262a0e8b9d86bbe9c5"
+  },
+  {
+   "path": "modloader/roads2/vgnrailroad.txd",
+   "size": 97464,
+   "sha256": "5757a939ade5f8a4c409ebb8197b261d5f5c99406efa3090918b2291441fdd1f"
+  },
+  {
+   "path": "modloader/roads2/vgnretail4.txd",
+   "size": 233488,
+   "sha256": "9c648dddbec3598f6330635a6ceff9b2c61648e787ed56a5107438a7d58004a2"
+  },
+  {
+   "path": "modloader/roads2/vgsbballcrt.txd",
+   "size": 44276,
+   "sha256": "a5b2bffd7c620e760be3554f9f018029d27205dfce9163f9d9cc11dcab4a011b"
+  },
+  {
+   "path": "modloader/roads2/vgsehighways.txd",
+   "size": 138780,
+   "sha256": "64aa8e3cf76ec778d03249fb66354f48cfca3146a3dab7d482aa6fed43f59453"
+  },
+  {
+   "path": "modloader/roads2/vgseroads.txd",
+   "size": 155508,
+   "sha256": "911295cb145773b1dfa7712324fb99580f27fedfada0ea5dc84370fc3a4ffad3"
+  },
+  {
+   "path": "modloader/roads2/vgsnbuild07.txd",
+   "size": 191344,
+   "sha256": "1a4129b31e42bdebc47f3b0f54b009deaf8844fd83c4049c5afe133683234811"
+  },
+  {
+   "path": "modloader/roads2/vgsnhighway.txd",
+   "size": 144236,
+   "sha256": "a4f5f5959740124fe838e1eab54ef6457816bae10a51d77eb1aa0c04a77287dc"
+  },
+  {
+   "path": "modloader/roads2/vgsrailroad.txd",
+   "size": 80580,
+   "sha256": "9b1fbcb6c5e47810ca39b34738ff38d3c882a10d3ced1405a0b2b915dbc1de59"
+  },
+  {
+   "path": "modloader/roads2/vgssdrtyroads.txd",
+   "size": 100048,
+   "sha256": "d5ffb83e5b2cded9741f321c5ad5674531ceec3a24c4a376da5716e58eec3c64"
+  },
+  {
+   "path": "modloader/roads2/vgsshiways.txd",
+   "size": 205512,
+   "sha256": "1e630268cc3ff179dd7f1576475c8c1168d78ec2c070fd674a45bf0c2536839f"
+  },
+  {
+   "path": "modloader/roads2/vgssroads.txd",
+   "size": 147312,
+   "sha256": "14e3061be0e70dd8224dd367edf4d7196a6e2de0cb8c84163c1a1453a6d3f728"
+  },
+  {
+   "path": "modloader/roads2/vgwestboiga1.txd",
+   "size": 169676,
+   "sha256": "623474357a2f70e29511ee4f523b0672cd31ebdcc34e3dc3286258e9a6f987a0"
+  },
+  {
+   "path": "modloader/roads2/vgwestground.txd",
+   "size": 155508,
+   "sha256": "4f370795e97f4ec45d2f9d922fc5d4fce9a627d230939a4b7ff27ae48d010938"
+  },
+  {
+   "path": "modloader/roads2/vgwestrailrd.txd",
+   "size": 108744,
+   "sha256": "5bdcc341b0b3001a53ed376e288bd0fed39230637de4c5dd900598c337fef8c2"
+  },
+  {
+   "path": "modloader/roads2/vgwestretail1.txd",
+   "size": 183548,
+   "sha256": "ff07318d15f1c8db3881a4ca6e69d9bc1b30df872a6faff3167cca39364b9503"
+  },
+  {
+   "path": "modloader/roads2/vgwsavehses.txd",
+   "size": 150388,
+   "sha256": "7d75c1c578817108ffbe06a511603153b71e92e73116d2b41fc39a65b0956cd0"
+  },
+  {
+   "path": "modloader/roads2/vgwstdirtyrd.txd",
+   "size": 183664,
+   "sha256": "b3f776bfed0ecb8611d147963c591c105460bd68c5a26e1fb625b5f280e9d1d9"
+  },
+  {
+   "path": "modloader/roads2/vgwsthiway1.txd",
+   "size": 194240,
+   "sha256": "9d844bbbf4330f2b79f4dedc74fc942f87914e84b35efffeae167db5a67044e6"
+  },
+  {
+   "path": "modloader/roads2/vinewood01_lahills.txd",
+   "size": 124948,
+   "sha256": "1da9b74ba1437349728d396812b2d37fabfa7df3931641f23ac0f50ba663ff52"
+  },
+  {
+   "path": "modloader/roads2/w_towncs_t.txd",
+   "size": 227564,
+   "sha256": "12d296f031d6cb471529c9c6fb44bec01a1e04c284eec976836836fd36327087"
+  },
+  {
+   "path": "modloader/roads2/woodpanels.txd",
+   "size": 11132,
+   "sha256": "81d9804cb17bd77f215d4a2602ffe97f433564fa4b9d24a69c9318aac01bb07a"
+  },
+  {
+   "path": "modloader/timecyc/Models/Data/object.dat",
+   "size": 126745,
+   "sha256": "56b4bcae265d72cb256c26c4f47a0c76f71a33180a962a36fd3e19598509ca61"
+  },
+  {
+   "path": "modloader/timecyc/Models/Data/surface.dat",
+   "size": 576,
+   "sha256": "09cf086c44c2409f6d5f40f58d7a753f0384d227b7f8c27fec7fe5dbe56c4a90"
+  },
+  {
+   "path": "modloader/timecyc/Models/Data/surfinfo.dat",
+   "size": 21156,
+   "sha256": "fc45b58dc4a68a9b6d19bb34d40c5d3dea27f7d82eea4047dc3be54bd83ab3d4"
+  },
+  {
+   "path": "modloader/timecyc/timecyc.dat",
+   "size": 51231,
+   "sha256": "334827c2f4ecf5561d5d5fe6023c3b7ff65d11efcd5ad946dfebf5156562c20b"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecyc.aaa",
+   "size": 38453,
+   "sha256": "8c369ea18e96c5d8a2058754bd7be0517d800e8d51ae466e83c13e04c3509500"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecyc.cfg",
+   "size": 39751,
+   "sha256": "5d8b5c9dee3a6d09906bf659a2bd411dd368c831f38b612dcff72f74e2ddf281"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecyc.dat",
+   "size": 38453,
+   "sha256": "8c369ea18e96c5d8a2058754bd7be0517d800e8d51ae466e83c13e04c3509500"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecyc.tmp",
+   "size": 38243,
+   "sha256": "858c0901221df7772dc33b946a90940f28fc323cf080552a43d7a05723b26815"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecyc.two",
+   "size": 46561,
+   "sha256": "322d0ad81c7699da0f8c8a03a686bbdcfa74664baf4fc9ecd11d7307e4f6f72a"
+  },
+  {
+   "path": "modloader/timecyc/timecyc/timecycp.dat",
+   "size": 40520,
+   "sha256": "34989779a9868a0e54f64edb2b5813d65eabe18f1ecf01bcbb9188a5a6964584"
+  },
+  {
+   "path": "modloader/Vehicle/vehicle.txd",
+   "size": 19067304,
+   "sha256": "4c45ba175b8513485ac18b73d4415b8250f2e7f8706548263823cdba26c839f3"
+  },
+  {
+   "path": "modloader/Vehicle/vehicle2.txd",
+   "size": 906372,
+   "sha256": "d0d50e7ae5bbce0f2f38424c9f3360c7658731c3742de007d80c433580c4a3f4"
+  },
+  {
+   "path": "modloader/Vehicle/vehicle3.txd",
+   "size": 295208,
+   "sha256": "09b6fd13be2a373c0c29d360192f022ddab9343d050e785f0ef4807dd8e28d8f"
+  },
+  {
+   "path": "modloader/vesenniy_vegetation/gta_tree_bevhills.txd",
+   "size": 273624,
+   "sha256": "3fbcef8b169f80d900e8cc28665f4c0520f0e3c66d917086eab9d097d0c67de5"
+  },
+  {
+   "path": "modloader/vesenniy_vegetation/gta_tree_boak.txd",
+   "size": 286040,
+   "sha256": "6d5b6a23425b0ac833c3d9446e3b03eefac103d522692555b2c8d48460b8bd15"
+  },
+  {
+   "path": "modloader/vesenniy_vegetation/gta_tree_palm.txd",
+   "size": 203688,
+   "sha256": "e733369877b9b74717608d1a30d728133add9d9116d0f9d59f5a4a946b4380ba"
+  },
+  {
+   "path": "modloader/vesenniy_vegetation/vgsn_nitree.txd",
+   "size": 87208,
+   "sha256": "ad11304576653f84e1628e3a9ee67ffb6d5f250b1256c10de8d3277f2a087bbe"
   },
   {
    "path": "MoonLoader.asi",
@@ -325,5 +3504,9 @@
    "size": 65536,
    "sha256": "a08923479000cec366967fb8259e0920b7aa18859722c7dda1415726bed4774f"
   }
+ ],
+ "full_dirs": [
+  "anim",
+  "modloader"
  ]
 }
