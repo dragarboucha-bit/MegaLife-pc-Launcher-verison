@@ -1,5 +1,5 @@
 {
-  "version": "medium-4",
+  "version": "medium-5",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -249,16 +249,6 @@
       "path": "moonloader/radarrect.lua",
       "size": 1718,
       "sha256": "2aa50cd5ef75171d22dbcacd15e02f982d0db9f027c92fb07077cc47aaa9999b"
-    },
-    {
-      "path": "moonloader/reload_all.lua",
-      "size": 458,
-      "sha256": "1526a13b1be861d7f7d636f8cea7f18d2e3fe3661f172b87fad9d5ed4fdf26db"
-    },
-    {
-      "path": "moonloader/SF Integration.lua",
-      "size": 2422,
-      "sha256": "6c8a75c7d4128b6797fe161068badb4fd26ed07bd10c6fa47acce492d57dec8d"
     },
     {
       "path": "NoShadowsByALFEROV.asi",
