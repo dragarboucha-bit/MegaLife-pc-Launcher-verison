@@ -374,13 +374,17 @@
     {
       "name": "MegaLife_Tab.lua v1",
       "sha256": "b08ddf8a69859d83514fcb3cc5d4403f1f56a89851da1ffb0d84e0c2d80b00a2"
+    },
+    {
+      "name": "MegaLife_Tab.lua v2",
+      "sha256": "a877ca444565710bf9bd136de085120b90683aaf25c903585c5cd1803d5d8a30"
     }
   ],
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "a0840ffb2141ff6266cd612da59ded410b1e3b1ab9d5d640bec3a5cccbdcf322",
-    "size": 56031379
+    "sha256": "1a41fdc27c558a585ca67dd6611c08a76b57a1dd5545daa0dfa650a388164f38",
+    "size": 56031537
   },
   "launcher": {
     "build": 1,
@@ -443,8 +447,8 @@
   "scripts": [
     {
       "path": "moonloader/MegaLife_Tab.lua",
-      "size": 7707,
-      "sha256": "a877ca444565710bf9bd136de085120b90683aaf25c903585c5cd1803d5d8a30"
+      "size": 8068,
+      "sha256": "d5f3664dc38c76f8f129dad3170a719610dad99c588b2cc0568f3c49073524aa"
     },
     {
       "path": "moonloader/MegaLife_AltTabFix.lua",
