@@ -354,6 +354,10 @@
     {
       "name": "MegaLife_Sens.lua (older version)",
       "sha256": "dff64d99c12f7ee75a280df5e9f3a70b66093dc8002674af7eb9fc2c96856b41"
+    },
+    {
+      "name": "MegaLife_Sens.lua (older version)",
+      "sha256": "84df0b7cd2252fd94a8ca0c16ce97ebda02a0f0c11dffbb809fbaedd0073ba06"
     }
   ],
   "pack": {
