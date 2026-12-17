@@ -379,8 +379,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "325d4cdb9d1069841a0204cbb148a1980eb2ddcae63e3424d48c5d09bf45c808",
-    "size": 56026999
+    "sha256": "a0840ffb2141ff6266cd612da59ded410b1e3b1ab9d5d640bec3a5cccbdcf322",
+    "size": 56031379
   },
   "launcher": {
     "build": 1,
@@ -439,5 +439,17 @@
   "admin_sha256": [
     "9a91872b75c09dbeed81746652738ba9b20326eef780d2786da57a78d7f5f2a9"
   ],
-  "early_open": false
+  "early_open": false,
+  "scripts": [
+    {
+      "path": "moonloader/MegaLife_Tab.lua",
+      "size": 7707,
+      "sha256": "a877ca444565710bf9bd136de085120b90683aaf25c903585c5cd1803d5d8a30"
+    },
+    {
+      "path": "moonloader/MegaLife_AltTabFix.lua",
+      "size": 2582,
+      "sha256": "1b596bd951365942af53a12da39d55fb23697e072e1e12add2b59bf9aefdfe8a"
+    }
+  ]
 }
