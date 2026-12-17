@@ -173,11 +173,6 @@
       "path": "vorbisHooked.dll",
       "size": 65536,
       "sha256": "a08923479000cec366967fb8259e0920b7aa18859722c7dda1415726bed4774f"
-    },
-    {
-      "path": "MegaEye.asi",
-      "size": 23552,
-      "sha256": "4dfe06e7d3b4a4e8982ac30001b0f4e2addf52d6eef7dd429d394103a0d2e4ef"
     }
   ],
   "img": [
@@ -370,6 +365,10 @@
     {
       "name": "MegaLife_Guard.lua (older version)",
       "sha256": "16cdbfd3cedf938dc06c5a6971ea09043052cf27e2eb0b24cc0a70126e0bd6a8"
+    },
+    {
+      "name": "MegaEye.asi (old, not installed any more)",
+      "sha256": "4dfe06e7d3b4a4e8982ac30001b0f4e2addf52d6eef7dd429d394103a0d2e4ef"
     }
   ],
   "pack": {
