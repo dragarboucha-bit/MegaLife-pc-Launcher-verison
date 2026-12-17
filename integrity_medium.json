@@ -1,5 +1,5 @@
 {
-  "version": "medium-2",
+  "version": "medium-3",
   "generated": "2026-12-16 23:43 UTC",
   "watch_dirs": [
     "cleo",
@@ -27,8 +27,18 @@
   "files": [
     {
       "path": "bass.dll",
-      "size": 124060,
-      "sha256": "81a0bf6f6485d6e239b044a1b57e773c8c10c5d67352d4642ee25a8bff241515"
+      "size": 136800,
+      "sha256": "83c170bae6bffe494a5534ad2059f080dd9feb32dd41ec427d70e5d0aa3dd31c"
+    },
+    {
+      "path": "bass_fx.dll",
+      "size": 43008,
+      "sha256": "9786aa5e7b0a6cfa3753550ac0855ec5053ed4f318852b52c73aadd8ca86ee05"
+    },
+    {
+      "path": "basswasapi.dll",
+      "size": 22376,
+      "sha256": "024dcb535b8727c8ccf71aae1ab4ab71bf3938001b555e1218bf2b21f26bb5e0"
     },
     {
       "path": "CLEO.asi",
