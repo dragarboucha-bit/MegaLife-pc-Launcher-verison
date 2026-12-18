@@ -332,8 +332,8 @@
   },
   {
    "path": "moonloader/MegaLife_Tab.lua",
-   "size": 8068,
-   "sha256": "d5f3664dc38c76f8f129dad3170a719610dad99c588b2cc0568f3c49073524aa"
+   "size": 8233,
+   "sha256": "6fbfb11260b5ed861a42bf7365927d385c02ca026bcb310391920a71d834d2a3"
   },
   {
    "path": "moonloader/sensfix.luac",
