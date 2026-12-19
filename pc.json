@@ -1,5 +1,5 @@
 {
-  "version": "698dd3cd06d3",
+  "version": "f658eb453d39",
   "winter": true,
   "files": [
     {
@@ -520,7 +520,7 @@
     }
   ],
   "pack": {
-    "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
+    "url": "",
     "mirror": "",
     "sha256": "698dd3cd06d37036f25bdc5e76de401f66122d97413ebdd5587227d5c744bb35",
     "size": 92927099
