@@ -601,11 +601,11 @@
     }
   ],
   "early_launcher": {
-    "build": 10,
-    "version": "1.0.9",
+    "build": 14,
+    "version": "1.2.0",
     "force": true,
     "url": "https://cdn.mega-life.top/MegaLife_EarlyAccess.exe",
     "mirror": "",
-    "sha256": "26404bd3f5e9093b9563592119588991d4c08fe3362db2f8cd2d14d0400f9c05"
+    "sha256": "563524eb97cb2f14d3b13d89501b77bb2c39ee21266995110c9606fe50deb235"
   }
 }
