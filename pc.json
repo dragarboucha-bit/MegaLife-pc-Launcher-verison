@@ -1,5 +1,5 @@
 {
-  "version": "72675461f927",
+  "version": "fef4d53a9f3f",
   "winter": true,
   "files": [
     {
@@ -186,6 +186,21 @@
       "path": "models/txd/ml_jobs.txd",
       "size": 3762952,
       "sha256": "937f9a17537a2f2243601cf1a852faa24abc2bc2db8748406bf9d64e9bf7b3e5"
+    },
+    {
+      "path": "models/txd/ml_dweb.txd",
+      "size": 1234344,
+      "sha256": "e678568f4caf419747e906da4bdb0a87f417c67c6e411e66e5653d4ad396ca9c"
+    },
+    {
+      "path": "models/txd/ml_jewel.txd",
+      "size": 5296336,
+      "sha256": "7c962a614672a800e66591929d023110c5ae940b710d6d6277e8690b43003a33"
+    },
+    {
+      "path": "models/txd/ml_bankui.txd",
+      "size": 1872152,
+      "sha256": "6831e872b5174b7bc07ae6b6eb4f97845df9840efaf7933b10be8fde8197cd3a"
     }
   ],
   "plugins": [
@@ -531,8 +546,8 @@
   "pack": {
     "url": "",
     "mirror": "",
-    "sha256": "698dd3cd06d37036f25bdc5e76de401f66122d97413ebdd5587227d5c744bb35",
-    "size": 92927099
+    "sha256": "d48f89a0cd851fd172b634ac1627fc011ca935bc6b158bf579ae7fa00d8a0052",
+    "size": 95054645
   },
   "launcher": {
     "build": 8,
