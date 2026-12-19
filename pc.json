@@ -1,5 +1,5 @@
 {
-  "version": "a699d47cc068",
+  "version": "6a96aa4df943",
   "winter": true,
   "files": [
     {
@@ -365,6 +365,56 @@
       "path": "models/gta3.img/ambulan.txd",
       "size": 2999976,
       "sha256": "7a612872babbb2f3e98596117984399a7db83a27ab3fcb05f73feb9f33dd3c3b"
+    },
+    {
+      "path": "models/gta3.img/dnb2.dff",
+      "size": 3322392,
+      "sha256": "7fbfa7051dfce1b2ce2c49bffdc2a38a2c24e72e950e93ae4a3ba59be6f494e7"
+    },
+    {
+      "path": "models/gta3.img/dnb2.txd",
+      "size": 856156,
+      "sha256": "38830cb1681ca53946d0005c7698dc05c8485cad585856ba36eb55ff29c6433c"
+    },
+    {
+      "path": "models/gta3.img/dnb3.dff",
+      "size": 1132775,
+      "sha256": "06acdad6659bad09e26e78f5a87f78cf02d1d05523f1781873cb44ce901afc25"
+    },
+    {
+      "path": "models/gta3.img/dnb3.txd",
+      "size": 684760,
+      "sha256": "ffa79e0d97e428e5dea9bd01b1f4b57e2b9ff955d55a64fe71b24394c13e2e27"
+    },
+    {
+      "path": "models/gta3.img/triada.dff",
+      "size": 885436,
+      "sha256": "98a01a27cc6a8ff3c8d283ccb8aa7f76d889d62239b0899b3b9c0af21ba89b00"
+    },
+    {
+      "path": "models/gta3.img/triada.txd",
+      "size": 533760,
+      "sha256": "57d69e79aad5410a7da29f46f887a23beec8278d1afcb043b2752dbc00f17a5f"
+    },
+    {
+      "path": "models/gta3.img/triadb.dff",
+      "size": 1426515,
+      "sha256": "46c2ccc174e3897f45fe610fadcbcf38300a077ff5a4caf919d24d7917e1d0d5"
+    },
+    {
+      "path": "models/gta3.img/triadb.txd",
+      "size": 1047492,
+      "sha256": "0603b1da7be177539f6e9b912a8ce54a79295e4634923c3cf0d3d4413b5bca39"
+    },
+    {
+      "path": "models/gta3.img/triboss.dff",
+      "size": 3745967,
+      "sha256": "f390cd85f4fec1856bc2735f6129190b752bdb1941a8466c51c4aa7242a5f283"
+    },
+    {
+      "path": "models/gta3.img/triboss.txd",
+      "size": 607188,
+      "sha256": "76e7a66bc69f9e21dc1d1bcfdb69484fb3be916bcbadc81f02a48a35de085f61"
     }
   ],
   "allow": [
@@ -412,8 +462,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "a699d47cc0683b291f03c3332d7d7f56d70f8ec2bbeb6b9d66d9f844a936cb46",
-    "size": 61815591
+    "sha256": "6a96aa4df9436423f482794e5d5030c1bee7b01c8d63da40e8899b962d36476b",
+    "size": 66763125
   },
   "launcher": {
     "build": 8,
