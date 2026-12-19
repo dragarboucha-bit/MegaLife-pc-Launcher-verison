@@ -1,5 +1,5 @@
 {
-  "version": "b521e9e7a5c0",
+  "version": "094b504cef9a",
   "winter": true,
   "files": [
     {
@@ -171,6 +171,11 @@
       "path": "models/txd/ml_xchar.txd",
       "size": 8792488,
       "sha256": "fe7dc714cb73307c2287adcb25d9efde9c54b41302a7f5ec039ce49ea2e12372"
+    },
+    {
+      "path": "models/txd/ml_fgar.txd",
+      "size": 2561704,
+      "sha256": "c53ba448cb17ee139bad3fcfacf35e790288c1f3a7141dd33181aaa35556e105"
     },
     {
       "path": "models/txd/ml_dealer.txd",
