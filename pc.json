@@ -1,5 +1,5 @@
 {
-  "version": "d0b59d22c827",
+  "version": "db0b9e92f6df",
   "winter": true,
   "files": [
     {
@@ -465,6 +465,16 @@
       "path": "models/gta3.img/merit.txd",
       "size": 4593904,
       "sha256": "03362cbd0b87130cda286f4122465773785f140d87d9ee2fdcfc729e4bde60ab"
+    },
+    {
+      "path": "models/gta3.img/securica.dff",
+      "size": 7316241,
+      "sha256": "b7af9f04957825d77767fb77203bcfce5ae2cbbff8dad48b90c6f33a831525d7"
+    },
+    {
+      "path": "models/gta3.img/securica.txd",
+      "size": 1659624,
+      "sha256": "61a5d34843dea7ce4b27af00e272f08af11e7d6a116a294a00830a5c2e7a214b"
     }
   ],
   "allow": [
@@ -512,8 +522,8 @@
   "pack": {
     "url": "https://raw.githubusercontent.com/dragarboucha-bit/MegaLife-pc-Launcher-verison/main/packs/MegaLife_PC_Files.zip",
     "mirror": "",
-    "sha256": "d0b59d22c827c58b345f93cd224ab51dfde0b671d3ee4b890a3794bbb09adc4e",
-    "size": 85233158
+    "sha256": "db0b9e92f6dfafc4bba3c1085de2c98aebe71c508d0329fc814ef25007c9dad4",
+    "size": 89609170
   },
   "launcher": {
     "build": 8,
