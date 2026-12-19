@@ -1,5 +1,5 @@
 {
-  "version": "d16837ee48d6",
+  "version": "72675461f927",
   "winter": true,
   "files": [
     {
@@ -207,7 +207,7 @@
     {
       "path": "MegaEye.asi",
       "size": 23552,
-      "sha256": "5b94590e986c1ce03d7780991565c3a2215a15524b6ea2130067c85b45740593"
+      "sha256": "78a28c9deedc1ab4454a7d9ab3cedb03674dbaf8eb6f36a99431d5bd33391a4b"
     }
   ],
   "img": [
