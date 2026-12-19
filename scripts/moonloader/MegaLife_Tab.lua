@@ -3,7 +3,7 @@ script_author('MegaLife')
 script_version('1')
 
 -- Mega Life TAB: replaces the SA-MP scoreboard.
--- Columns: Name, UID, Level, Ping (no session ID). The server sends score = UID * 1000 + level (0 = masked).
+-- Columns: ID, Name, Level, Ping (the SA-MP player ID, like the original scoreboard). score = level (0 = masked).
 -- TAB opens / closes it (ESC closes too). The SA-MP scoreboard is kept closed.
 
 local imgui = require 'mimgui'
@@ -99,9 +99,8 @@ local function scan()
 				ping = sampGetPlayerPing(i) or 0,
 				color = argbToVec(sampGetPlayerColor(i) or 0xFFFFFFFF),
 				masked = score <= 0,
-				-- score = UID * 1000 + level; an older server sends the UID only (score < 1000)
-				uid = (score >= 1000) and math.floor(score / 1000) or score,
-				level = (score >= 1000) and (score % 1000) or nil,
+				-- score = level (2026-12-19: SA-MP ID back); an older server sent UID * 1000 + level
+				level = (score >= 1000) and (score % 1000) or score,
 			}
 			rows[#rows + 1] = r
 			online = online + 1
@@ -135,7 +134,7 @@ imgui.OnFrame(function() return show[0] end, function(self)
 	imgui.EndGroup()
 
 	imgui.PushItemWidth(-1)
-	imgui.InputTextWithHint('##search', 'Search name or UID...', search, 32)
+	imgui.InputTextWithHint('##search', 'Search name or ID...', search, 32)
 	imgui.PopItemWidth()
 	imgui.Spacing()
 
@@ -143,7 +142,7 @@ imgui.OnFrame(function() return show[0] end, function(self)
 	local cx = { 0, 22 * s, 380 * s, 505 * s, 605 * s }
 	local function headerCell(x, t) imgui.SetCursorPosX(x); imgui.TextColored(C.dim, t) end
 	headerCell(cx[2], 'PLAYER'); imgui.SameLine()
-	headerCell(cx[3], 'UID'); imgui.SameLine(); headerCell(cx[4], 'LEVEL'); imgui.SameLine(); headerCell(cx[5], 'PING')
+	headerCell(cx[3], 'ID'); imgui.SameLine(); headerCell(cx[4], 'LEVEL'); imgui.SameLine(); headerCell(cx[5], 'PING')
 	-- accent line under the header
 	local hp = imgui.GetCursorScreenPos()
 	imgui.GetWindowDrawList():AddRectFilled(hp, imgui.ImVec2(hp.x + w - 36 * s, hp.y + 2 * s), imgui.GetColorU32Vec4(C.accent), 1 * s)
@@ -154,7 +153,7 @@ imgui.OnFrame(function() return show[0] end, function(self)
 	local dl = imgui.GetWindowDrawList()
 	local rowH = 30 * s
 	for _, r in ipairs(rows) do
-		local hay = (r.name .. ' ' .. (r.masked and '' or r.uid)):lower()
+		local hay = (r.name .. ' ' .. tostring(r.id)):lower()
 		if q == '' or hay:find(q, 1, true) then
 			local p = imgui.GetCursorScreenPos()
 			local ww = imgui.GetWindowWidth()
@@ -167,10 +166,10 @@ imgui.OnFrame(function() return show[0] end, function(self)
 			local function cell(x, col, t) imgui.SetCursorPos(imgui.ImVec2(x, ty)); imgui.TextColored(col, t) end
 			cell(cx[2], r.color, r.name)
 			if r.id == myId then imgui.SameLine(0, 8 * s); imgui.TextColored(C.accent, 'YOU') end
+			cell(cx[3], C.accent, tostring(r.id))
 			if r.masked then
-				cell(cx[3], C.dim, 'Masked'); cell(cx[4], C.dim, '-')
+				cell(cx[4], C.dim, '-')
 			else
-				cell(cx[3], C.accent, '#' .. tostring(r.uid))
 				-- level pill
 				local lt = r.level and ('Lv ' .. tostring(r.level)) or '-'
 				local tw = imgui.CalcTextSize(lt).x
