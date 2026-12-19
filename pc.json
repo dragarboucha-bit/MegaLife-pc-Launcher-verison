@@ -587,7 +587,7 @@
   "admin_sha256": [
     "9a91872b75c09dbeed81746652738ba9b20326eef780d2786da57a78d7f5f2a9"
   ],
-  "early_open": false,
+  "early_open": true,
   "scripts": [
     {
       "path": "moonloader/MegaLife_Tab.lua",
