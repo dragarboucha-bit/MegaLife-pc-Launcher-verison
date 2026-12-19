@@ -1,5 +1,5 @@
 {
-  "version": "e9e7a5c0f1d2",
+  "version": "b521e9e7a5c0",
   "winter": true,
   "files": [
     {
@@ -447,12 +447,12 @@
       "sha256": "ec74954f2073842a677c1b33772ab517de31ded3905cd764029f5e97b9614c13"
     },
     {
-      "path": "models/gta3.img/nrg500.dff",
+      "path": "models/gta3.img/fcr900.dff",
       "size": 4518413,
       "sha256": "18bb06db584735714aba6b2a7da20da1e92c3d5386a1f3d9e05bc867bf186ef3"
     },
     {
-      "path": "models/gta3.img/nrg500.txd",
+      "path": "models/gta3.img/fcr900.txd",
       "size": 2685176,
       "sha256": "e0cf11803e3f2493733a967ed0a1a4d2f1deef85f0a2af7b8ebd5123a56013df"
     },
