@@ -1,5 +1,5 @@
 {
-  "version": "7b5d132b1438",
+  "version": "436d104c1359",
   "winter": true,
   "files": [
     {
@@ -233,6 +233,11 @@
       "path": "MegaLife_Hud.asi",
       "size": 13312,
       "sha256": "047eec67ba984be80b282f657f89618a20bd2f4f3065e77f3a624045c88a35bd"
+    },
+    {
+      "path": "MegaGuard.asi",
+      "size": 122880,
+      "sha256": "9d335d4033b9523d7ac3bedbefecd80b07224b6ded544c75dd3c19300c0f7426"
     }
   ],
   "img": [
