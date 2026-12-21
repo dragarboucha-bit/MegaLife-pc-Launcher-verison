@@ -500,6 +500,16 @@
       "path": "models/gta3.img/copcarvg.txd",
       "size": 1659624,
       "sha256": "61a5d34843dea7ce4b27af00e272f08af11e7d6a116a294a00830a5c2e7a214b"
+    },
+    {
+      "path": "models/gta3.img/nrg500.dff",
+      "size": 198656,
+      "sha256": "6cf19a11cec2613862f3ebbb6c81ea881f0c20e4155bbaba7416fb88adba64f5"
+    },
+    {
+      "path": "models/gta3.img/nrg500.txd",
+      "size": 28672,
+      "sha256": "520f1cfae42db511aa41b4f84f829b5417cc8720134445c3016e3034f62b1bc1"
     }
   ],
   "allow": [
