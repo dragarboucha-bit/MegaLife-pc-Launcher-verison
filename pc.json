@@ -1,5 +1,5 @@
 {
-  "version": "0c381876a965",
+  "version": "7b5d132b1438",
   "winter": true,
   "files": [
     {
@@ -189,8 +189,13 @@
     },
     {
       "path": "models/txd/ml_dweb.txd",
-      "size": 1234344,
-      "sha256": "e678568f4caf419747e906da4bdb0a87f417c67c6e411e66e5653d4ad396ca9c"
+      "size": 1250856,
+      "sha256": "bdb28df83521587e5f7284e504de9896af5ba27cfb21bf837c21e1fe4afc0dec"
+    },
+    {
+      "path": "models/txd/ml_graf.txd",
+      "size": 2147864,
+      "sha256": "6cb8c97de08e70151bb7a1bdd353a7e0b4171cc14261d16c6d8fb933f9d9e6ff"
     },
     {
       "path": "models/txd/ml_jewel.txd",
