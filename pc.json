@@ -1,5 +1,5 @@
 {
-  "version": "be19426aba9f",
+  "version": "a755cbaff7d7",
   "winter": true,
   "files": [
     {
@@ -313,13 +313,13 @@
     },
     {
       "path": "models/gta3.img/lapd1.dff",
-      "size": 632919,
-      "sha256": "9d636eef36c94e882cac6b9d9fd1a5dc9e7149db76addbbb5737d4ac6618b1f1"
+      "size": 1141403,
+      "sha256": "11e61daf56fb958492ce55fe22293c459eee8995c5c2f621060626d784467f49"
     },
     {
       "path": "models/gta3.img/lapd1.txd",
-      "size": 1048924,
-      "sha256": "38f29a905f683245f7a0e2430093f927801a4201dfed5effafa2df4843b9a77c"
+      "size": 1748132,
+      "sha256": "7add295efe4ada87415514f13047c03a87a83afcfaf92b6dd1472bdd1dd9a5dc"
     },
     {
       "path": "models/gta3.img/lvemt1.dff",
@@ -353,23 +353,23 @@
     },
     {
       "path": "models/gta3.img/sfpd1.dff",
-      "size": 632919,
-      "sha256": "9d636eef36c94e882cac6b9d9fd1a5dc9e7149db76addbbb5737d4ac6618b1f1"
+      "size": 1141403,
+      "sha256": "11e61daf56fb958492ce55fe22293c459eee8995c5c2f621060626d784467f49"
     },
     {
       "path": "models/gta3.img/sfpd1.txd",
-      "size": 1048924,
-      "sha256": "38f29a905f683245f7a0e2430093f927801a4201dfed5effafa2df4843b9a77c"
+      "size": 1748132,
+      "sha256": "7add295efe4ada87415514f13047c03a87a83afcfaf92b6dd1472bdd1dd9a5dc"
     },
     {
       "path": "models/gta3.img/swat.dff",
-      "size": 668147,
-      "sha256": "305ca1999ef73cae6a30c0f60e3e4e8fd07c05e8bc2edb3485ab38c6a7162d99"
+      "size": 1112503,
+      "sha256": "170252cf84e327c0f3d6e8a7f7054c0714c70cf6159db33b5e012e6d1111ced0"
     },
     {
       "path": "models/gta3.img/swat.txd",
-      "size": 1048924,
-      "sha256": "64f082cf43371d2200084f0d146c73f7159f8bb15345cc38dd6624a7b0526b18"
+      "size": 1748132,
+      "sha256": "0cf674f77393d14c5be95217ab9fe410f5baa9e683226d3da62cb2673ef627e7"
     },
     {
       "path": "models/gta3.img/wmoice.dff",
