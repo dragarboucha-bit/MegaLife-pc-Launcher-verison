@@ -1,5 +1,5 @@
 {
-  "version": "bb43ec1b1c7c",
+  "version": "09773570c9aa",
   "winter": true,
   "files": [
     {
@@ -672,6 +672,11 @@
       "path": "moonloader/MegaLife_AltTabFix.lua",
       "size": 2582,
       "sha256": "1b596bd951365942af53a12da39d55fb23697e072e1e12add2b59bf9aefdfe8a"
+    },
+    {
+      "path": "moonloader/MegaLife_Carry.lua",
+      "size": 4221,
+      "sha256": "ad85133dc98ff5d1808ddc4c419bd0a944a5b73b08a02522733699c95081167a"
     }
   ],
   "early_launcher": {
