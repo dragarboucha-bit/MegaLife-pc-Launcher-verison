@@ -1,5 +1,5 @@
 {
-  "version": "d66dd3539811",
+  "version": "8974c41fc1b9",
   "winter": true,
   "files": [
     {
@@ -199,8 +199,8 @@
     },
     {
       "path": "models/txd/ml_jewel.txd",
-      "size": 5296336,
-      "sha256": "7c962a614672a800e66591929d023110c5ae940b710d6d6277e8690b43003a33"
+      "size": 7096400,
+      "sha256": "efe8f511e014a7ef7a1be41369de63857f0756ac5cdfae846117f7a2137e48c8"
     },
     {
       "path": "models/txd/ml_bankui.txd",
@@ -236,6 +236,51 @@
       "path": "models/txd/ml_tag.txd",
       "size": 1147560,
       "sha256": "70130e99adbfa8e4405615e7681e1b33a84f5491b39a76e5a0369094dd8aa36b"
+    },
+    {
+      "path": "models/txd/ml_gangx.txd",
+      "size": 4377488,
+      "sha256": "4c27f342585f64ca95f6f02dac291df6fece9bba6a313bf4d4d63a18f1fd7ba3"
+    },
+    {
+      "path": "models/txd/ml_ghgr.txd",
+      "size": 1020496,
+      "sha256": "7453bd2b379a19a84445f9be63982e010c109510213f03e44aef5d0c7fb88024"
+    },
+    {
+      "path": "models/txd/ml_ghbt.txd",
+      "size": 1020496,
+      "sha256": "7396bfe36f01a28a9ad325b5628738cacb645a1e017beb2fb9f33fdf87ac17cb"
+    },
+    {
+      "path": "models/txd/ml_ghaz.txd",
+      "size": 943176,
+      "sha256": "aa74ecac7f42b25a4f3a07def57cd29b31eb95c76d390aaaff7c4c03e1499935"
+    },
+    {
+      "path": "models/txd/ml_ghvg.txd",
+      "size": 1026076,
+      "sha256": "ddcf7940ddd7eaef85183817ce0257aa996b3e811d1ce59a5df768dd4d510446"
+    },
+    {
+      "path": "models/txd/ml_ghba.txd",
+      "size": 937596,
+      "sha256": "32052929bc546956bb1aa923a7d3a97898454854f2aad2f31e5487ba4f728fd5"
+    },
+    {
+      "path": "models/txd/ml_ghcn.txd",
+      "size": 937596,
+      "sha256": "5b569b140fb0c0df6a7aecc3ef4d57cbd73a11fdacb8230c4d18f5bc0e01925d"
+    },
+    {
+      "path": "models/txd/ml_ghmf.txd",
+      "size": 718048,
+      "sha256": "2c39878443c7e46c64452aa1873991f77710880b6069bd4fe4ea316f032f8934"
+    },
+    {
+      "path": "models/txd/ml_ghhb.txd",
+      "size": 727148,
+      "sha256": "1246ece38627f31ccdb171c8e81248a2e806c7664dfa78c5bd7b912bfa1561d8"
     }
   ],
   "plugins": [
@@ -550,6 +595,146 @@
       "path": "models/gta3.img/nrg500.txd",
       "size": 28672,
       "sha256": "520f1cfae42db511aa41b4f84f829b5417cc8720134445c3016e3034f62b1bc1"
+    },
+    {
+      "path": "models/gta3.img/fam1.dff",
+      "size": 854159,
+      "sha256": "b3027643371d5f608ca3788b8b9495ce27ad339c39ee39329a8de2eab191c7ec"
+    },
+    {
+      "path": "models/gta3.img/fam1.txd",
+      "size": 1398600,
+      "sha256": "e5e0838fc3a23315f4520bc820bd1abbdb8a4f3ebd3bca4fae0af9a9d7111f37"
+    },
+    {
+      "path": "models/gta3.img/fam3.dff",
+      "size": 888291,
+      "sha256": "bb478bcbee28ad2aa319512acafc5e39133ea7bdd981f3bd7a2a340609a9fcaa"
+    },
+    {
+      "path": "models/gta3.img/fam3.txd",
+      "size": 1398600,
+      "sha256": "4a001def762cc0e6f2c46cad82568e7b76c559dc4513857b2ba5808b893bc03c"
+    },
+    {
+      "path": "models/gta3.img/ballas1.dff",
+      "size": 935275,
+      "sha256": "7d55015b307278a358e557593faf83eb6d87b484594fa2d62760d293fb6a8311"
+    },
+    {
+      "path": "models/gta3.img/ballas1.txd",
+      "size": 1398600,
+      "sha256": "97f39ba2332e1f197662892d0d8356435cef084595865ba58ccbe5923657ec6a"
+    },
+    {
+      "path": "models/gta3.img/ballas3.dff",
+      "size": 932015,
+      "sha256": "ba6b3122297423acf24b38135d9b91f4b43c914319a90baf5db5e81eb2de4859"
+    },
+    {
+      "path": "models/gta3.img/ballas3.txd",
+      "size": 1398600,
+      "sha256": "296b8d436243ae2dcab4b3dc79cd6166d9b0c7cbf4a6b4577e3ffd5b26ee65da"
+    },
+    {
+      "path": "models/gta3.img/lsv1.dff",
+      "size": 835315,
+      "sha256": "c9c3d0babaa1c307355e03fa5c9fec477d2fb6f34b64ded931ac3aaf6aa09ca3"
+    },
+    {
+      "path": "models/gta3.img/lsv1.txd",
+      "size": 1398600,
+      "sha256": "9063322a86e42cbabe64b05e6fbf78a6373bece81439b4ae4a61fa454d39b9e9"
+    },
+    {
+      "path": "models/gta3.img/lsv3.dff",
+      "size": 872875,
+      "sha256": "9df96c5de257b756a8909a211de7f2666a58ef0813750d3ddeb46cacb1b90b0c"
+    },
+    {
+      "path": "models/gta3.img/lsv3.txd",
+      "size": 1398600,
+      "sha256": "f12f8939e73eadad8c69d81379b61dd5c37f208baf2a958efec9670f374cd145"
+    },
+    {
+      "path": "models/gta3.img/vla1.dff",
+      "size": 877711,
+      "sha256": "e64e7df3ba36b231826cec36fb052f9010691a8b80c846e992275bf7a3e7af70"
+    },
+    {
+      "path": "models/gta3.img/vla1.txd",
+      "size": 1398600,
+      "sha256": "c6d04d09987011a250a71954a983a694d5bb2dbc4e957893f02a677524d20053"
+    },
+    {
+      "path": "models/gta3.img/vla3.dff",
+      "size": 841603,
+      "sha256": "62c8ce20fd67e05b28319452a7e86e6afc917a892a4ac56acb8fb35e6d3ed418"
+    },
+    {
+      "path": "models/gta3.img/vla3.txd",
+      "size": 1398600,
+      "sha256": "280c1ffdd50233dae1ecdb613500341a6453784fdedee320c5938defba7b6899"
+    },
+    {
+      "path": "models/gta3.img/sfr1.dff",
+      "size": 937483,
+      "sha256": "97c23d7e83873a347e958d959ba285c818e78e00b35606817302d20df03c20e4"
+    },
+    {
+      "path": "models/gta3.img/sfr1.txd",
+      "size": 1398600,
+      "sha256": "2f5f630b6c1d6b3785602a8adbbcbfffe766679bc8d1b9b289ecf24c4e2f823f"
+    },
+    {
+      "path": "models/gta3.img/sfr3.dff",
+      "size": 940563,
+      "sha256": "0f466677de67b19be2ef42eaedc8318e191a1b12a162a4056a3c8122be9c8031"
+    },
+    {
+      "path": "models/gta3.img/sfr3.txd",
+      "size": 1398600,
+      "sha256": "0aa32287252fc26aa9744b31445bd594ae6e99e0da2ce4404b81e54ac45a0c04"
+    },
+    {
+      "path": "models/gta3.img/vmaff2.dff",
+      "size": 879027,
+      "sha256": "69405d10addf1de69045b0f516de56c07bf2744743746826b3d5b9fb0de73781"
+    },
+    {
+      "path": "models/gta3.img/vmaff2.txd",
+      "size": 1398600,
+      "sha256": "b04c3ae2574d8a103177dd69a136e12f895a28e58690857341328a05725ba19b"
+    },
+    {
+      "path": "models/gta3.img/vmaff3.dff",
+      "size": 865695,
+      "sha256": "a5dad1bff25fbc904cab665e2f15977af145680981da9eff2ee9bfecf4b7a3fb"
+    },
+    {
+      "path": "models/gta3.img/vmaff3.txd",
+      "size": 1398600,
+      "sha256": "4fe02a192acf52749dfd3a7f04247ecc4f24df8d0ae4817293dfac30b51034b2"
+    },
+    {
+      "path": "models/gta3.img/vmaff1.dff",
+      "size": 822427,
+      "sha256": "f5cc887be485409e922dc457689928c45315747e945cd699f8de5512eb2f71b2"
+    },
+    {
+      "path": "models/gta3.img/vmaff1.txd",
+      "size": 1398600,
+      "sha256": "a1b08fdc3bfcc7fc29a9889487567827b8aab8f961d389cc2e0e96523b3e4d44"
+    },
+    {
+      "path": "models/gta3.img/vmaff4.dff",
+      "size": 920363,
+      "sha256": "231adc3c0036ca612a1e5575375d12559377118ebc01e361465107a72e48aa61"
+    },
+    {
+      "path": "models/gta3.img/vmaff4.txd",
+      "size": 1398600,
+      "sha256": "be4ccc2bc52735c4202062036212d9640147dd93d884b3298796d289ec8402be"
     }
   ],
   "allow": [
