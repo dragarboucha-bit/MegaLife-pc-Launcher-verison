@@ -1,0 +1,500 @@
+script_name('MegaLife_Models')
+script_author('MegaLife')
+script_version('5')
+
+-- Custom vehicles and skins with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
+-- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
+-- as a new one (copy of the settings of the GTA model, own .dff / .txd) and gives it to that vehicle / player. No GTA model is replaced.
+--   files : MegaModels\<file>.dff and .txd in the game folder, <file> = the name in custom_models.txt; without them the
+--           files with this name inside models\gta3.img (the launcher puts the Mega Life models there)
+--   log   : moonloader\MegaLife_Models.log
+-- Protocol: top of component/megalife.cpp.
+
+local ffi = require 'ffi'
+if jit then jit.off(true, true) end                  -- only calls into the game: nothing to gain, less to go wrong
+
+local MLP, VERSION = 249, 2
+local DIR = 'MegaModels\\'
+local CAR, SKIN = 1, 2
+local list, models, pending = {}, {}, {}             -- id -> { kind, base, file }, id -> new model number, vehicle -> { id, tries }
+local skins, tried = {}, {}                          -- player -> custom skin (0 = back to the GTA one), id -> true: loading was tried
+local drives, handlings = {}, {}                     -- id -> { ride, top, accel }, id -> own handling
+local hello, toLoad, helloAt, gotList = false, false, 0, false
+local logFile
+
+local function log(...)
+	if not logFile then logFile = io.open(getWorkingDirectory() .. '\\MegaLife_Models.log', 'a') end
+	if logFile then logFile:write(os.date('[%H:%M:%S] '), string.format(...), '\n') logFile:flush() end      -- flushed: the last line is what ran before a crash
+end
+
+-- ---- game (addresses checked in gta_sa.exe 1.0 US) -----------------------------------------------------------
+ffi.cdef [[ void *VirtualAlloc(void *a, size_t n, uint32_t type, uint32_t protect);
+            int VirtualProtect(void *a, size_t n, uint32_t protect, uint32_t *old); ]]
+local function fn(t, a) return ffi.cast(t, a) end
+local game = {
+	AddTxdSlot      = fn('int(__cdecl*)(const char*)', 0x731C80),
+	FindTxdSlot     = fn('int(__cdecl*)(const char*)', 0x731850),
+	LoadTxd         = fn('uint8_t(__cdecl*)(int, void*)', 0x731DD0),
+	AddTxdRef       = fn('void(__cdecl*)(int)', 0x731A00),
+	SetCurrentTxd   = fn('void(__cdecl*)(int)', 0x7319C0),
+	PushCurrentTxd  = fn('void(__cdecl*)()', 0x7316A0),
+	PopCurrentTxd   = fn('void(__cdecl*)()', 0x7316B0),
+	RwStreamOpen    = fn('void*(__cdecl*)(int, int, const void*)', 0x7ECEF0),
+	RwStreamClose   = fn('int(__cdecl*)(void*, void*)', 0x7ECE20),
+	LoadClumpFile   = fn('uint8_t(__cdecl*)(void*, uint32_t)', 0x5372D0),
+	WorldRemove     = fn('void(__cdecl*)(void*)', 0x563280),
+	WorldAdd        = fn('void(__cdecl*)(void*)', 0x563220),
+	InitGearRatios  = fn('void(__thiscall*)(void*)', 0x6D0460),
+	AudioTerminate  = fn('void(__thiscall*)(void*)', 0x4FB8C0),
+	AudioInitialise = fn('void(__thiscall*)(void*, void*)', 0x4F7670),
+	RwTextureDestroy = fn('int(__cdecl*)(void*)', 0x7F3820),
+}
+local infos   = ffi.cast('uint32_t*', 0xA9B0C8)      -- CModelInfo::ms_modelInfoPtrs[20000]
+local STREAM  = 0x8E4CC0                             -- CStreaming::ms_aInfoForModel, 20 bytes each
+local INFO_SIZE = { 0x308, 0x44 }                    -- CVehicleModelInfo, CPedModelInfo
+local VT_AUTO, VT_BIKE = 0x871120, 0x871360
+local function u8p(a) return ffi.cast('uint8_t*', a) end
+local function u16p(a) return ffi.cast('uint16_t*', a) end
+local function u32p(a) return ffi.cast('uint32_t*', a) end
+local function f32p(a) return ffi.cast('float*', a) end
+
+local function supported()
+	return u8p(0x5372D7)[0] == 0x8B and u32p(0x5372DA)[0] == 0xA9B0C8 and u32p(VT_AUTO + 48 * 4)[0] == 0x6A65D0
+end
+
+local function alloc(size, protect) return tonumber(ffi.cast('uint32_t', ffi.C.VirtualAlloc(nil, size, 0x3000, protect or 0x04))) end
+
+-- The game keeps the structures of the loaded vehicles in a small store, and SA-MP loads all 212 of them: ours have their
+-- own store, put in the place of the game's one only while our file is read.
+local STRUCTS, STRUCT_SIZE, store = 64, 0x314, 0
+local function withOwnStore(f)
+	if store == 0 then
+		store = alloc(4096 + STRUCTS * STRUCT_SIZE)
+		if store == 0 then return end
+		u32p(store)[0], u32p(store + 4)[0], u32p(store + 8)[0], u32p(store + 12)[0] = store + 4096, store + 64, STRUCTS, 0xFFFFFFFF
+		ffi.fill(ffi.cast('void*', store + 64), STRUCTS, 0x80)
+	end
+	local free = false
+	for i = 0, STRUCTS - 1 do free = free or u8p(store + 64 + i)[0] >= 128 end
+	if not free then return end
+	local old = u32p(0xB4E680)[0]
+	u32p(0xB4E680)[0] = store
+	local ok = f()
+	u32p(0xB4E680)[0] = old
+	return ok
+end
+
+local function freeModel()
+	for x = 612, 18000 do
+		if infos[x] == 0 and u32p(STREAM + x * 20 + 12)[0] == 0 and u8p(STREAM + x * 20 + 16)[0] == 0 then return x end
+	end
+end
+
+-- ---- /dl: "type: 22100" instead of the internal number -------------------------------------------------------
+local shown                                          -- int[20000]: internal number -> number to show
+local function patchLabel()
+	local samp = getModuleHandle('samp.dll')
+	if samp == 0 then return end
+	local call = samp + 0x712D4
+	if u8p(call)[0] ~= 0xE8 or u8p(call - 6)[0] ~= 0x68 or u32p(call - 5)[0] ~= samp + 0xD83A8 then return log('/dl: another samp.dll, label not changed') end
+	local target = (call + 5 + u32p(call + 1)[0]) % 4294967296
+	if u32p(target - 8)[0] == 0x444D4C4D then shown = ffi.cast('int*', u32p(target - 4)[0]) return end          -- script reloaded: already there
+	local page, map = alloc(4096, 0x40), alloc(80000)
+	if page == 0 or map == 0 then return end
+	shown = ffi.cast('int*', map)
+	u32p(page)[0], u32p(page + 4)[0] = 0x444D4C4D, map
+	local code = page + 8
+	-- mov eax,[esp+16] / cmp eax,20000 / jae end / mov eax,[eax*4+map] / test eax,eax / jz end / mov [esp+16],eax / end: jmp sprintf
+	local b = { 0x8B,0x44,0x24,0x10, 0x3D,0x20,0x4E,0,0, 0x73,0x0F, 0x8B,0x04,0x85,0,0,0,0, 0x85,0xC0, 0x74,0x04, 0x89,0x44,0x24,0x10, 0xE9,0,0,0,0 }
+	for i, v in ipairs(b) do u8p(code + i - 1)[0] = v end
+	u32p(code + 14)[0] = map
+	u32p(code + 27)[0] = (target - (code + 31)) % 4294967296
+	local old = ffi.new('uint32_t[1]')
+	if ffi.C.VirtualProtect(ffi.cast('void*', call), 5, 0x40, old) == 0 then return end
+	u32p(call + 1)[0] = (code - (call + 5)) % 4294967296
+	ffi.C.VirtualProtect(ffi.cast('void*', call), 5, old[0], old)
+	log('/dl shows the custom numbers')
+end
+
+-- ---- siren: the game knows police cars and ambulances by their model number ------------------------------------
+local bases                                          -- int[20000]: internal number -> GTA number
+local function patchSiren()
+	bases = ffi.cast('int*', alloc(80000))
+	local page = alloc(4096, 0x40)
+	if page == 0 or bases == nil then return end
+	local map = tonumber(ffi.cast('uint32_t', bases))
+	-- cmp eax,20000 / jae do / push ecx / mov ecx,[eax*4+map] / test ecx,ecx / jz no / mov eax,ecx / no: pop ecx / do: <the replaced instruction> / ret
+	local head = { 0x3D,0x20,0x4E,0,0, 0x73,0x0F, 0x51, 0x8B,0x0C,0x85,0,0,0,0, 0x85,0xC9, 0x74,0x02, 0x8B,0xC1, 0x59, }
+	local sites = { { 0x6D8474, { 0x05,0x69,0xFE,0xFF,0xFF } }, { 0x6D2374, { 0x05,0x55,0xFE,0xFF,0xFF } }, { 0x6AB354, { 0x8D,0xB8,0x69,0xFE,0xFF,0xFF } } }
+	local old, n = ffi.new('uint32_t[1]'), 0
+	for i, site in ipairs(sites) do                   -- UsesSiren, IsLawEnforcementVehicle, lights in CAutomobile::PreRender
+		local at, code, same = site[1], page + i * 64, true
+		for k, v in ipairs(site[2]) do same = same and u8p(at + k - 1)[0] == v end
+		if same then
+			local p = code
+			for _, v in ipairs(head) do u8p(p)[0] = v p = p + 1 end
+			u32p(code + 11)[0] = map
+			for _, v in ipairs(site[2]) do u8p(p)[0] = v p = p + 1 end
+			u8p(p)[0] = 0xC3
+			if ffi.C.VirtualProtect(ffi.cast('void*', at), 6, 0x40, old) ~= 0 then
+				u8p(at)[0] = 0xE8
+				u32p(at + 1)[0] = (code - (at + 5)) % 4294967296
+				if #site[2] == 6 then u8p(at + 5)[0] = 0x90 end
+				ffi.C.VirtualProtect(ffi.cast('void*', at), 6, old[0], old)
+				n = n + 1
+			end
+		end
+	end
+	log('siren: %d of 3 places', n)
+end
+
+-- ---- models\gta3.img ------------------------------------------------------------------------------------------
+local img                                            -- name -> { first sector, sectors }
+local function u32s(s, i) local a, b, c, d = s:byte(i, i + 3) return a + b * 256 + c * 65536 + d * 16777216 end
+local function fromImg(name)
+	local f = io.open(getGameDirectory() .. '\\models\\gta3.img', 'rb')
+	if not f then return end
+	if not img then
+		local head = f:read(8)
+		if not head or #head < 8 or head:sub(1, 4) ~= 'VER2' then f:close() return end
+		local n = u32s(head, 5)
+		local dir = n <= 100000 and f:read(n * 32) or ''
+		if #dir < n * 32 then f:close() return end
+		img = {}
+		for i = 0, n - 1 do
+			local p = i * 32 + 1
+			local stream, arch = dir:byte(p + 4) + dir:byte(p + 5) * 256, dir:byte(p + 6) + dir:byte(p + 7) * 256
+			img[dir:sub(p + 8, p + 31):match('^[^%z]*'):lower()] = { u32s(dir, p), stream ~= 0 and stream or arch }
+		end
+	end
+	local e, data = img[name:lower()]
+	if e and e[2] > 0 and f:seek('set', e[1] * 2048) then data = f:read(e[2] * 2048) end
+	f:close()
+	if data and #data == e[2] * 2048 then return data end
+end
+
+-- .dff / .txd of a model: a path (string file) or the bytes from the .img
+local function findFile(name)
+	local path = getGameDirectory() .. '\\' .. DIR .. name
+	if doesFileExist(path) then return { path = path } end
+	local data = fromImg(name)
+	return data and { data = data }
+end
+
+local function openStream(file)                      -- 2 = file name, 3 = memory { start, length }; 1 = read
+	if file.path then return game.RwStreamOpen(2, 1, file.path) end
+	file.mem = ffi.new('uint32_t[2]', tonumber(ffi.cast('uint32_t', ffi.cast('const char*', file.data))), #file.data)
+	return game.RwStreamOpen(3, 1, file.mem)
+end
+
+-- ---- a new model ---------------------------------------------------------------------------------------------
+local function loadModel(id, m)
+	local dff, txd = findFile(m.file .. '.dff'), findFile(m.file .. '.txd')
+	if not dff or not txd then return log('%d: no files for %s', id, m.file) end
+	local base = infos[m.base]
+	if base == 0 then return log('%d: GTA model %d is not in this game', id, m.base) end
+	local x = freeModel()
+	if not x then return log('%d: no free model number', id) end
+	log('%d: loading %s as model %d (settings of %d, %s)', id, m.file, x, m.base, dff.path and 'MegaModels' or 'gta3.img')
+
+	local name = 'mlm_' .. m.file                      -- two models with the same file share the textures
+	local slot = game.FindTxdSlot(name)
+	if slot == -1 then
+		slot = game.AddTxdSlot(name)
+		local stream, ok = openStream(txd), 0
+		if stream ~= nil then
+			ok = game.LoadTxd(slot, stream)
+			game.RwStreamClose(stream, txd.mem)
+		end
+		if ok == 0 then return log('%d: %s.txd is damaged', id, m.file) end
+		game.AddTxdRef(slot)                           -- ours: never unloaded
+	end
+	log('%d: textures ok (slot %d)', id, slot)
+
+	local mi = alloc(4096)
+	if mi == 0 then return log('%d: no memory', id) end
+	ffi.copy(ffi.cast('void*', mi), ffi.cast('void*', base), INFO_SIZE[m.kind])
+	u16p(mi + 0x08)[0] = 0                             -- used by nobody
+	u16p(mi + 0x0A)[0] = slot
+	u8p(mi + 0x0D)[0] = 0                              -- lights etc.: counted again from the new file
+	u16p(mi + 0x0E)[0] = 0xFFFF
+	u32p(mi + 0x1C)[0] = 0                             -- 3D model
+	if m.kind == CAR then
+		u32p(mi + 0x14)[0] = 0                         -- collision: inside the .dff
+		u32p(mi + 0x24)[0] = 0                         -- plate material
+		u32p(mi + 0x5C)[0] = 0                         -- vehicle structure
+		ffi.fill(ffi.cast('void*', mi + 0x230), 0x80)  -- dirt materials
+	else
+		u32p(mi + 0x20)[0] = 0xFFFFFFFF                -- no animation file to wait for
+		u32p(mi + 0x34)[0] = 0                         -- hit boxes: made from the new body (the collision is the one all people share)
+	end
+	infos[x] = mi
+
+	game.PushCurrentTxd()
+	game.SetCurrentTxd(slot)
+	local ok, stream = 0, openStream(dff)
+	if stream ~= nil then
+		if m.kind == CAR then ok = withOwnStore(function() return game.LoadClumpFile(stream, x) end) or 0 else ok = game.LoadClumpFile(stream, x) end
+		game.RwStreamClose(stream, dff.mem)
+	end
+	game.PopCurrentTxd()
+	local col = u32p(mi + 0x14)[0]
+	if ok == 0 or u32p(mi + 0x1C)[0] == 0 or m.kind == CAR and (u32p(mi + 0x5C)[0] == 0 or col == 0 or u32p(col + 0x2C)[0] == 0) then
+		if u32p(mi + 0x1C)[0] == 0 then infos[x] = 0 end
+		return log('%d: %s.dff cannot be used (damaged, or no collision inside)', id, m.file)
+	end
+	-- loaded and kept: the game must not unload it (its data is not in an .img)
+	u8p(STREAM + x * 20 + 6)[0] = 0x0A
+	u8p(STREAM + x * 20 + 16)[0] = 1
+	u8p(STREAM + (20000 + slot) * 20 + 6)[0] = 0x0A
+	models[id] = x
+	if m.kind == CAR and shown then shown[x] = id end
+	if m.kind == CAR and bases then bases[x] = m.base end
+	log('%d: ready', id)
+	return true
+end
+
+-- the new model number of a custom model, loaded when it is needed. nil = no files
+local function modelOf(id)
+	if not models[id] and not tried[id] and list[id] then tried[id] = true loadModel(id, list[id]) end
+	return models[id]
+end
+
+-- ---- engine: the car itself, no push from the server --------------------------------------------------------
+-- own copy of the handling of the GTA vehicle it drives like. top = its top speed (longer gears, less air drag),
+-- accel = its engine power. What belongs to the body (doors, lights, wheels, seats) stays the one of the base vehicle.
+local HANDLINGS, HANDLING_SIZE, BIKES = 0xC2B9DC, 0xE0, 0xC3491C
+local function handlingId(model) return u8p(infos[model] + 0x4A)[0] end
+local function handlingOf(id)
+	if handlings[id] then return handlings[id] end
+	local d, base = drives[id], list[id].base
+	local ride = d.ride ~= 0 and d.ride or base
+	if infos[ride] == 0 then return nil end
+	local h, from, body = alloc(4096), HANDLINGS + handlingId(ride) * HANDLING_SIZE, HANDLINGS + handlingId(base) * HANDLING_SIZE
+	if h == 0 then return nil end
+	ffi.copy(ffi.cast('void*', h), ffi.cast('void*', from), HANDLING_SIZE)
+	u32p(h)[0] = u32p(body)[0]
+	for o = 0xCC, 0xDC, 4 do u32p(h + o)[0] = u32p(body + o)[0] end
+	local k, max = d.accel / 100, f32p(h + 0x84)[0]
+	local s = (d.top > 0 and max > 0.01) and d.top / 181.5 / max or 1
+	f32p(h + 0x7C)[0] = f32p(h + 0x7C)[0] * k                              -- engine
+	f32p(h + 0x10)[0] = f32p(h + 0x10)[0] * k / (s * s)                    -- air drag: the engine still reaches the top speed
+	f32p(h + 0x84)[0], f32p(h + 0x88)[0] = max * s, f32p(h + 0x88)[0] * s
+	game.InitGearRatios(ffi.cast('void*', h + 0x2C))
+	handlings[id] = h
+	log('%d: drives like %d, top %d km/h (was %d), engine %d %%', id, ride, max * s * 181.5 + 0.5, max * 181.5 + 0.5, d.accel)
+	return h
+end
+
+local function setHandling(v, vt, id, base)
+	local h, ride = id ~= 0 and drives[id] and handlingOf(id), base
+	if h then ride = drives[id].ride ~= 0 and drives[id].ride or base else h = HANDLINGS + handlingId(base) * HANDLING_SIZE end
+	u32p(v + 0x384)[0] = h
+	f32p(v + 0x8C)[0], f32p(v + 0x90)[0] = f32p(h + 0x04)[0], f32p(h + 0x0C)[0]                               -- weight
+	f32p(v + 0x98)[0] = f32p(h + 0x10)[0] / 2000                                                             -- air drag
+	f32p(v + 0xA0)[0] = f32p(h + 0x24)[0]
+	for o = 0, 8, 4 do f32p(v + 0xA4 + o)[0] = f32p(h + 0x14 + o)[0] end
+	if vt == VT_BIKE then u32p(v + 0x63C)[0] = BIKES + handlingId(ride) * 64 end
+	return ride
+end
+
+-- GTA cuts the engine to a quarter in the high gears: 100 - 300 km/h takes for ever. Ours keeps pulling: PULL_LOW times the
+-- top gear at the start, PULL_HIGH at the top speed. Only the engine of the car he drives, no speed is ever set.
+local PULL_LOW, PULL_HIGH = 4, 3
+local driven                                         -- { id, handling }: engine changed for this one
+local function engine()
+	local v = 0
+	if isCharInAnyCar(PLAYER_PED) then
+		local car = storeCarCharIsInNoSave(PLAYER_PED)
+		if getDriverOfCar(car) == PLAYER_PED then v = getCarPointer(car) end
+	end
+	local model, id = v ~= 0 and u16p(v + 0x22)[0] or 0, nil
+	if model >= 612 then for i, x in pairs(models) do if x == model then id = i end end end
+	local h = id and handlings[id]
+	if driven and driven.h ~= h then f32p(driven.h + 0x7C)[0] = driven.power driven = nil end
+	if not h or u32p(v + 0x384)[0] ~= h then return end
+	if not driven then driven = { h = h, power = f32p(h + 0x7C)[0] } end
+	local gears, gear, power = u8p(h + 0x2C + 0x4A)[0], u8p(v + 0x4B4)[0], driven.power
+	if gear >= 1 and gears >= 2 and gear <= gears then
+		local flags, x = u32p(h + 0x78)[0], 1 - (gear - 1) / (gears - 1)
+		local gta = x * x * (bit.band(flags, 1) ~= 0 and 5 or bit.band(flags, 2) ~= 0 and 4 or 3) + 1         -- what the game multiplies with
+		local sx, sy, sz = f32p(v + 0x44)[0], f32p(v + 0x48)[0], f32p(v + 0x4C)[0]
+		local part = math.min(math.sqrt(sx * sx + sy * sy + sz * sz) / f32p(h + 0x84)[0], 1)
+		power = power * (PULL_LOW + (PULL_HIGH - PULL_LOW) * part) / gta
+	end
+	f32p(h + 0x7C)[0] = power
+end
+
+-- ---- one vehicle on the street -------------------------------------------------------------------------------
+local function baseOf(model)
+	if model < 612 then return model end
+	for id, x in pairs(models) do if x == model then return list[id] and list[id].base end end
+end
+
+-- true = done (or impossible), false = not there yet
+local function setModel(vid, id)
+	local found, car = sampGetCarHandleBySampVehicleId(vid)
+	if not found or not doesVehicleExist(car) then return false end
+	local v = getCarPointer(car)
+	if v == 0 then return false end
+	local now, want = u16p(v + 0x22)[0], id
+	if id ~= 0 then want = modelOf(id) if not want then return true end else want = baseOf(now) end
+	if not want or want == now then return true end
+	if id ~= 0 and baseOf(now) ~= list[id].base then log('vehicle %d is a %d, not the base of %d', vid, now, id) return true end
+	local vt = u32p(v)[0]
+	if vt ~= VT_AUTO and vt ~= VT_BIKE then log('vehicle %d: only cars and bikes for now', vid) return true end
+	if id == 0 then requestModel(want) loadAllModelsNow() end
+	if u32p(infos[want] + 0x1C)[0] == 0 then return false end
+
+	log('vehicle %d: %d -> %d (%d)', vid, now, want, id)
+	local p, tab = ffi.cast('void*', v), u32p(vt)
+	local plate = u32p(v + 0x588)[0]
+	u32p(v + 0x1C)[0] = bit.bor(u32p(v + 0x1C)[0], 0x80)                                                       -- visible: an invisible one gets no 3D model
+	game.WorldRemove(p)
+	fn('void(__thiscall*)(void*)', tab[8])(p)                                                                  -- DeleteRwObject
+	fn('void(__thiscall*)(void*, uint32_t)', tab[5])(p, want)                                                  -- SetModelIndex
+	local ride = setHandling(v, vt, id, list[id] and list[id].base or want)
+	fn('void(__thiscall*)(void*)', tab[48])(p)                                                                 -- SetupSuspensionLines
+	local new = u32p(v + 0x588)[0]
+	if plate ~= 0 and new ~= plate then
+		if new ~= 0 then game.RwTextureDestroy(ffi.cast('void*', new)) end
+		u32p(v + 0x588)[0] = plate
+	end
+	if vt == VT_AUTO then
+		local doors, panels = 0, u32p(v + 0x5A0 + 20)[0]
+		for i = 9, 14 do doors = doors + u8p(v + 0x5A0 + i)[0] end
+		if doors + panels ~= 0 then fn('void(__thiscall*)(void*)', tab[51])(p) end                             -- damage it already had
+	end
+	if id ~= 0 and ride ~= list[id].base and u32p(v + 0x460)[0] == 0 then                                     -- nobody drives: the sound of the engine too
+		local audio = ffi.cast('void*', v + 0x138)
+		game.AudioTerminate(audio)
+		u16p(v + 0x22)[0] = ride
+		game.AudioInitialise(audio, p)
+		u16p(v + 0x22)[0] = want
+	end
+	game.WorldAdd(p)
+	log('vehicle %d: ok', vid)
+	return true
+end
+
+-- ---- one player ----------------------------------------------------------------------------------------------
+-- called again and again while he has the custom skin: SA-MP puts the GTA skin back at every spawn / SetPlayerSkin
+local function setSkin(pid, id)
+	local found, ped = sampGetCharHandleBySampPlayerId(pid)
+	if not found then
+		local own, me = sampGetPlayerIdByCharHandle(PLAYER_PED)
+		if not own or me ~= pid then return false end
+		ped = PLAYER_PED
+	end
+	if not doesCharExist(ped) or isCharDead(ped) or isCharInAnyCar(ped) then return false end                  -- in a car he would lose his seat: after it
+	local p = getCharPointer(ped)
+	if p == 0 or u32p(u32p(p)[0] + 5 * 4)[0] ~= 0x5E4880 then return false end
+	local now, want = u16p(p + 0x22)[0], nil
+	if id == 0 then
+		want = baseOf(now)
+		if not want or want == now then return true end
+		requestModel(want) loadAllModelsNow()
+	else
+		if now ~= list[id].base and now ~= models[id] then return false end                                    -- the server gives him his GTA skin first
+		want = modelOf(id)
+		if not want then return true end
+	end
+	if want == now then return id == 0 end
+	if u32p(infos[want] + 0x1C)[0] == 0 then return false end
+	log('player %d: skin %d -> %d (%d)', pid, now, want, id)
+	local tab = u32p(u32p(p)[0])
+	fn('void(__thiscall*)(void*)', tab[8])(ffi.cast('void*', p))                                               -- the same 3 steps as SA-MP
+	u16p(p + 0x22)[0] = want
+	fn('void(__thiscall*)(void*, uint32_t)', tab[5])(ffi.cast('void*', p), want)
+	log('player %d: ok', pid)
+	return id == 0
+end
+
+-- ---- server --------------------------------------------------------------------------------------------------
+local function u8(bs) return raknetBitStreamReadInt8(bs) % 256 end
+local function u16(bs) return raknetBitStreamReadInt16(bs) % 65536 end
+
+function onReceiveRpc(id, bs)
+	if id == 139 then                                  -- InitGame: a new connection
+		hello, helloAt, gotList, pending, skins = true, os.clock(), false, {}, {}
+	elseif id == 164 or id == 165 then
+		raknetBitStreamResetReadPointer(bs)
+		pending[u16(bs)] = nil
+		raknetBitStreamResetReadPointer(bs)
+	elseif id == 163 or id == 138 then                 -- the player is out of sight / left
+		raknetBitStreamResetReadPointer(bs)
+		skins[u16(bs)] = nil
+		raknetBitStreamResetReadPointer(bs)
+	elseif id == MLP then
+		raknetBitStreamResetReadPointer(bs)
+		local what = u8(bs)
+		if what == 1 then
+			for _ = 1, u16(bs) do
+				local kind, num, base, len = u8(bs), u16(bs), u16(bs), u8(bs)
+				local file = len > 0 and raknetBitStreamReadString(bs, len) or ''
+				local good = kind == CAR and base >= 400 and base <= 611 or kind == SKIN and base > 0 and base <= 311
+				if good and num > 20000 and file:match('^[%w_-]+$') then list[num] = { kind = kind, base = base, file = file } end
+			end
+			gotList, toLoad = true, true
+		elseif what == 5 then
+			for _ = 1, u16(bs) do
+				local num, ride, top, accel = u16(bs), u16(bs), u16(bs), u8(bs)
+				if (ride == 0 or ride >= 400 and ride <= 611) and top <= 400 and accel >= 10 and not handlings[num] then drives[num] = { ride = ride, top = top, accel = accel } end
+			end
+		elseif what == 2 then
+			local vid = u16(bs)
+			pending[vid] = { id = u16(bs), tries = 0 }
+		elseif what == 3 then
+			local pid = u16(bs)
+			skins[pid] = u16(bs)
+		end
+		return false
+	end
+end
+
+local function sayHello()
+	local bs = raknetNewBitStream()
+	raknetBitStreamWriteInt8(bs, MLP)
+	raknetBitStreamWriteInt8(bs, 1)
+	raknetBitStreamWriteInt8(bs, VERSION)
+	raknetSendBitStream(bs)
+	raknetDeleteBitStream(bs)
+end
+
+function main()
+	if not isSampLoaded() or not isSampfuncsLoaded() then return end
+	while not isSampAvailable() do wait(100) end
+	log('---- start ----')
+	if not supported() then return log('another gta_sa.exe: off') end
+	sampRegisterChatCommand('mlclient', function()
+		local n = 0
+		for id, x in pairs(models) do n = n + 1 sampAddChatMessage(('[MegaModels] %d: %s, ready'):format(id, list[id].file), 0x00D9FF) end
+		sampAddChatMessage(('[MegaModels] %d models, list of the server: %s'):format(n, gotList and 'yes' or 'NO'), 0x00D9FF)
+	end)
+	local waitFor
+	while true do
+		wait(0)
+		if hello and os.clock() - helloAt > 0.5 then hello, waitFor = false, os.clock() + 10 sayHello() log('hello sent') end
+		if waitFor and gotList then waitFor = nil log('list of the server received') end
+		if waitFor and os.clock() > waitFor then waitFor = nil log('NO answer of the server (not a test server, or the message is not seen here)') end
+		if toLoad then
+			toLoad = false
+			if not shown then patchLabel() end                                                                     -- the game code is only changed on a server with custom models
+			if not bases then patchSiren() end
+			local ids = {}
+			for id in pairs(list) do ids[#ids + 1] = id end
+			table.sort(ids)
+			for _, id in ipairs(ids) do if list[id].kind == CAR then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
+		end
+		if gotList then
+			for pid, id in pairs(skins) do
+				if id ~= 0 and not list[id] then skins[pid] = nil elseif setSkin(pid, id) and skins[pid] == id then skins[pid] = nil end
+			end
+		end
+		engine()
+		for vid, p in pairs(pending) do
+			p.tries = p.tries + 1
+			if (gotList and setModel(vid, p.id)) or p.tries > 600 then if pending[vid] == p then pending[vid] = nil end end
+		end
+	end
+end
