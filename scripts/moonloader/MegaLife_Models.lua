@@ -1,8 +1,8 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('5')
+script_version('6')
 
--- Custom vehicles and skins with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
+-- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
 -- as a new one (copy of the settings of the GTA model, own .dff / .txd) and gives it to that vehicle / player. No GTA model is replaced.
 --   files : MegaModels\<file>.dff and .txd in the game folder, <file> = the name in custom_models.txt; without them the
@@ -13,9 +13,9 @@ script_version('5')
 local ffi = require 'ffi'
 if jit then jit.off(true, true) end                  -- only calls into the game: nothing to gain, less to go wrong
 
-local MLP, VERSION = 249, 2
+local MLP, VERSION = 249, 3                   -- 3: draws custom objects too (the server sends their number only from 3)
 local DIR = 'MegaModels\\'
-local CAR, SKIN = 1, 2
+local CAR, SKIN, OBJ = 1, 2, 3
 local list, models, pending = {}, {}, {}             -- id -> { kind, base, file }, id -> new model number, vehicle -> { id, tries }
 local skins, tried = {}, {}                          -- player -> custom skin (0 = back to the GTA one), id -> true: loading was tried
 local drives, handlings = {}, {}                     -- id -> { ride, top, accel }, id -> own handling
@@ -42,6 +42,7 @@ local game = {
 	RwStreamOpen    = fn('void*(__cdecl*)(int, int, const void*)', 0x7ECEF0),
 	RwStreamClose   = fn('int(__cdecl*)(void*, void*)', 0x7ECE20),
 	LoadClumpFile   = fn('uint8_t(__cdecl*)(void*, uint32_t)', 0x5372D0),
+	LoadAtomicFile  = fn('uint8_t(__cdecl*)(void*, uint32_t)', 0x5371F0),
 	WorldRemove     = fn('void(__cdecl*)(void*)', 0x563280),
 	WorldAdd        = fn('void(__cdecl*)(void*)', 0x563220),
 	InitGearRatios  = fn('void(__thiscall*)(void*)', 0x6D0460),
@@ -51,7 +52,7 @@ local game = {
 }
 local infos   = ffi.cast('uint32_t*', 0xA9B0C8)      -- CModelInfo::ms_modelInfoPtrs[20000]
 local STREAM  = 0x8E4CC0                             -- CStreaming::ms_aInfoForModel, 20 bytes each
-local INFO_SIZE = { 0x308, 0x44 }                    -- CVehicleModelInfo, CPedModelInfo
+local INFO_SIZE = { 0x308, 0x44, 0x24 }              -- CVehicleModelInfo, CPedModelInfo, objects (atomic 0x20, damage / time / clump 0x24)
 local VT_AUTO, VT_BIKE = 0x871120, 0x871360
 local function u8p(a) return ffi.cast('uint8_t*', a) end
 local function u16p(a) return ffi.cast('uint16_t*', a) end
@@ -60,6 +61,12 @@ local function f32p(a) return ffi.cast('float*', a) end
 
 local function supported()
 	return u8p(0x5372D7)[0] == 0x8B and u32p(0x5372DA)[0] == 0xA9B0C8 and u32p(VT_AUTO + 48 * 4)[0] == 0x6A65D0
+end
+
+-- objects: LoadAtomicFile reads CModelInfo::ms_modelInfoPtrs near its start. Not found: objects stay their GTA base.
+local function atomicOk()
+	for i = 0, 48 do if u32p(0x5371F0 + i)[0] == 0xA9B0C8 then return true end end
+	return false
 end
 
 local function alloc(size, protect) return tonumber(ffi.cast('uint32_t', ffi.C.VirtualAlloc(nil, size, 0x3000, protect or 0x04))) end
@@ -193,6 +200,12 @@ local function loadModel(id, m)
 	if not dff or not txd then return log('%d: no files for %s', id, m.file) end
 	local base = infos[m.base]
 	if base == 0 then return log('%d: GTA model %d is not in this game', id, m.base) end
+	local atomic = false
+	if m.kind == OBJ then
+		if not atomicOk() then return log('%d: objects off (another gta_sa.exe)', id) end
+		local vt = u32p(u32p(base)[0])
+		atomic = tonumber(ffi.cast('uint32_t', fn('void*(__thiscall*)(void*)', vt[1])(ffi.cast('void*', base)))) == base   -- AsAtomicModelInfoPtr
+	end
 	local x = freeModel()
 	if not x then return log('%d: no free model number', id) end
 	log('%d: loading %s as model %d (settings of %d, %s)', id, m.file, x, m.base, dff.path and 'MegaModels' or 'gta3.img')
@@ -224,7 +237,7 @@ local function loadModel(id, m)
 		u32p(mi + 0x24)[0] = 0                         -- plate material
 		u32p(mi + 0x5C)[0] = 0                         -- vehicle structure
 		ffi.fill(ffi.cast('void*', mi + 0x230), 0x80)  -- dirt materials
-	else
+	elseif m.kind == SKIN then
 		u32p(mi + 0x20)[0] = 0xFFFFFFFF                -- no animation file to wait for
 		u32p(mi + 0x34)[0] = 0                         -- hit boxes: made from the new body (the collision is the one all people share)
 	end
@@ -234,7 +247,9 @@ local function loadModel(id, m)
 	game.SetCurrentTxd(slot)
 	local ok, stream = 0, openStream(dff)
 	if stream ~= nil then
-		if m.kind == CAR then ok = withOwnStore(function() return game.LoadClumpFile(stream, x) end) or 0 else ok = game.LoadClumpFile(stream, x) end
+		if m.kind == CAR then ok = withOwnStore(function() return game.LoadClumpFile(stream, x) end) or 0
+		elseif atomic then ok = game.LoadAtomicFile(stream, x)                            -- object: the collision stays the one of its base
+		else ok = game.LoadClumpFile(stream, x) end
 		game.RwStreamClose(stream, dff.mem)
 	end
 	game.PopCurrentTxd()
@@ -425,6 +440,18 @@ function onReceiveRpc(id, bs)
 		raknetBitStreamResetReadPointer(bs)
 		skins[u16(bs)] = nil
 		raknetBitStreamResetReadPointer(bs)
+	elseif id == 44 then                               -- CreateObject: a custom number becomes our model, or its GTA base
+		raknetBitStreamResetReadPointer(bs)
+		u16(bs)
+		local num = raknetBitStreamReadInt32(bs)
+		raknetBitStreamResetReadPointer(bs)
+		if num > 20000 and num <= 30000 then
+			local m = list[num]
+			local x = m and m.kind == OBJ and (models[num] or m.base) or 18631
+			local data = tonumber(ffi.cast('uint32_t', raknetBitStreamGetDataPtr(bs)))
+			if data and data ~= 0 then ffi.cast('int32_t*', data + 2)[0] = x end                     -- u16 objectid, then the model
+			if x ~= models[num] then log('object %d shown as %d', num, x) end
+		end
 	elseif id == MLP then
 		raknetBitStreamResetReadPointer(bs)
 		local what = u8(bs)
@@ -432,7 +459,7 @@ function onReceiveRpc(id, bs)
 			for _ = 1, u16(bs) do
 				local kind, num, base, len = u8(bs), u16(bs), u16(bs), u8(bs)
 				local file = len > 0 and raknetBitStreamReadString(bs, len) or ''
-				local good = kind == CAR and base >= 400 and base <= 611 or kind == SKIN and base > 0 and base <= 311
+				local good = kind == CAR and base >= 400 and base <= 611 or kind == SKIN and base > 0 and base <= 311 or kind == OBJ and base >= 321 and base <= 19999
 				if good and num > 20000 and file:match('^[%w_-]+$') then list[num] = { kind = kind, base = base, file = file } end
 			end
 			gotList, toLoad = true, true
@@ -484,7 +511,7 @@ function main()
 			local ids = {}
 			for id in pairs(list) do ids[#ids + 1] = id end
 			table.sort(ids)
-			for _, id in ipairs(ids) do if list[id].kind == CAR then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
+			for _, id in ipairs(ids) do if list[id].kind ~= SKIN then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
 		end
 		if gotList then
 			for pid, id in pairs(skins) do

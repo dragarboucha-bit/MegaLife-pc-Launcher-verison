@@ -1,5 +1,5 @@
 {
-  "version": "8974c41fc1b9",
+  "version": "b8a7251b0743",
   "winter": true,
   "files": [
     {
@@ -281,6 +281,76 @@
       "path": "models/txd/ml_ghhb.txd",
       "size": 727148,
       "sha256": "1246ece38627f31ccdb171c8e81248a2e806c7664dfa78c5bd7b912bfa1561d8"
+    },
+    {
+      "path": "MegaModels/ml_ghcard.dff",
+      "size": 7316,
+      "sha256": "08dc9f61c45bf92df6c10b9e00a3da3d40e9c7d64f5007d37374478da99de1d2"
+    },
+    {
+      "path": "MegaModels/ml_ghcard.txd",
+      "size": 11108,
+      "sha256": "336dcf459b00eacaf8639c408f5adf7372d493604ae8967f60bd387724cfdda7"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_gr.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_gr.txd",
+      "size": 22028,
+      "sha256": "6765d952fba615733a2d78f6452a6dfb7cc0825f1526a3c4c8949c7005ecfb55"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_bt.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_bt.txd",
+      "size": 22028,
+      "sha256": "66b65d791e86b42d60aafa06a82215d0b958420e49ba4088d011cf06d9a614b0"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_az.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_az.txd",
+      "size": 22028,
+      "sha256": "f0bd0a1042038b17dc299babb610e80b1da149537a70171a94dbf11da07a985e"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_vg.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_vg.txd",
+      "size": 22028,
+      "sha256": "3007a0bc764b1a889f5cc6a3878b7aaa53382b277af6dadbf1bc0a024980da50"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_ba.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_ba.txd",
+      "size": 22028,
+      "sha256": "08420c7834fc5ae73805cb8708ce12aac9c754985c636c766f483b0f4f91a2ee"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_cn.dff",
+      "size": 30892,
+      "sha256": "64d451372e55e579736ffa3735261b5bbfd0f2908d8d9cc44a2d4ac0b6c4a239"
+    },
+    {
+      "path": "MegaModels/ml_ghdr_cn.txd",
+      "size": 22028,
+      "sha256": "71fb2d2c89167b72ef569b1997b9e4b6ee45da3eb34111c3de92aa29a7bba0fd"
     }
   ],
   "plugins": [
@@ -865,8 +935,8 @@
     },
     {
       "path": "moonloader/MegaLife_Models.lua",
-      "size": 25274,
-      "sha256": "ff4313657dc09c0a35581f4dcc699758d863a6512ce3da9202594945b48fd8b6"
+      "size": 26924,
+      "sha256": "c434c217036c7fefb1762e2ffbe750a34f62e26488f8b9a544d2de8f820c043f"
     }
   ],
   "early_launcher": {
