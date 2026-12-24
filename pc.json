@@ -1,5 +1,5 @@
 {
-  "version": "f46d7c167b24",
+  "version": "616cce7b82ee",
   "winter": true,
   "files": [
     {
@@ -1036,6 +1036,11 @@
       "path": "models/txd/ml_auth.txd",
       "size": 2199464,
       "sha256": "26124f8bd30ccbcf63da956bbf0e34ecbad9e70a62ce78a004d2c0af929d853a"
+    },
+    {
+      "path": "models/txd/ml_spawn.txd",
+      "size": 3854584,
+      "sha256": "2632eccbe9f23f468a4898b1ead384032599c031ad838791f727fa1a078fb5d4"
     }
   ],
   "plugins": [
