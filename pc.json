@@ -1,5 +1,5 @@
 {
-  "version": "1a83990d9e46",
+  "version": "b26c050fc5bb",
   "winter": true,
   "files": [
     {
@@ -1026,6 +1026,11 @@
       "path": "MegaModels/ml_pbwall.txd",
       "size": 174956,
       "sha256": "c564dc388b3d4e5c96bebe257562b431882263989ba82655d381c9eea76f1d33"
+    },
+    {
+      "path": "models/txd/ml_hospx.txd",
+      "size": 1668744,
+      "sha256": "99fdfff425a08511498867f258344647da338c1a6ef932a2d7c8c6ef0df32553"
     }
   ],
   "plugins": [
