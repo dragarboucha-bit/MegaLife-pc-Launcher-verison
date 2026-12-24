@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('8')
+script_version('9')
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -13,11 +13,12 @@ script_version('8')
 local ffi = require 'ffi'
 if jit then jit.off(true, true) end                  -- only calls into the game: nothing to gain, less to go wrong
 
-local MLP, VERSION = 249, 3                   -- 3: draws custom objects too (the server sends their number only from 3)
+local MLP, VERSION = 249, 4                   -- 3: draws custom objects too (the server sends their number only from 3), 4: custom weapons (message 6)
 local DIR = 'MegaModels\\'
-local CAR, SKIN, OBJ = 1, 2, 3
+local CAR, SKIN, OBJ, WEAPON = 1, 2, 3, 4
 local list, models, pending = {}, {}, {}             -- id -> { kind, base, file }, id -> new model number, vehicle -> { id, tries }
 local skins, tried = {}, {}                          -- player -> custom skin (0 = back to the GTA one), id -> true: loading was tried
+local weapons, weaponsOff, weaponGeometry = {}, {}, {}   -- player -> custom weapon, player -> frames left to give the GTA model back, geometry -> id
 local drives, handlings = {}, {}                     -- id -> { ride, top, accel }, id -> own handling
 local hello, toLoad, helloAt, gotList = false, false, 0, false
 local logFile
@@ -49,10 +50,13 @@ local game = {
 	AudioTerminate  = fn('void(__thiscall*)(void*)', 0x4FB8C0),
 	AudioInitialise = fn('void(__thiscall*)(void*, void*)', 0x4F7670),
 	RwTextureDestroy = fn('int(__cdecl*)(void*)', 0x7F3820),
+	GetFirstAtomic  = fn('uint32_t(__cdecl*)(uint32_t)', 0x734820),
+	RpClumpClone    = fn('uint32_t(__cdecl*)(uint32_t)', 0x749F70),
+	RpClumpDestroy  = fn('int(__cdecl*)(uint32_t)', 0x74A310),
 }
 local infos   = ffi.cast('uint32_t*', 0xA9B0C8)      -- CModelInfo::ms_modelInfoPtrs[20000]
 local STREAM  = 0x8E4CC0                             -- CStreaming::ms_aInfoForModel, 20 bytes each
-local INFO_SIZE = { 0x308, 0x44, 0x24 }              -- CVehicleModelInfo, CPedModelInfo, objects (atomic 0x20, damage / time / clump 0x24)
+local INFO_SIZE = { 0x308, 0x44, 0x24, 0x28 }        -- CVehicleModelInfo, CPedModelInfo, objects (atomic 0x20, damage / time / clump 0x24), CWeaponModelInfo
 local VT_AUTO, VT_BIKE = 0x871120, 0x871360
 local function u8p(a) return ffi.cast('uint8_t*', a) end
 local function u16p(a) return ffi.cast('uint16_t*', a) end
@@ -322,6 +326,8 @@ local function loadModel(id, m)
 	elseif m.kind == SKIN then
 		u32p(mi + 0x20)[0] = 0xFFFFFFFF                -- no animation file to wait for
 		u32p(mi + 0x34)[0] = 0                         -- hit boxes: made from the new body (the collision is the one all people share)
+	elseif m.kind == WEAPON then
+		u32p(mi + 0x20)[0] = 0xFFFFFFFF
 	end
 	infos[x] = mi
 
@@ -347,6 +353,10 @@ local function loadModel(id, m)
 	models[id] = x
 	if m.kind == CAR and shown then shown[x] = id end
 	if m.kind == CAR and bases then bases[x] = m.base end
+	if m.kind == WEAPON then
+		local a = game.GetFirstAtomic(u32p(mi + 0x1C)[0])
+		if a ~= 0 then weaponGeometry[u32p(a + 0x18)[0]] = id end
+	end
 	log('%d: ready', id)
 	return true
 end
@@ -507,6 +517,48 @@ local function setSkin(pid, id)
 	return id == 0
 end
 
+-- ---- weapon in the hand ----------------------------------------------------------------------------------------
+-- Only the 3D model in the hand changes: the game goes on with the GTA weapon (animations, hits) and removes ours like its own,
+-- because ours carries the model info of the GTA weapon. Every frame: the game makes a new model at every weapon change.
+-- addresses: CPed::AddWeaponModel 0x5E5ED0 (ped + 0x4F4 = 3D model, + 0x4F8 = muzzle flash), RemoveWeaponModel 0x5E3990
+local function weaponsOk() return u32p(0x5E5F24)[0] == 0x4F4 and u32p(0x732AC9)[0] == 0x8D6090 and u8p(0x749F70)[0] == 0x83 end
+local function geometryOf(clump)
+	local a = clump ~= 0 and game.GetFirstAtomic(clump) or 0
+	return a ~= 0 and u32p(a + 0x18)[0] or 0
+end
+local function setWeapon(pid, id)
+	local found, ped = sampGetCharHandleBySampPlayerId(pid)
+	if not found then
+		local own, me = sampGetPlayerIdByCharHandle(PLAYER_PED)
+		if not own or me ~= pid then return end
+		ped = PLAYER_PED
+	end
+	if not doesCharExist(ped) then return end
+	local p = getCharPointer(ped)
+	local clump = p ~= 0 and u32p(p + 0x4F4)[0] or 0
+	if clump == 0 then return end
+	local plugin = u32p(0x8D6090)[0]                                                                          -- place of the model info inside a clump
+	local info = u32p(clump + plugin)[0]
+	if info == 0 then return end
+	local m, target = id ~= 0 and list[id], 0
+	if m and m.kind == WEAPON and infos[m.base] == info then
+		local x = modelOf(id)
+		if x then target = u32p(infos[x] + 0x1C)[0] end
+	end
+	local now = geometryOf(clump)
+	if target == 0 then
+		if not weaponGeometry[now] then return end
+		target = u32p(info + 0x1C)[0]                                                                         -- back to the GTA one
+	end
+	if target == 0 or geometryOf(target) == now then return end
+	local fresh = game.RpClumpClone(target)
+	if fresh == 0 then return end
+	u32p(fresh + plugin)[0] = info
+	game.RpClumpDestroy(clump)
+	u32p(p + 0x4F4)[0], u32p(p + 0x4F8)[0] = fresh, 0
+	log('player %d: weapon %d', pid, id)
+end
+
 -- ---- server --------------------------------------------------------------------------------------------------
 local function u8(bs) return raknetBitStreamReadInt8(bs) % 256 end
 local function u16(bs) return raknetBitStreamReadInt16(bs) % 65536 end
@@ -514,13 +566,15 @@ local function u16(bs) return raknetBitStreamReadInt16(bs) % 65536 end
 function onReceiveRpc(id, bs)
 	if id == 139 then                                  -- InitGame: a new connection
 		hello, helloAt, gotList, pending, skins = true, os.clock(), false, {}, {}
+		weapons, weaponsOff = {}, {}
 	elseif id == 164 or id == 165 then
 		raknetBitStreamResetReadPointer(bs)
 		pending[u16(bs)] = nil
 		raknetBitStreamResetReadPointer(bs)
 	elseif id == 163 or id == 138 then                 -- the player is out of sight / left
 		raknetBitStreamResetReadPointer(bs)
-		skins[u16(bs)] = nil
+		local pid = u16(bs)
+		skins[pid], weapons[pid], weaponsOff[pid] = nil, nil, nil
 		raknetBitStreamResetReadPointer(bs)
 	elseif id == 44 then                               -- CreateObject: a custom number becomes our model, or its GTA base
 		raknetBitStreamResetReadPointer(bs)
@@ -541,7 +595,7 @@ function onReceiveRpc(id, bs)
 			for _ = 1, u16(bs) do
 				local kind, num, base, len = u8(bs), u16(bs), u16(bs), u8(bs)
 				local file = len > 0 and raknetBitStreamReadString(bs, len) or ''
-				local good = kind == CAR and base >= 400 and base <= 611 or kind == SKIN and base > 0 and base <= 311 or kind == OBJ and base >= 321 and base <= 19999
+				local good = kind == CAR and base >= 400 and base <= 611 or kind == SKIN and base > 0 and base <= 311 or kind == OBJ and base >= 321 and base <= 19999 or kind == WEAPON and base >= 321 and base <= 372
 				if good and num > 20000 and file:match('^[%w_-]+$') then list[num] = { kind = kind, base = base, file = file } end
 			end
 			gotList, toLoad = true, true
@@ -556,6 +610,10 @@ function onReceiveRpc(id, bs)
 		elseif what == 3 then
 			local pid = u16(bs)
 			skins[pid] = u16(bs)
+		elseif what == 6 then
+			local pid, id = u16(bs), u16(bs)
+			if id ~= 0 then weapons[pid], weaponsOff[pid] = id, nil
+			elseif weapons[pid] then weapons[pid], weaponsOff[pid] = nil, 120 end
 		end
 		return false
 	end
@@ -595,11 +653,18 @@ function main()
 			local ids = {}
 			for id in pairs(list) do ids[#ids + 1] = id end
 			table.sort(ids)
-			for _, id in ipairs(ids) do if list[id].kind ~= SKIN then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
+			for _, id in ipairs(ids) do if list[id].kind ~= SKIN and list[id].kind ~= WEAPON then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
 		end
 		if gotList then
 			for pid, id in pairs(skins) do
 				if id ~= 0 and not list[id] then skins[pid] = nil elseif setSkin(pid, id) and skins[pid] == id then skins[pid] = nil end
+			end
+		end
+		if gotList and weaponsOk() then
+			for pid, id in pairs(weapons) do setWeapon(pid, id) end
+			for pid, n in pairs(weaponsOff) do
+				setWeapon(pid, 0)
+				weaponsOff[pid] = n > 1 and n - 1 or nil
 			end
 		end
 		engine()
