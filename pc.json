@@ -1,5 +1,5 @@
 {
-  "version": "84182cf4970f",
+  "version": "4ab814a8abba",
   "winter": true,
   "files": [
     {
@@ -356,6 +356,11 @@
       "path": "models/txd/ml_heist.txd",
       "size": 2695976,
       "sha256": "a57b2297653620709786161ce4223e83b67d0b4a232c1c2597ed0bf6854ee9cb"
+    },
+    {
+      "path": "models/txd/ml_store.txd",
+      "size": 3819816,
+      "sha256": "9dbc9406450604bd12e3b6ef1709508bcb78c77bf3a6837e146faf7501c6852f"
     },
     {
       "path": "MegaModels/ml_gxbench.dff",
