@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('6')
+script_version('7')
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -178,6 +178,82 @@ local function fromImg(name)
 	if e and e[2] > 0 and f:seek('set', e[1] * 2048) then data = f:read(e[2] * 2048) end
 	f:close()
 	if data and #data == e[2] * 2048 then return data end
+end
+
+-- ---- GTA skins back --------------------------------------------------------------------------------------------
+-- These numbers had Mega Life skins inside gta3.img; the gang skins have their own numbers now (22030 ...). The launcher
+-- wrote its models at the END of the archive: the original one is still inside, at its old place. It is found with the copy
+-- the launcher made before its first change (_MegaLife\backup\img\gta3.img), and only the game's table in memory is pointed
+-- at it. No file is changed, and nothing is done when anything is not exactly as expected.
+local GTA_SKINS = { ryder = 271, sweet = 270, smoke = 269, smokev = 149, dwayne = 268, ryder3 = 86, cesar = 292, ogloc = 293,
+                    zero = 289, paul = 291, forelli = 272, torino = 295, rose = 290, jizzy = 296 }
+local SECTOR = 2048
+local function originalPlace(f, holes, data)         -- first sector of the original, only when every byte is the same
+	local n = #data / SECTOR
+	for _, h in ipairs(holes) do
+		for at = h[1], h[2] - n do
+			if f:seek('set', at * SECTOR) and f:read(64) == data:sub(1, 64) and f:seek('set', at * SECTOR) and f:read(#data) == data then return at, n end
+		end
+	end
+end
+
+local function gtaSkinsBack()
+	local game = getGameDirectory()
+	local todo = {}
+	for name, model in pairs(GTA_SKINS) do
+		for _, ext in ipairs { '.dff', '.txd' } do
+			local b = io.open(game .. '\\_MegaLife\\backup\\img\\gta3.img\\' .. name .. ext, 'rb')
+			if b then
+				local data = b:read('*a')
+				b:close()
+				if data and #data > 0 and #data % SECTOR == 0 then todo[#todo + 1] = { name = name, file = name .. ext, model = model, data = data } end
+			end
+		end
+	end
+	if #todo == 0 then return log('GTA skins: no copies of the launcher, nothing to do') end
+	fromImg('sweet.dff')                               -- reads the directory
+	local f = img and io.open(game .. '\\models\\gta3.img', 'rb')
+	if not f then return log('GTA skins: gta3.img cannot be read') end
+	local used, holes, last = {}, {}, 1
+	for _, e in pairs(img) do used[#used + 1] = e end
+	table.sort(used, function(a, b) return a[1] < b[1] end)
+	for _, e in ipairs(used) do                        -- the places nobody uses any more
+		if e[1] > last then holes[#holes + 1] = { last, e[1] } end
+		last = math.max(last, e[1] + e[2])
+	end
+	local done, same, bad = 0, 0, 0
+	local pairsOk = {}                                 -- the body and its textures together, or none of them
+	for _, t in ipairs(todo) do
+		local e = img[t.file]
+		local at, n
+		if e and e[2] * SECTOR == #t.data and f:seek('set', e[1] * SECTOR) and f:read(#t.data) == t.data then t.same = true
+		elseif e then at, n = originalPlace(f, holes, t.data) end
+		local x = t.model
+		if t.file:sub(-4) == '.txd' then
+			local slot = infos[t.model] ~= 0 and u16p(infos[t.model] + 0x0A)[0] or 0xFFFF
+			x = slot ~= 0xFFFF and 20000 + slot or nil
+		end
+		local s = x and STREAM + x * 20
+		-- the game's table must say the same as the archive, and the model must not be in use yet
+		t.ok = t.same or at and s and infos[t.model] ~= 0 and u32p(s + 8)[0] % 0x1000000 == e[1] % 0x1000000 and u32p(s + 12)[0] == e[2] and u8p(s + 16)[0] == 0
+		t.s, t.at, t.n = s, at, n
+		if not t.ok then
+			log('GTA skins: %s stays (%s, table %d / %d, archive %d / %d, state %d)', t.file, at and 'original found' or 'original not found',
+				s and u32p(s + 8)[0] or -1, s and u32p(s + 12)[0] or -1, e and e[1] or -1, e and e[2] or -1, s and u8p(s + 16)[0] or -1)
+		end
+		pairsOk[t.name] = (pairsOk[t.name] or 0) + (t.ok and 1 or 0)
+	end
+	f:close()
+	for _, t in ipairs(todo) do
+		if pairsOk[t.name] ~= 2 then bad = bad + 1
+		elseif t.same then same = same + 1
+		else
+			u32p(t.s + 8)[0], u32p(t.s + 12)[0] = u32p(t.s + 8)[0] - u32p(t.s + 8)[0] % 0x1000000 + t.at, t.n
+			img[t.file] = { t.at, t.n }
+			done = done + 1
+		end
+	end
+	log('GTA skins: %d files back, %d already right, %d left', done, same, bad)
 end
 
 -- .dff / .txd of a model: a path (string file) or the bytes from the .img
@@ -493,6 +569,8 @@ function main()
 	while not isSampAvailable() do wait(100) end
 	log('---- start ----')
 	if not supported() then return log('another gta_sa.exe: off') end
+	local good, err = pcall(gtaSkinsBack)
+	if not good then log('GTA skins: %s', tostring(err)) end
 	sampRegisterChatCommand('mlclient', function()
 		local n = 0
 		for id, x in pairs(models) do n = n + 1 sampAddChatMessage(('[MegaModels] %d: %s, ready'):format(id, list[id].file), 0x00D9FF) end

@@ -1,5 +1,5 @@
 {
-  "version": "6a30a56d295a",
+  "version": "b441e8fe90d7",
   "winter": true,
   "files": [
     {
@@ -1405,8 +1405,8 @@
     },
     {
       "path": "moonloader/MegaLife_Models.lua",
-      "size": 26924,
-      "sha256": "c434c217036c7fefb1762e2ffbe750a34f62e26488f8b9a544d2de8f820c043f"
+      "size": 30922,
+      "sha256": "18afce5a7e4c506a4b8375e51881fa12f73ee925e0037b650ec93ecff15050ac"
     }
   ],
   "early_launcher": {
