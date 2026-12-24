@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('7')
+script_version('8')
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -260,6 +260,12 @@ end
 local function findFile(name)
 	local path = getGameDirectory() .. '\\' .. DIR .. name
 	if doesFileExist(path) then return { path = path } end
+	-- gta_<x>: the model of GTA itself, from the copy the launcher made before it put ours in gta3.img
+	if name:sub(1, 4) == 'gta_' then
+		name = name:sub(5)
+		path = getGameDirectory() .. '\\_MegaLife\\backup\\img\\gta3.img\\' .. name
+		if doesFileExist(path) then return { path = path } end
+	elseif name:sub(1, 9) == 'ml_lambo.' then name = 'infernus' .. name:sub(9) end                              -- on PC the Lamborghini is in gta3.img as infernus
 	local data = fromImg(name)
 	return data and { data = data }
 end
