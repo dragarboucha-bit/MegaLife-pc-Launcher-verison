@@ -1,5 +1,5 @@
 {
-  "version": "199e8b90616c",
+  "version": "dc63bb980f10",
   "winter": true,
   "files": [
     {
@@ -1051,6 +1051,11 @@
       "path": "models/txd/ml_report.txd",
       "size": 2295848,
       "sha256": "2f10228f291a636eb777ef7245346f71c865f4d3a92dc47429e0f1329ca6de9f"
+    },
+    {
+      "path": "models/txd/ml_stars.txd",
+      "size": 66856,
+      "sha256": "9f618f9a83373b0dbbca304e2cd6b682db627da745ad2298e1997cf7c8a25542"
     }
   ],
   "plugins": [
@@ -1635,8 +1640,8 @@
     },
     {
       "path": "moonloader/MegaLife_Models.lua",
-      "size": 34607,
-      "sha256": "4b649907fd3402bb31a2d918c5aa9549ea9840d5d054be65d30454fec04170d4"
+      "size": 35046,
+      "sha256": "515fd5de40d89245d0b21395beb6578718f005b8e66606f967e03efc2e2e93da"
     }
   ],
   "early_launcher": {

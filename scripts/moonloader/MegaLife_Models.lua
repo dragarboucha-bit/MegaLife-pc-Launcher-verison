@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('9')
+script_version('10')
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -521,7 +521,13 @@ end
 -- Only the 3D model in the hand changes: the game goes on with the GTA weapon (animations, hits) and removes ours like its own,
 -- because ours carries the model info of the GTA weapon. Every frame: the game makes a new model at every weapon change.
 -- addresses: CPed::AddWeaponModel 0x5E5ED0 (ped + 0x4F4 = 3D model, + 0x4F8 = muzzle flash), RemoveWeaponModel 0x5E3990
-local function weaponsOk() return u32p(0x5E5F24)[0] == 0x4F4 and u32p(0x732AC9)[0] == 0x8D6090 and u8p(0x749F70)[0] == 0x83 end
+local weaponsSaid
+local function weaponsOk()
+	local a, b = u32p(0x5E5F24)[0], u32p(0x732AC9)[0]
+	local good = a == 0x4F4 and b == 0x8D6090
+	if not weaponsSaid then weaponsSaid = true log('custom weapons: %s (%X %X, clone %X)', good and 'ready' or 'OFF, another mod changed the game code', a, b, u8p(0x749F70)[0]) end
+	return good
+end
 local function geometryOf(clump)
 	local a = clump ~= 0 and game.GetFirstAtomic(clump) or 0
 	return a ~= 0 and u32p(a + 0x18)[0] or 0
@@ -537,8 +543,11 @@ local function setWeapon(pid, id)
 	local p = getCharPointer(ped)
 	local clump = p ~= 0 and u32p(p + 0x4F4)[0] or 0
 	if clump == 0 then return end
-	local plugin = u32p(0x8D6090)[0]                                                                          -- place of the model info inside a clump
-	local info = u32p(clump + plugin)[0]
+	-- GetClumpModelInfo (0x732AC0) reads the model info from the FRAME of the clump (clump + 4), not from the clump itself.
+	-- Versions 9 and older read the clump: never the GTA weapon, so the custom one was never drawn.
+	local plugin, frame = u32p(0x8D6090)[0], u32p(clump + 4)[0]
+	if frame == 0 then return end
+	local info = u32p(frame + plugin)[0]
 	if info == 0 then return end
 	local m, target = id ~= 0 and list[id], 0
 	if m and m.kind == WEAPON and infos[m.base] == info then
@@ -553,7 +562,7 @@ local function setWeapon(pid, id)
 	if target == 0 or geometryOf(target) == now then return end
 	local fresh = game.RpClumpClone(target)
 	if fresh == 0 then return end
-	u32p(fresh + plugin)[0] = info
+	u32p(u32p(fresh + 4)[0] + plugin)[0] = info
 	game.RpClumpDestroy(clump)
 	u32p(p + 0x4F4)[0], u32p(p + 0x4F8)[0] = fresh, 0
 	log('player %d: weapon %d', pid, id)
@@ -612,6 +621,7 @@ function onReceiveRpc(id, bs)
 			skins[pid] = u16(bs)
 		elseif what == 6 then
 			local pid, id = u16(bs), u16(bs)
+			log('player %d: the server says weapon %d', pid, id)
 			if id ~= 0 then weapons[pid], weaponsOff[pid] = id, nil
 			elseif weapons[pid] then weapons[pid], weaponsOff[pid] = nil, 120 end
 		end
