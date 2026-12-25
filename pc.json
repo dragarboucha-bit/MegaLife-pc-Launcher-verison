@@ -1,5 +1,5 @@
 {
-  "version": "59cd97274663",
+  "version": "656650a6fd20",
   "winter": true,
   "files": [
     {
@@ -69,8 +69,8 @@
     },
     {
       "path": "models/txd/ml_mission.txd",
-      "size": 1019176,
-      "sha256": "fe1dee83f0a49e17327f0bda52680e631317521f93a9d7ce110b719dc7c7eeb6"
+      "size": 8520232,
+      "sha256": "1808a901a0987f9019fb61092794b114d30dbd28fbdad5a9cdfa2c4294615443"
     },
     {
       "path": "models/txd/ml_garage.txd",
@@ -179,8 +179,8 @@
     },
     {
       "path": "models/txd/ml_dealer.txd",
-      "size": 11200536,
-      "sha256": "a19ccbd0d1481e6b58048b22d120e242fd0bf9b9f8060c1565114de5533830a7"
+      "size": 11069336,
+      "sha256": "0fd578bfc59ea35f4a5abce9deca7168bce0cc11c2d3d30e7918e823b24aee36"
     },
     {
       "path": "models/txd/ml_jobs.txd",
