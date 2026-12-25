@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('10')
+script_version('11')
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -52,6 +52,8 @@ local game = {
 	RwTextureDestroy = fn('int(__cdecl*)(void*)', 0x7F3820),
 	GetFirstAtomic  = fn('uint32_t(__cdecl*)(uint32_t)', 0x734820),
 	RpClumpClone    = fn('uint32_t(__cdecl*)(uint32_t)', 0x749F70),
+	Malloc          = fn('uint32_t(__cdecl*)(uint32_t)', 0x72F420),                                          -- CMemoryMgr::Malloc
+	GetSeats        = fn('uint32_t(__cdecl*)(int)', 0x4C89B0),                                               -- passengers of a GTA vehicle
 	RpClumpDestroy  = fn('int(__cdecl*)(uint32_t)', 0x74A310),
 }
 local infos   = ffi.cast('uint32_t*', 0xA9B0C8)      -- CModelInfo::ms_modelInfoPtrs[20000]
@@ -453,14 +455,40 @@ local function setModel(vid, id)
 	if id == 0 then requestModel(want) loadAllModelsNow() end
 	if u32p(infos[want] + 0x1C)[0] == 0 then return false end
 
-	log('vehicle %d: %d -> %d (%d)', vid, now, want, id)
+	-- the 4 suspension lines of a bike are made when the bike is made, before it gets our model: a model without them stops the game
+	if vt == VT_BIKE then
+		local col = u32p(infos[want] + 0x14)[0]
+		local data = col ~= 0 and u32p(col + 0x2C)[0] or 0
+		if data == 0 then return true end
+		if u32p(data + 0x10)[0] == 0 then
+			local lines = game.Malloc(0x80)
+			if lines == 0 then return true end
+			ffi.fill(ffi.cast('void*', lines), 0x80)
+			u32p(lines + 0x08)[0], u32p(lines + 0x28)[0] = 0x47C34FFF, 0x47C34FFF
+			u8p(data + 6)[0], u32p(data + 0x10)[0] = 4, lines
+		end
+	end
+	-- SetModelIndex counts the seats again from the doors of the .dff and the GTA number: ours keep the seats of the GTA vehicle
+	local gta = list[id] and list[id].base or want
+	local seats = now == gta and u8p(v + 0x488)[0] or game.GetSeats(gta) % 256
+	log('vehicle %d: %d -> %d (%d), %d passengers', vid, now, want, id, seats)
 	local p, tab = ffi.cast('void*', v), u32p(vt)
 	local plate = u32p(v + 0x588)[0]
 	u32p(v + 0x1C)[0] = bit.bor(u32p(v + 0x1C)[0], 0x80)                                                       -- visible: an invisible one gets no 3D model
 	game.WorldRemove(p)
 	fn('void(__thiscall*)(void*)', tab[8])(p)                                                                  -- DeleteRwObject
 	fn('void(__thiscall*)(void*, uint32_t)', tab[5])(p, want)                                                  -- SetModelIndex
-	local ride = setHandling(v, vt, id, list[id] and list[id].base or want)
+	if id ~= 0 then
+		u8p(v + 0x488)[0] = seats
+		local own, from = u32p(infos[want] + 0x5C)[0], u32p(infos[gta] + 0x5C)[0]                             -- places: 4 = front seat, 5 = back seat
+		if own ~= 0 and from ~= 0 then
+			for i = 4, 5 do
+				local a, b = own + i * 12, from + i * 12
+				if u32p(a)[0] == 0 and u32p(a + 4)[0] == 0 and u32p(a + 8)[0] == 0 then ffi.copy(ffi.cast('void*', a), ffi.cast('void*', b), 12) end
+			end
+		end
+	end
+	local ride = setHandling(v, vt, id, gta)
 	fn('void(__thiscall*)(void*)', tab[48])(p)                                                                 -- SetupSuspensionLines
 	local new = u32p(v + 0x588)[0]
 	if plate ~= 0 and new ~= plate then
