@@ -1,5 +1,5 @@
 {
-  "version": "b35959693a23",
+  "version": "59cd97274663",
   "winter": true,
   "files": [
     {
@@ -1054,8 +1054,8 @@
     },
     {
       "path": "models/txd/ml_stars.txd",
-      "size": 66856,
-      "sha256": "9f618f9a83373b0dbbca304e2cd6b682db627da745ad2298e1997cf7c8a25542"
+      "size": 116392,
+      "sha256": "8612ce010469cd409a180696328096238bbf665af9c6924c426b6f6ee7bb2f0d"
     }
   ],
   "plugins": [
