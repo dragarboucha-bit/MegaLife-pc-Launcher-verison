@@ -1,5 +1,5 @@
 {
-  "version": "656650a6fd20",
+  "version": "89c3cc6561a0",
   "winter": true,
   "files": [
     {
@@ -29,8 +29,8 @@
     },
     {
       "path": "models/txd/ml_phone.txd",
-      "size": 1187368,
-      "sha256": "c95109bd6f8dab7f69c48c6bce7287004df79ce286c5c0877158d2f1bf884547"
+      "size": 7081608,
+      "sha256": "1803b54a3aaa6805af66ce1ffb68c80e56a2bb0a04df347f83d2ea69348b7f5f"
     },
     {
       "path": "models/txd/ml_radio.txd",
@@ -189,8 +189,8 @@
     },
     {
       "path": "models/txd/ml_dweb.txd",
-      "size": 1250856,
-      "sha256": "bdb28df83521587e5f7284e504de9896af5ba27cfb21bf837c21e1fe4afc0dec"
+      "size": 2714792,
+      "sha256": "f9a2da4b7d3463ad8c7c301f34dfbc2751c7b33516a01467941a6d5100c0811a"
     },
     {
       "path": "models/txd/ml_graf.txd",
@@ -1056,6 +1056,11 @@
       "path": "models/txd/ml_stars.txd",
       "size": 116392,
       "sha256": "8612ce010469cd409a180696328096238bbf665af9c6924c426b6f6ee7bb2f0d"
+    },
+    {
+      "path": "models/txd/ml_live.txd",
+      "size": 5403816,
+      "sha256": "ba31415854067130399ef4dfc911e88f2e760a1aeaef3c7bc1df94257565c813"
     }
   ],
   "plugins": [
@@ -1640,8 +1645,8 @@
     },
     {
       "path": "moonloader/MegaLife_Models.lua",
-      "size": 36570,
-      "sha256": "240e7d5db7a08e6f74677225e9b4b0acc4c061cce6feeff1263a558b4963736e"
+      "size": 43287,
+      "sha256": "23f1e370c0c723f7d3016dc9a60bb1e2fcc77f1a152c66c621e717acd97e19b3"
     }
   ],
   "early_launcher": {

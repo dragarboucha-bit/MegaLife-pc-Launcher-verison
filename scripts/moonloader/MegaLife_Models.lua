@@ -1,6 +1,7 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-script_version('11')
+local SCRIPT = '12'
+script_version(SCRIPT)
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
 -- The server (components/megalife.so) says which vehicle / player is which custom model. This script adds the model to the game
@@ -13,19 +14,37 @@ script_version('11')
 local ffi = require 'ffi'
 if jit then jit.off(true, true) end                  -- only calls into the game: nothing to gain, less to go wrong
 
-local MLP, VERSION = 249, 4                   -- 3: draws custom objects too (the server sends their number only from 3), 4: custom weapons (message 6)
+local MLP, VERSION = 249, 5                   -- 3: draws custom objects too (the server sends their number only from 3), 4: custom weapons (message 6), 5: tells the server what works here (report)
 local DIR = 'MegaModels\\'
 local CAR, SKIN, OBJ, WEAPON = 1, 2, 3, 4
 local list, models, pending = {}, {}, {}             -- id -> { kind, base, file }, id -> new model number, vehicle -> { id, tries }
-local skins, tried = {}, {}                          -- player -> custom skin (0 = back to the GTA one), id -> true: loading was tried
+local skins, tried = {}, {}                          -- player -> custom skin (0 = back to the GTA one), id -> { n = tries, at = time of the next one }
+local bad, broken, off = {}, {}, nil                 -- id -> why it cannot be shown, part of the script -> errors, why nothing works here
 local weapons, weaponsOff, weaponGeometry = {}, {}, {}   -- player -> custom weapon, player -> frames left to give the GTA model back, geometry -> id
 local drives, handlings = {}, {}                     -- id -> { ride, top, accel }, id -> own handling
 local hello, toLoad, helloAt, gotList = false, false, 0, false
 local logFile
+local LOG_MAX = 400000                               -- bytes: a bigger log starts again
 
 local function log(...)
-	if not logFile then logFile = io.open(getWorkingDirectory() .. '\\MegaLife_Models.log', 'a') end
+	if not logFile then
+		local path = getWorkingDirectory() .. '\\MegaLife_Models.log'
+		logFile = io.open(path, 'a')
+		if logFile and (logFile:seek('end') or 0) > LOG_MAX then logFile:close() logFile = io.open(path, 'w') end
+	end
 	if logFile then logFile:write(os.date('[%H:%M:%S] '), string.format(...), '\n') logFile:flush() end      -- flushed: the last line is what ran before a crash
+end
+
+-- An error in one part (one vehicle, one player) must not stop the whole script: it did, and everything went back to the GTA models until
+-- the next start of the game. true = done with this one.
+local function try(part, f, ...)
+	local n = broken[part] or 0
+	if n >= 100 then return true end                    -- this part stays off, the others go on
+	local good, a = pcall(f, ...)
+	if good then return a end
+	broken[part] = n + 1
+	if n < 3 then log('ERROR in %s: %s', part, tostring(a)) end
+	return true
 end
 
 -- ---- game (addresses checked in gta_sa.exe 1.0 US) -----------------------------------------------------------
@@ -282,38 +301,57 @@ local function openStream(file)                      -- 2 = file name, 3 = memor
 	return game.RwStreamOpen(3, 1, file.mem)
 end
 
+local function haveFile(name)                         -- as findFile, without reading it
+	if doesFileExist(getGameDirectory() .. '\\' .. DIR .. name) then return true end
+	if name:sub(1, 4) == 'gta_' then
+		name = name:sub(5)
+		if doesFileExist(getGameDirectory() .. '\\_MegaLife\\backup\\img\\gta3.img\\' .. name) then return true end
+	elseif name:sub(1, 9) == 'ml_lambo.' then name = 'infernus' .. name:sub(9) end
+	if not img then fromImg('sweet.dff') end
+	return img ~= nil and img[name:lower()] ~= nil
+end
+
 -- ---- a new model ---------------------------------------------------------------------------------------------
+local function fail(id, ...)
+	local why = string.format(...)
+	if bad[id] ~= why then log('%d: %s', id, why) end
+	bad[id] = why
+end
+local function texturesOf(slot)                      -- RwTexDictionary of a slot of CTxdStore, 0 = nothing loaded in it
+	return u32p(u32p(u32p(0xC8800C)[0])[0] + slot * 12)[0]
+end
+
 local function loadModel(id, m)
 	local dff, txd = findFile(m.file .. '.dff'), findFile(m.file .. '.txd')
-	if not dff or not txd then return log('%d: no files for %s', id, m.file) end
+	if not dff or not txd then return fail(id, 'no files for %s', m.file) end
 	local base = infos[m.base]
-	if base == 0 then return log('%d: GTA model %d is not in this game', id, m.base) end
+	if base == 0 then return fail(id, 'GTA model %d is not in this game', m.base) end
 	local atomic = false
 	if m.kind == OBJ then
-		if not atomicOk() then return log('%d: objects off (another gta_sa.exe)', id) end
+		if not atomicOk() then return fail(id, 'objects off (another gta_sa.exe)') end
 		local vt = u32p(u32p(base)[0])
 		atomic = tonumber(ffi.cast('uint32_t', fn('void*(__thiscall*)(void*)', vt[1])(ffi.cast('void*', base)))) == base   -- AsAtomicModelInfoPtr
 	end
 	local x = freeModel()
-	if not x then return log('%d: no free model number', id) end
+	if not x then return fail(id, 'no free model number') end
 	log('%d: loading %s as model %d (settings of %d, %s)', id, m.file, x, m.base, dff.path and 'MegaModels' or 'gta3.img')
 
 	local name = 'mlm_' .. m.file                      -- two models with the same file share the textures
 	local slot = game.FindTxdSlot(name)
-	if slot == -1 then
-		slot = game.AddTxdSlot(name)
+	if slot == -1 then slot = game.AddTxdSlot(name) end
+	if slot == -1 then return fail(id, 'no free place for textures') end
+	if texturesOf(slot) == 0 then                      -- new, or it could not be read the last time
 		local stream, ok = openStream(txd), 0
-		if stream ~= nil then
-			ok = game.LoadTxd(slot, stream)
-			game.RwStreamClose(stream, txd.mem)
-		end
-		if ok == 0 then return log('%d: %s.txd is damaged', id, m.file) end
+		if stream == nil then return fail(id, '%s.txd cannot be opened (another program holds it, or it was deleted)', m.file) end
+		ok = game.LoadTxd(slot, stream)
+		game.RwStreamClose(stream, txd.mem)
+		if ok == 0 then return fail(id, '%s.txd is damaged', m.file) end
 		game.AddTxdRef(slot)                           -- ours: never unloaded
 	end
 	log('%d: textures ok (slot %d)', id, slot)
 
 	local mi = alloc(4096)
-	if mi == 0 then return log('%d: no memory', id) end
+	if mi == 0 then return fail(id, 'no memory') end
 	ffi.copy(ffi.cast('void*', mi), ffi.cast('void*', base), INFO_SIZE[m.kind])
 	u16p(mi + 0x08)[0] = 0                             -- used by nobody
 	u16p(mi + 0x0A)[0] = slot
@@ -346,7 +384,8 @@ local function loadModel(id, m)
 	local col = u32p(mi + 0x14)[0]
 	if ok == 0 or u32p(mi + 0x1C)[0] == 0 or m.kind == CAR and (u32p(mi + 0x5C)[0] == 0 or col == 0 or u32p(col + 0x2C)[0] == 0) then
 		if u32p(mi + 0x1C)[0] == 0 then infos[x] = 0 end
-		return log('%d: %s.dff cannot be used (damaged, or no collision inside)', id, m.file)
+		if stream == nil then return fail(id, '%s.dff cannot be opened (another program holds it, or it was deleted)', m.file) end
+		return fail(id, '%s.dff cannot be used (damaged, or no collision inside)', m.file)
 	end
 	-- loaded and kept: the game must not unload it (its data is not in an .img)
 	u8p(STREAM + x * 20 + 6)[0] = 0x0A
@@ -359,14 +398,25 @@ local function loadModel(id, m)
 		local a = game.GetFirstAtomic(u32p(mi + 0x1C)[0])
 		if a ~= 0 then weaponGeometry[u32p(a + 0x18)[0]] = id end
 	end
+	bad[id] = nil
 	log('%d: ready', id)
 	return true
 end
 
--- the new model number of a custom model, loaded when it is needed. nil = no files
+-- the new model number of a custom model, loaded when it is needed. nil = it cannot be shown (second value true: not yet, it is tried
+-- again). Up to version 11 it was tried once: a file held by the antivirus at that moment meant the GTA model until the next start.
+local RETRY = { 2, 5, 15, 60 }                       -- seconds until the next try
 local function modelOf(id)
-	if not models[id] and not tried[id] and list[id] then tried[id] = true loadModel(id, list[id]) end
-	return models[id]
+	if models[id] then return models[id] end
+	local m, t = list[id], tried[id]
+	if not m then return nil end
+	if t and os.clock() < t.at then return nil, t.n <= #RETRY end
+	t = t or { n = 0 }
+	tried[id] = t
+	t.n = t.n + 1
+	t.at = RETRY[t.n] and os.clock() + RETRY[t.n] or math.huge
+	if loadModel(id, m) then return models[id] end
+	return nil, t.n <= #RETRY
 end
 
 -- ---- engine: the car itself, no push from the server --------------------------------------------------------
@@ -447,7 +497,7 @@ local function setModel(vid, id)
 	local v = getCarPointer(car)
 	if v == 0 then return false end
 	local now, want = u16p(v + 0x22)[0], id
-	if id ~= 0 then want = modelOf(id) if not want then return true end else want = baseOf(now) end
+	if id ~= 0 then local later want, later = modelOf(id) if not want then return not later end else want = baseOf(now) end
 	if not want or want == now then return true end
 	if id ~= 0 and baseOf(now) ~= list[id].base then log('vehicle %d is a %d, not the base of %d', vid, now, id) return true end
 	local vt = u32p(v)[0]
@@ -531,8 +581,9 @@ local function setSkin(pid, id)
 		requestModel(want) loadAllModelsNow()
 	else
 		if now ~= list[id].base and now ~= models[id] then return false end                                    -- the server gives him his GTA skin first
-		want = modelOf(id)
-		if not want then return true end
+		local later
+		want, later = modelOf(id)
+		if not want then return not later end
 	end
 	if want == now then return id == 0 end
 	if u32p(infos[want] + 0x1C)[0] == 0 then return false end
@@ -549,11 +600,12 @@ end
 -- Only the 3D model in the hand changes: the game goes on with the GTA weapon (animations, hits) and removes ours like its own,
 -- because ours carries the model info of the GTA weapon. Every frame: the game makes a new model at every weapon change.
 -- addresses: CPed::AddWeaponModel 0x5E5ED0 (ped + 0x4F4 = 3D model, + 0x4F8 = muzzle flash), RemoveWeaponModel 0x5E3990
-local weaponsSaid
+-- 3 places of the game use ped + 0x4F4: a mod that changed one of them (it hooks a function) does not turn our weapons off any more.
+local weaponsGood                                    -- nil = not looked at yet
 local function weaponsOk()
-	local a, b = u32p(0x5E5F24)[0], u32p(0x732AC9)[0]
-	local good = a == 0x4F4 and b == 0x8D6090
-	if not weaponsSaid then weaponsSaid = true log('custom weapons: %s (%X %X, clone %X)', good and 'ready' or 'OFF, another mod changed the game code', a, b, u8p(0x749F70)[0]) end
+	local a, b, c, plugin = u32p(0x5E5F24)[0], u32p(0x5E5EFF)[0], u32p(0x5E39CE)[0], u32p(0x8D6090)[0]
+	local good = (a == 0x4F4 or b == 0x4F4 or c == 0x4F4) and plugin > 0 and plugin < 0x1000 and plugin % 4 == 0
+	if good ~= weaponsGood then weaponsGood = good log('custom weapons: %s (%X %X %X, %X, clone %X)', good and 'ready' or 'OFF, another mod changed the game code', a, b, c, plugin, u8p(0x749F70)[0]) end
 	return good
 end
 local function geometryOf(clump)
@@ -601,6 +653,7 @@ local function u8(bs) return raknetBitStreamReadInt8(bs) % 256 end
 local function u16(bs) return raknetBitStreamReadInt16(bs) % 65536 end
 
 function onReceiveRpc(id, bs)
+	if off and id ~= 139 then return end
 	if id == 139 then                                  -- InitGame: a new connection
 		hello, helloAt, gotList, pending, skins = true, os.clock(), false, {}, {}
 		weapons, weaponsOff = {}, {}
@@ -657,6 +710,32 @@ function onReceiveRpc(id, bs)
 	end
 end
 
+-- packet 249: u8 2, u8 version, u8 flags (1 list received, 2 weapons ready, 4 right gta_sa.exe, 8 an error in the script), u16 models ready,
+-- u16 models that cannot be shown, u16 the first of them. The server shows it to the admins (/mlcheck) and tells the player what to do.
+local reported, reportAt = nil, 0
+local function report()
+	local ready, failed, first = 0, 0, 0
+	for _ in pairs(models) do ready = ready + 1 end
+	for id in pairs(bad) do
+		failed = failed + 1
+		if first == 0 or id < first then first = id end
+	end
+	local flags = (gotList and 1 or 0) + (weaponsGood and 2 or 0) + (off and 0 or 4) + (next(broken) and 8 or 0)
+	local now = flags .. ' ' .. failed .. ' ' .. first
+	if now == reported or os.clock() < reportAt then return end
+	reported, reportAt = now, os.clock() + 10
+	local bs = raknetNewBitStream()
+	raknetBitStreamWriteInt8(bs, MLP)
+	raknetBitStreamWriteInt8(bs, 2)
+	raknetBitStreamWriteInt8(bs, VERSION)
+	raknetBitStreamWriteInt8(bs, flags)
+	raknetBitStreamWriteInt16(bs, ready)
+	raknetBitStreamWriteInt16(bs, failed)
+	raknetBitStreamWriteInt16(bs, first)
+	raknetSendBitStream(bs)
+	raknetDeleteBitStream(bs)
+end
+
 local function sayHello()
 	local bs = raknetNewBitStream()
 	raknetBitStreamWriteInt8(bs, MLP)
@@ -666,49 +745,96 @@ local function sayHello()
 	raknetDeleteBitStream(bs)
 end
 
+-- SAMPFUNCS.asi needs CLEO.asi: without one of them no script can talk to SA-MP and the player sees only GTA models. Said on his screen,
+-- because the chat needs SAMPFUNCS too.
+local function noSampfuncs()
+	local missing = {}
+	for _, f in ipairs { 'SAMPFUNCS.asi', 'CLEO.asi' } do
+		if not doesFileExist(getGameDirectory() .. '\\' .. f) then missing[#missing + 1] = f end
+	end
+	local what = #missing > 0 and table.concat(missing, ' + ') .. ' missing' or 'SAMPFUNCS.asi not loaded'
+	log('OFF: %s. No custom cars, skins and weapons', what)
+	for _ = 1, 5 do
+		printStringNow('~r~MEGA LIFE: ~w~' .. what .. '. Close the game and press PLAY in the launcher', 10000)
+		wait(60000)
+	end
+end
+
+local function showState()
+	local n, m, all, wrong = 0, 0, 0, {}
+	for _ in pairs(models) do n = n + 1 end
+	for _ in pairs(list) do all = all + 1 end
+	for id in pairs(bad) do wrong[#wrong + 1] = id end
+	table.sort(wrong)
+	local function say(...) sampAddChatMessage('[MegaModels] ' .. string.format(...), 0x00D9FF) end
+	say('version ' .. SCRIPT .. ', %d models of the server (%s), %d loaded, weapons %s', all, gotList and 'list ok' or 'NO LIST', n, weaponsGood and 'ready' or weaponsGood == nil and 'not checked' or 'OFF')
+	if off then say('OFF: %s', off) end
+	for i = 1, math.min(#wrong, 6) do say('%d: %s', wrong[i], bad[wrong[i]]) end
+	if #wrong > 6 then say('and %d more, see moonloader\\MegaLife_Models.log', #wrong - 6) end
+	for part, k in pairs(broken) do say('%d errors in %s, see moonloader\\MegaLife_Models.log', k, part) end
+end
+
 function main()
-	if not isSampLoaded() or not isSampfuncsLoaded() then return end
+	if not isSampLoaded() then return end
+	for _ = 1, 40 do                                   -- 20 s: it can still be starting
+		if isSampfuncsLoaded() then break end
+		wait(500)
+	end
+	if not isSampfuncsLoaded() then return noSampfuncs() end
 	while not isSampAvailable() do wait(100) end
-	log('---- start ----')
-	if not supported() then return log('another gta_sa.exe: off') end
-	local good, err = pcall(gtaSkinsBack)
-	if not good then log('GTA skins: %s', tostring(err)) end
-	sampRegisterChatCommand('mlclient', function()
-		local n = 0
-		for id, x in pairs(models) do n = n + 1 sampAddChatMessage(('[MegaModels] %d: %s, ready'):format(id, list[id].file), 0x00D9FF) end
-		sampAddChatMessage(('[MegaModels] %d models, list of the server: %s'):format(n, gotList and 'yes' or 'NO'), 0x00D9FF)
-	end)
-	local waitFor
+	log('---- start ---- version %s, %s', SCRIPT, getGameDirectory())
+	sampRegisterChatCommand('mlclient', showState)
+	if not supported() then
+		off = 'another gta_sa.exe (GTA SA 1.0 US needed)'
+		log('OFF: %s', off)
+		while true do                                    -- no hello, so the server sends nothing; only the reason
+			wait(1000)
+			if hello and os.clock() - helloAt > 5 then hello, reported = false, nil end
+			if helloAt > 0 and not hello then report() end
+		end
+	end
+	try('GTA skins', gtaSkinsBack)
+	local waitFor, retryAt = nil, 0
 	while true do
 		wait(0)
-		if hello and os.clock() - helloAt > 0.5 then hello, waitFor = false, os.clock() + 10 sayHello() log('hello sent') end
+		if hello and os.clock() - helloAt > 0.5 then hello, waitFor, reported = false, os.clock() + 10, nil sayHello() log('hello sent') end
 		if waitFor and gotList then waitFor = nil log('list of the server received') end
 		if waitFor and os.clock() > waitFor then waitFor = nil log('NO answer of the server (not a test server, or the message is not seen here)') end
 		if toLoad then
 			toLoad = false
-			if not shown then patchLabel() end                                                                     -- the game code is only changed on a server with custom models
-			if not bases then patchSiren() end
+			if not shown then try('/dl', patchLabel) end                                                           -- the game code is only changed on a server with custom models
+			if not bases then try('siren', patchSiren) end
 			local ids = {}
-			for id in pairs(list) do ids[#ids + 1] = id end
+			for id, m in pairs(list) do
+				ids[#ids + 1] = id
+				if not models[id] and not (haveFile(m.file .. '.dff') and haveFile(m.file .. '.txd')) then fail(id, 'no files for %s', m.file) end
+			end
 			table.sort(ids)
-			for _, id in ipairs(ids) do if list[id].kind ~= SKIN and list[id].kind ~= WEAPON then modelOf(id) wait(0) wait(0) end end             -- skins: when somebody wears one
+			for _, id in ipairs(ids) do if list[id].kind ~= SKIN and list[id].kind ~= WEAPON then try('loading', modelOf, id) wait(0) wait(0) end end             -- skins: when somebody wears one
+			retryAt = os.clock() + 2
 		end
 		if gotList then
 			for pid, id in pairs(skins) do
-				if id ~= 0 and not list[id] then skins[pid] = nil elseif setSkin(pid, id) and skins[pid] == id then skins[pid] = nil end
+				if id ~= 0 and not list[id] then skins[pid] = nil elseif try('skins', setSkin, pid, id) and skins[pid] == id then skins[pid] = nil end
+			end
+			if weaponsOk() then
+				for pid, id in pairs(weapons) do try('weapons', setWeapon, pid, id) end
+				for pid, n in pairs(weaponsOff) do
+					try('weapons', setWeapon, pid, 0)
+					weaponsOff[pid] = n > 1 and n - 1 or nil
+				end
+			end
+			if os.clock() > retryAt then                                                                           -- what could not be loaded, and the report
+				retryAt = os.clock() + 1
+				for id, t in pairs(tried) do if not models[id] and t.at <= os.clock() then try('loading', modelOf, id) break end end
+				report()
 			end
 		end
-		if gotList and weaponsOk() then
-			for pid, id in pairs(weapons) do setWeapon(pid, id) end
-			for pid, n in pairs(weaponsOff) do
-				setWeapon(pid, 0)
-				weaponsOff[pid] = n > 1 and n - 1 or nil
-			end
-		end
-		engine()
+		try('engine', engine)
 		for vid, p in pairs(pending) do
 			p.tries = p.tries + 1
-			if (gotList and setModel(vid, p.id)) or p.tries > 600 then if pending[vid] == p then pending[vid] = nil end end
+			local waiting = tried[p.id] and not models[p.id]                                                       -- its file is tried again: up to 82 s
+			if gotList and try('vehicles', setModel, vid, p.id) or p.tries > (waiting and 6000 or 600) then if pending[vid] == p then pending[vid] = nil end end
 		end
 	end
 end
