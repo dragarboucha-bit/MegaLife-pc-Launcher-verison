@@ -1,5 +1,5 @@
 {
-  "version": "89c3cc6561a0",
+  "version": "878723ec8232",
   "winter": true,
   "files": [
     {
@@ -1061,6 +1061,211 @@
       "path": "models/txd/ml_live.txd",
       "size": 5403816,
       "sha256": "ba31415854067130399ef4dfc911e88f2e760a1aeaef3c7bc1df94257565c813"
+    },
+    {
+      "path": "MegaModels/oib.txd",
+      "size": 1690552,
+      "sha256": "f88f84617feaf0373db231740e5d4610f95df77fd694ba648415bc9f0d9e07b3"
+    },
+    {
+      "path": "MegaModels/oib_0.col",
+      "size": 10772,
+      "sha256": "a6a3bd8775468a67a0cca797f2759e7ff4d764042f588a2c1edc847fd6238f3d"
+    },
+    {
+      "path": "MegaModels/oib_0.dff",
+      "size": 856060,
+      "sha256": "ab5ae195df69b7fe2237df5bbf41a923e3f64f1707fc291dd400def1a1191c9a"
+    },
+    {
+      "path": "MegaModels/oib_1.col",
+      "size": 17940,
+      "sha256": "3f6112e10dfd5a064efef8f98f534fa4127c014ce4617de94d022ecf22a2203f"
+    },
+    {
+      "path": "MegaModels/oib_1.dff",
+      "size": 336412,
+      "sha256": "6f59a053cacb11bd5247da8aaa87377bcdcfd0c81b1ad452d4abec91400d2783"
+    },
+    {
+      "path": "MegaModels/oib_2.col",
+      "size": 9284,
+      "sha256": "c836434927eac38d9aef00ba1b3ab77d887ec5b91e4ffb856697117a49e6cbfd"
+    },
+    {
+      "path": "MegaModels/oib_2.dff",
+      "size": 289684,
+      "sha256": "1501d0a0480ce634bbc68c214c2b23983d9dbcbbfb0320fbc0cf2cd3f30a68be"
+    },
+    {
+      "path": "MegaModels/oib_3.col",
+      "size": 9356,
+      "sha256": "641acb1059c37482909172a0f8429dae9e7247b08f246c4fad6749b92792b696"
+    },
+    {
+      "path": "MegaModels/oib_3.dff",
+      "size": 238796,
+      "sha256": "54a00d20a93b636350f8e0ecfd9505c6a7e19aa52738833907061a1eb7027811"
+    },
+    {
+      "path": "MegaModels/oib_4.col",
+      "size": 10116,
+      "sha256": "8a4c248660a7476e94567d0c475fb4babda183475cbc631704072f2ffcbef58c"
+    },
+    {
+      "path": "MegaModels/oib_4.dff",
+      "size": 248188,
+      "sha256": "ad5431dff42a293c2af97fb1052d6ad6d4c5fbb4089a195489eeecf1ee009664"
+    },
+    {
+      "path": "MegaModels/oib_gate.col",
+      "size": 348,
+      "sha256": "5a37257a78a08865838b761e21cd26b7a95752d5faa9f8d1526fa4f240e5acd5"
+    },
+    {
+      "path": "MegaModels/oib_gate.dff",
+      "size": 30196,
+      "sha256": "339ce0c834f5d4bf7b4d14f9e0ad083f79ef8b2066c39b22d73147b7131abf47"
+    },
+    {
+      "path": "MegaModels/oib_vault.col",
+      "size": 348,
+      "sha256": "c4bf37265a4a6c99aa6f297264ddd9d18fdd37d68be26ee27b938273834f62fe"
+    },
+    {
+      "path": "MegaModels/oib_vault.dff",
+      "size": 71028,
+      "sha256": "570640b11d1b02b7f7566ccaab7b4f337890c861431151b3eefa8c22be1736b0"
+    },
+    {
+      "path": "MegaModels/oih.txd",
+      "size": 2161196,
+      "sha256": "6f5970897f0a06959cfed31fd80600f794f93dca493c09280f302730cbea7c30"
+    },
+    {
+      "path": "MegaModels/oih_0.col",
+      "size": 6740,
+      "sha256": "fadbc2326e85cf68ee66a64953539109521c4c87c81a2f01239e54358d408b38"
+    },
+    {
+      "path": "MegaModels/oih_0.dff",
+      "size": 672020,
+      "sha256": "af5b36e594c0d80058fcce31f459457f29284a5f3c466388176bbb8c05d63598"
+    },
+    {
+      "path": "MegaModels/oih_1.col",
+      "size": 28700,
+      "sha256": "ebb48f3a4ed487a4109a93c4513252b3d6f48314f4a2ca47fdca213b17340e3d"
+    },
+    {
+      "path": "MegaModels/oih_1.dff",
+      "size": 517180,
+      "sha256": "49469489fe27f7c5ecb8f91098497e7811a97eb771d782db1ffc26ae49edd77c"
+    },
+    {
+      "path": "MegaModels/oih_2.col",
+      "size": 17500,
+      "sha256": "5ad84a5598a09f2df68e8defdc44b5e6c9224651564dc27a950b0682f5d37529"
+    },
+    {
+      "path": "MegaModels/oih_2.dff",
+      "size": 392036,
+      "sha256": "99472657114817c730ee7cf45f39092b01227b6cb33fb3b6fe7f7fc676adccd8"
+    },
+    {
+      "path": "MegaModels/oih_3.col",
+      "size": 17428,
+      "sha256": "d2ace18432f6364a31784e3571ee9d399010058fd284aed8bbe2e58802b17460"
+    },
+    {
+      "path": "MegaModels/oih_3.dff",
+      "size": 434224,
+      "sha256": "3a32015eb171423f1990247591770ca46e8154dac2f35dc5e7f9cf672b720f01"
+    },
+    {
+      "path": "MegaModels/oih_4.col",
+      "size": 13632,
+      "sha256": "a7130985bb598d8a71e69457d96c0fd89714f110e895d469a26bf94981cd1c64"
+    },
+    {
+      "path": "MegaModels/oih_4.dff",
+      "size": 285916,
+      "sha256": "4ccd37114863224dab5640bb2007a14f13a05de3fa948046e17ea53ef85f54f8"
+    },
+    {
+      "path": "MegaModels/oih_5.col",
+      "size": 25828,
+      "sha256": "2ee08084f15ffcf2ee37be596800a288c7b485b67c9ee33ea5e1de0250521dec"
+    },
+    {
+      "path": "MegaModels/oih_5.dff",
+      "size": 675912,
+      "sha256": "ba21b930bdfb1a4d3d53141ec66ab510bc9b08b7f78749fa570145e5dab4c469"
+    },
+    {
+      "path": "MegaModels/oip.txd",
+      "size": 1799856,
+      "sha256": "04eae6b60d8a388ef169eb10ecbfc9106fbbe13df278b486c9ca5d253e7f65ec"
+    },
+    {
+      "path": "MegaModels/oip_0.col",
+      "size": 5372,
+      "sha256": "913491edf309c18f6c051951053a03ad5789703f78e6b44d37fd3effc69b5d55"
+    },
+    {
+      "path": "MegaModels/oip_0.dff",
+      "size": 584024,
+      "sha256": "b28335e69a4c9dd99cef5b27a7a66aaa6ad15c7dbd9a09615c5554f2331d1509"
+    },
+    {
+      "path": "MegaModels/oip_1.col",
+      "size": 23388,
+      "sha256": "e8ba1951b91376e90f892616b2f19649d90b78fc3b0404ec96de58e505c4cfc0"
+    },
+    {
+      "path": "MegaModels/oip_1.dff",
+      "size": 455304,
+      "sha256": "bdcb3b9532f3649863aa2ae547e24941198f196ad373857ee938b9980faa09c3"
+    },
+    {
+      "path": "MegaModels/oip_2.col",
+      "size": 15508,
+      "sha256": "a6a04078c1fe0c1af4e1903c4e680a11a8a94a3ba9fe498f48f2f6102f0132ba"
+    },
+    {
+      "path": "MegaModels/oip_2.dff",
+      "size": 355820,
+      "sha256": "b7ee1bb48bd2d9d7925f670e317abd640c7f0f3bdc98bc93b2e35f0b9fddb9cf"
+    },
+    {
+      "path": "MegaModels/oip_3.col",
+      "size": 15860,
+      "sha256": "c2e9c183cceda38004afeae056ae9abdc430f20f55aab9f648b4cabdc2135cba"
+    },
+    {
+      "path": "MegaModels/oip_3.dff",
+      "size": 386296,
+      "sha256": "dbc9ae39f0b2d6cc5ea9b16382e7df434bca0b447745b4cf2930a23e7d7f2e43"
+    },
+    {
+      "path": "MegaModels/oip_4.col",
+      "size": 22500,
+      "sha256": "6ff43dc6e1ef55df4ed7dcda7dabf02e379df4c0c0a3ede4e6975de3cde32883"
+    },
+    {
+      "path": "MegaModels/oip_4.dff",
+      "size": 472524,
+      "sha256": "8df6dadc586fa92bdd9cde8879e565a160de18098dbd6227c1d1f7c54b49d874"
+    },
+    {
+      "path": "MegaModels/oip_cell.col",
+      "size": 348,
+      "sha256": "7f42c6cfa4c549f66e997172b58e3efe5801007cf73108bed6189b54d2dc51e2"
+    },
+    {
+      "path": "MegaModels/oip_cell.dff",
+      "size": 18840,
+      "sha256": "417d39b512abe5a98467158750df8d368259c732706d33124e6f7aab03dafb55"
     }
   ],
   "plugins": [
@@ -1645,8 +1850,8 @@
     },
     {
       "path": "moonloader/MegaLife_Models.lua",
-      "size": 43287,
-      "sha256": "23f1e370c0c723f7d3016dc9a60bb1e2fcc77f1a152c66c621e717acd97e19b3"
+      "size": 45812,
+      "sha256": "51227dd63233e94922facaeb0de9d0bba1c2f638f980c6ea76a6dcd6cfc32fff"
     }
   ],
   "early_launcher": {

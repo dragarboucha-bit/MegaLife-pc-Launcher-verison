@@ -1,6 +1,6 @@
 script_name('MegaLife_Models')
 script_author('MegaLife')
-local SCRIPT = '12'
+local SCRIPT = '14'
 script_version(SCRIPT)
 
 -- Custom vehicles, skins and objects with their own number (PC, SA-MP 0.3.7 R1, GTA SA 1.0 US). Does nothing on a server without it.
@@ -23,6 +23,7 @@ local bad, broken, off = {}, {}, nil                 -- id -> why it cannot be s
 local weapons, weaponsOff, weaponGeometry = {}, {}, {}   -- player -> custom weapon, player -> frames left to give the GTA model back, geometry -> id
 local drives, handlings = {}, {}                     -- id -> { ride, top, accel }, id -> own handling
 local hello, toLoad, helloAt, gotList = false, false, 0, false
+local hellos, nextHello = 0, nil                    -- times sent on this connection, time of the next one
 local logFile
 local LOG_MAX = 400000                               -- bytes: a bigger log starts again
 
@@ -63,6 +64,8 @@ local game = {
 	RwStreamClose   = fn('int(__cdecl*)(void*, void*)', 0x7ECE20),
 	LoadClumpFile   = fn('uint8_t(__cdecl*)(void*, uint32_t)', 0x5372D0),
 	LoadAtomicFile  = fn('uint8_t(__cdecl*)(void*, uint32_t)', 0x5371F0),
+	ColModelInit    = fn('void*(__thiscall*)(void*)', 0x40FB60),
+	LoadCollision   = fn('void(__cdecl*)(const char*, void*)', 0x537580),                                    -- the oldest kind ("COLL"), from its radius on
 	WorldRemove     = fn('void(__cdecl*)(void*)', 0x563280),
 	WorldAdd        = fn('void(__cdecl*)(void*)', 0x563220),
 	InitGearRatios  = fn('void(__thiscall*)(void*)', 0x6D0460),
@@ -321,8 +324,26 @@ local function texturesOf(slot)                      -- RwTexDictionary of a slo
 	return u32p(u32p(u32p(0xC8800C)[0])[0] + slot * 12)[0]
 end
 
+-- Open interiors (hospital, LSPD, bank): the parts oi<x>_<name> share the pictures oi<x>.txd and have walls of their own, <file>.col.
+-- Without the .col the object is not used at all: it would be a picture people walk through, or the walls of another object.
+local function ownWalls(m)
+	local path = getGameDirectory() .. '\\' .. DIR .. m.file .. '.col'
+	local f = io.open(path, 'rb')
+	local data = f and f:read('*a')
+	if f then f:close() end
+	if not data or #data < 92 or data:sub(1, 4) ~= 'COLL' or ffi.cast('const uint32_t*', ffi.cast('const char*', data) + 4)[0] + 8 ~= #data then return end
+	return data
+end
+local function colLoaderOk()                         -- mov ebp, [esp+2Ch] / mov esi, [esp+28h] / mov eax, [esi] / mov [ebp+24h], eax
+	return u32p(0x53759C)[0] == 0x2C246C8B and u32p(0x5375A0)[0] == 0x2824748B and u32p(0x5375A4)[0] == 0x4589068B
+end
+
 local function loadModel(id, m)
-	local dff, txd = findFile(m.file .. '.dff'), findFile(m.file .. '.txd')
+	local shared = m.kind == OBJ and m.file:match('^(oi%a)_')
+	local dff, txd = findFile(m.file .. '.dff'), findFile((shared or m.file) .. '.txd')
+	local walls = shared and ownWalls(m)
+	if shared and not walls then return fail(id, 'no walls (%s.col)', m.file) end
+	if shared and not colLoaderOk() then return fail(id, 'objects with walls off (another gta_sa.exe)') end
 	if not dff or not txd then return fail(id, 'no files for %s', m.file) end
 	local base = infos[m.base]
 	if base == 0 then return fail(id, 'GTA model %d is not in this game', m.base) end
@@ -336,7 +357,7 @@ local function loadModel(id, m)
 	if not x then return fail(id, 'no free model number') end
 	log('%d: loading %s as model %d (settings of %d, %s)', id, m.file, x, m.base, dff.path and 'MegaModels' or 'gta3.img')
 
-	local name = 'mlm_' .. m.file                      -- two models with the same file share the textures
+	local name = 'mlm_' .. (shared or m.file)                      -- two models with the same file share the textures
 	local slot = game.FindTxdSlot(name)
 	if slot == -1 then slot = game.AddTxdSlot(name) end
 	if slot == -1 then return fail(id, 'no free place for textures') end
@@ -368,6 +389,15 @@ local function loadModel(id, m)
 		u32p(mi + 0x34)[0] = 0                         -- hit boxes: made from the new body (the collision is the one all people share)
 	elseif m.kind == WEAPON then
 		u32p(mi + 0x20)[0] = 0xFFFFFFFF
+	end
+	if shared then
+		local col = alloc(4096)
+		if col == 0 then return fail(id, 'no memory') end
+		game.ColModelInit(ffi.cast('void*', col))
+		game.LoadCollision(ffi.cast('const char*', walls) + 32, ffi.cast('void*', col))
+		u32p(mi + 0x14)[0] = col
+		u8p(mi + 0x12)[0] = bit.band(u8p(mi + 0x12)[0], 0x7F)                       -- not freed by the game
+		f32p(mi + 0x18)[0] = 300                                                    -- drawn from this far
 	end
 	infos[x] = mi
 
@@ -656,6 +686,7 @@ function onReceiveRpc(id, bs)
 	if off and id ~= 139 then return end
 	if id == 139 then                                  -- InitGame: a new connection
 		hello, helloAt, gotList, pending, skins = true, os.clock(), false, {}, {}
+		hellos, nextHello = 0, nil
 		weapons, weaponsOff = {}, {}
 	elseif id == 164 or id == 165 then
 		raknetBitStreamResetReadPointer(bs)
@@ -767,7 +798,7 @@ local function showState()
 	for id in pairs(bad) do wrong[#wrong + 1] = id end
 	table.sort(wrong)
 	local function say(...) sampAddChatMessage('[MegaModels] ' .. string.format(...), 0x00D9FF) end
-	say('version ' .. SCRIPT .. ', %d models of the server (%s), %d loaded, weapons %s', all, gotList and 'list ok' or 'NO LIST', n, weaponsGood and 'ready' or weaponsGood == nil and 'not checked' or 'OFF')
+	say('version ' .. SCRIPT .. ', %d models of the server (%s), %d loaded, weapons %s', all, gotList and 'list ok' or 'NO LIST, asked ' .. hellos .. ' times', n, weaponsGood and 'ready' or weaponsGood == nil and 'not checked' or 'OFF')
 	if off then say('OFF: %s', off) end
 	for i = 1, math.min(#wrong, 6) do say('%d: %s', wrong[i], bad[wrong[i]]) end
 	if #wrong > 6 then say('and %d more, see moonloader\\MegaLife_Models.log', #wrong - 6) end
@@ -794,12 +825,19 @@ function main()
 		end
 	end
 	try('GTA skins', gtaSkinsBack)
-	local waitFor, retryAt = nil, 0
+	local retryAt = 0
 	while true do
 		wait(0)
-		if hello and os.clock() - helloAt > 0.5 then hello, waitFor, reported = false, os.clock() + 10, nil sayHello() log('hello sent') end
-		if waitFor and gotList then waitFor = nil log('list of the server received') end
-		if waitFor and os.clock() > waitFor then waitFor = nil log('NO answer of the server (not a test server, or the message is not seen here)') end
+		-- Up to version 12 the hello was sent once: when that one message was lost, the player had GTA models until the next connection.
+		-- Now it is sent again until the list is here (the server answers the first one only): 10 times every 3 s, then every 15 s, 40 in all.
+		if hello and os.clock() - helloAt > 0.5 then hello, nextHello, reported = false, os.clock(), nil end
+		if nextHello and gotList then nextHello = nil log('list of the server received (hello %d)', hellos) end
+		if nextHello and os.clock() >= nextHello then
+			hellos = hellos + 1
+			nextHello = hellos < 40 and os.clock() + (hellos < 10 and 3 or 15) or nil
+			sayHello()
+			if hellos == 1 then log('hello sent') elseif hellos == 4 then log('NO answer of the server yet, asking again') elseif not nextHello then log('NO answer of the server after %d times', hellos) end
+		end
 		if toLoad then
 			toLoad = false
 			if not shown then try('/dl', patchLabel) end                                                           -- the game code is only changed on a server with custom models
@@ -807,7 +845,7 @@ function main()
 			local ids = {}
 			for id, m in pairs(list) do
 				ids[#ids + 1] = id
-				if not models[id] and not (haveFile(m.file .. '.dff') and haveFile(m.file .. '.txd')) then fail(id, 'no files for %s', m.file) end
+				if not models[id] and not (haveFile(m.file .. '.dff') and haveFile((m.kind == OBJ and m.file:match('^(oi%a)_') or m.file) .. '.txd')) then fail(id, 'no files for %s', m.file) end
 			end
 			table.sort(ids)
 			for _, id in ipairs(ids) do if list[id].kind ~= SKIN and list[id].kind ~= WEAPON then try('loading', modelOf, id) wait(0) wait(0) end end             -- skins: when somebody wears one
